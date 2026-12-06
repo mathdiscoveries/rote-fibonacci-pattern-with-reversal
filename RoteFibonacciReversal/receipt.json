@@ -1,0 +1,2000 @@
+{
+  "status": "PASS",
+  "verify_file": "RoteFibonacciReversal/Verify.lean",
+  "declarations_verified": 312,
+  "axioms_stdout_sha256": "23dd86ec12d175293ecc489b8c38fdbdc7772b84db9a42af9929e2d1c2d97dad",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 25,
+      "kind": "division_operator",
+      "declaration": "<anonymous>",
+      "snippet": "noncomputable def φ : ℝ := (1 + Real.sqrt 5) / 2",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 25,
+      "kind": "junk_value_api",
+      "declaration": "<anonymous>",
+      "api": "Real.sqrt",
+      "snippet": "noncomputable def φ : ℝ := (1 + Real.sqrt 5) / 2",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 184,
+      "kind": "division_operator",
+      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
+      "snippet": "IsFactorOne w u ∧ IsPeriod u p ∧ e = (((u.length : ℝ) / (p : ℝ) : ℝ) : EReal) }",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 183,
+      "kind": "junk_value_api",
+      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
+      "api": "sSup",
+      "snippet": "sSup { e : EReal | ∃ (u : List Bool) (p : ℕ), u ≠ [] ∧ 1 ≤ p ∧",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 61,
+      "kind": "division_operator",
+      "declaration": "RoteFibonacciReversal.Challenge.roteFib",
+      "snippet": "decide (⌊((n + 2 : ℕ) : ℝ) / φ⌋ % 2 = 0)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RoteFibonacciReversal.Challenge.roteFib",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "RoteFibonacciReversal.Challenge.φ",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "RoteFibonacciReversal.Challenge.φ",
+      "details": [
+        "Real.sqrt"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": null,
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "RoteFibonacciReversal.compWord_nil": "Eq (RoteFibonacciReversal.compWord List.nil) List.nil",
+      "RoteFibonacciReversal.compWord_cons": "∀ (b : Bool) (w : List Bool),   Eq (RoteFibonacciReversal.compWord (List.cons b w)) (List.cons b.not (RoteFibonacciReversal.compWord w))",
+      "RoteFibonacciReversal.isFactorOne_of_prefix": "∀ {α : Type u_1} {x : Nat → α} {w : List α},   Eq (RoteFibonacciReversal.prefixOf x w.length) w → RoteFibonacciReversal.IsFactorOne x w",
+      "RoteFibonacciReversal.applyMorph_nil": "∀ {α : Type u_1} {β : Type u_2} (f : α → List β), Eq (RoteFibonacciReversal.applyMorph f List.nil) List.nil",
+      "RoteFibonacciReversal.applyMorph_cons": "∀ {α : Type u_1} {β : Type u_2} (f : α → List β) (a : α) (w : List α),   Eq (RoteFibonacciReversal.applyMorph f (List.cons a w))     (instHAppendOfAppend.hAppend (f a) (RoteFibonacciReversal.applyMorph f w))",
+      "RoteFibonacciReversal.iterMorph_zero": "∀ {α : Type u_1} (f : α → List α) (w : List α), Eq (RoteFibonacciReversal.iterMorph f 0 w) w",
+      "RoteFibonacciReversal.iterMorph_succ": "∀ {α : Type u_1} (f : α → List α) (n : Nat) (w : List α),   Eq (RoteFibonacciReversal.iterMorph f (instHAdd.hAdd n 1) w)     (RoteFibonacciReversal.applyMorph f (RoteFibonacciReversal.iterMorph f n w))",
+      "RoteFibonacciReversal.iterMorph_comm": "∀ {α : Type u_1} (f : α → List α) (n : Nat) (w : List α),   Eq (RoteFibonacciReversal.iterMorph f (instHAdd.hAdd n 1) w)     (RoteFibonacciReversal.iterMorph f n (RoteFibonacciReversal.applyMorph f w))",
+      "RoteFibonacciReversal.getElem_eq_of_prefix": "∀ {α : Type u_1} {u v : List α} (h : u.IsPrefix v) (k : Nat) (hk : instLTNat.lt k u.length),   Eq (List.instGetElemNatLtLength.getElem v k ⋯) (List.instGetElemNatLtLength.getElem u k hk)",
+      "RoteFibonacciReversal.fibMorph_prolongable": "RoteFibonacciReversal.Prolongable RoteFibonacciReversal.fibMorph Bool.false",
+      "RoteFibonacciReversal.eqDiffList_decodeEqDiff": "∀ (b : Bool) (ds : List Bool), Eq (RoteFibonacciReversal.eqDiffList (RoteFibonacciReversal.decodeEqDiff b ds)) ds",
+      "RoteFibonacciReversal.decodeEqDiff_eqDiffList": "∀ (a : Bool) (w : List Bool),   Eq (RoteFibonacciReversal.decodeEqDiff a (RoteFibonacciReversal.eqDiffList (List.cons a w))) (List.cons a w)",
+      "RoteFibonacciReversal.eqDiffList_compWord": "∀ (w : List Bool),   Eq (RoteFibonacciReversal.eqDiffList (RoteFibonacciReversal.compWord w)) (RoteFibonacciReversal.eqDiffList w)",
+      "RoteFibonacciReversal.Phi_prolongable": "RoteFibonacciReversal.Prolongable RoteFibonacciReversal.Phi RoteFibonacciReversal.SL.S",
+      "RoteFibonacciReversal.Phi_three_S_conj": "Eq   (instHAppendOfAppend.hAppend     (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 3 (List.cons RoteFibonacciReversal.SL.S List.nil))     RoteFibonacciReversal.cWord)   (instHAppendOfAppend.hAppend RoteFibonacciReversal.cWord RoteFibonacciReversal.SigmaWord)",
+      "RoteFibonacciReversal.Phi_three_L_conj": "Eq   (instHAppendOfAppend.hAppend     (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 3 (List.cons RoteFibonacciReversal.SL.L List.nil))     RoteFibonacciReversal.cWord)   (instHAppendOfAppend.hAppend RoteFibonacciReversal.cWord RoteFibonacciReversal.LambdaWord)",
+      "RoteFibonacciReversal.Phi_three_letter_conj": "∀ (a : RoteFibonacciReversal.SL),   Eq     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 3 (List.cons a List.nil))       RoteFibonacciReversal.cWord)     (instHAppendOfAppend.hAppend RoteFibonacciReversal.cWord (RoteFibonacciReversal.theta a))",
+      "RoteFibonacciReversal.Phi_three_starts_with_cWord": "∀ (a : RoteFibonacciReversal.SL),   RoteFibonacciReversal.cWord.IsPrefix     (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 3 (List.cons a List.nil))",
+      "RoteFibonacciReversal.theta_length_odd": "∀ (a : RoteFibonacciReversal.SL), Eq (instHMod.hMod (RoteFibonacciReversal.theta a).length 2) 1",
+      "RoteFibonacciReversal.SigmaWord_reverse": "Eq RoteFibonacciReversal.SigmaWord.reverse RoteFibonacciReversal.SigmaWord",
+      "RoteFibonacciReversal.LambdaWord_reverse": "Eq RoteFibonacciReversal.LambdaWord.reverse RoteFibonacciReversal.LambdaWord",
+      "RoteFibonacciReversal.applyPhase_false": "∀ (w : List Bool), Eq (RoteFibonacciReversal.applyPhase Bool.false w) w",
+      "RoteFibonacciReversal.applyPhase_true": "∀ (w : List Bool), Eq (RoteFibonacciReversal.applyPhase Bool.true w) (RoteFibonacciReversal.compWord w)",
+      "RoteFibonacciReversal.flipParity_zero": "∀ (ph : Bool), Eq (RoteFibonacciReversal.flipParity ph 0) ph",
+      "RoteFibonacciReversal.H_nil": "∀ (sp : RoteFibonacciReversal.SuitablePair) (ph : Bool), Eq (RoteFibonacciReversal.H sp ph List.nil) List.nil",
+      "RoteFibonacciReversal.H_cons": "∀ (sp : RoteFibonacciReversal.SuitablePair) (ph : Bool) (a : RoteFibonacciReversal.SL)   (u : List RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.H sp ph (List.cons a u))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.applyPhase ph (RoteFibonacciReversal.blk sp a))       (RoteFibonacciReversal.H sp ph.not u))",
+      "RoteFibonacciReversal.evalSym_nil": "∀ (sp : RoteFibonacciReversal.SuitablePair), Eq (RoteFibonacciReversal.evalSym sp List.nil) List.nil",
+      "RoteFibonacciReversal.evalSym_cons": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SymAtom)   (w : List RoteFibonacciReversal.SymAtom),   Eq (RoteFibonacciReversal.evalSym sp (List.cons a w))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.evalAtom sp a) (RoteFibonacciReversal.evalSym sp w))",
+      "RoteFibonacciReversal.B_set_length": "Eq RoteFibonacciReversal.B_set.length 37",
+      "RoteFibonacciReversal.lem4Certs_words_eq": "Eq (List.map RoteFibonacciReversal.SymCert.word RoteFibonacciReversal.lem4Certs) RoteFibonacciReversal.B_set",
+      "RoteFibonacciReversal.lem4Certs_all_valid": "Eq (RoteFibonacciReversal.lem4Certs.all RoteFibonacciReversal.checkSymCert) Bool.true",
+      "RoteFibonacciReversal.level0Pair_blk_S": "Eq (RoteFibonacciReversal.blk RoteFibonacciReversal.level0Pair RoteFibonacciReversal.SL.S)   (List.cons Bool.false     (List.cons Bool.false (List.cons Bool.true (List.cons Bool.false (List.cons Bool.false List.nil)))))",
+      "RoteFibonacciReversal.level0Pair_blk_L": "Eq (RoteFibonacciReversal.blk RoteFibonacciReversal.level0Pair RoteFibonacciReversal.SL.L)   (List.cons Bool.false     (List.cons Bool.false       (List.cons Bool.true         (List.cons Bool.false           (List.cons Bool.false (List.cons Bool.true (List.cons Bool.false (List.cons Bool.false List.nil))))))))",
+      "RoteFibonacciReversal.SigmaWord_split": "Eq RoteFibonacciReversal.SigmaWord   (instHAppendOfAppend.hAppend     (instHAppendOfAppend.hAppend RoteFibonacciReversal.leftPrefix10 (List.cons RoteFibonacciReversal.SL.L List.nil))     (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil)))",
+      "RoteFibonacciReversal.LambdaWord_split": "Eq RoteFibonacciReversal.LambdaWord   (instHAppendOfAppend.hAppend     (instHAppendOfAppend.hAppend RoteFibonacciReversal.leftPrefix10 (List.cons RoteFibonacciReversal.SL.L List.nil))     RoteFibonacciReversal.rightSuffix10)",
+      "RoteFibonacciReversal.leftPrefix10_reverse": "Eq RoteFibonacciReversal.leftPrefix10.reverse RoteFibonacciReversal.rightSuffix10",
+      "RoteFibonacciReversal.rightSuffix10_split": "Eq RoteFibonacciReversal.rightSuffix10   (instHAppendOfAppend.hAppend     (instHAppendOfAppend.hAppend       (instHAppendOfAppend.hAppend         (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil))         (List.cons RoteFibonacciReversal.SL.L (List.cons RoteFibonacciReversal.SL.S List.nil)))       (List.cons RoteFibonacciReversal.SL.L List.nil))     (List.cons RoteFibonacciReversal.SL.L       (List.cons RoteFibonacciReversal.SL.S         (List.cons RoteFibonacciReversal.SL.L           (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil))))))",
+      "RoteFibonacciReversal.tau_length_odd": "∀ (a : RoteFibonacciReversal.SL), Eq (instHMod.hMod (RoteFibonacciReversal.tau a).length 2) 1",
+      "RoteFibonacciReversal.fibMorph2_tau_eq_tau_Phi": "∀ (a : RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.fibMorph 2 (RoteFibonacciReversal.tau a))     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.tau (RoteFibonacciReversal.Phi a))",
+      "RoteFibonacciReversal.runMap_nil": "∀ (ph : Bool), Eq (RoteFibonacciReversal.runMap ph List.nil) List.nil",
+      "RoteFibonacciReversal.runMap_cons": "∀ (ph b : Bool) (u : List Bool),   Eq (RoteFibonacciReversal.runMap ph (List.cons b u))     (instHAppendOfAppend.hAppend (List.replicate (instHSub.hSub 2 b.toNat) ph) (RoteFibonacciReversal.runMap ph.not u))",
+      "RoteFibonacciReversal.runMap_tau": "∀ (ph : Bool) (a : RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.runMap ph (RoteFibonacciReversal.tau a))     (RoteFibonacciReversal.applyPhase ph (RoteFibonacciReversal.blk RoteFibonacciReversal.level0Pair a))",
+      "RoteFibonacciReversal.sqrt5_pos": "Real.instLT.lt 0 (Real.sqrt 5)",
+      "RoteFibonacciReversal.sqrt5_sq": "Eq (instHPow.hPow (Real.sqrt 5) 2) 5",
+      "RoteFibonacciReversal.two_lt_sqrt5": "Real.instLT.lt 2 (Real.sqrt 5)",
+      "RoteFibonacciReversal.sqrt5_lt_three": "Real.instLT.lt (Real.sqrt 5) 3",
+      "RoteFibonacciReversal.phi_pos": "Real.instLT.lt 0 RoteFibonacciReversal.φ",
+      "RoteFibonacciReversal.one_lt_phi": "Real.instLT.lt 1 RoteFibonacciReversal.φ",
+      "RoteFibonacciReversal.phi_lt_two": "Real.instLT.lt RoteFibonacciReversal.φ 2",
+      "RoteFibonacciReversal.phi_sq": "Eq (instHPow.hPow RoteFibonacciReversal.φ 2) (instHAdd.hAdd RoteFibonacciReversal.φ 1)",
+      "RoteFibonacciReversal.inv_phi": "Eq (instHDiv.hDiv 1 RoteFibonacciReversal.φ) (instHSub.hSub RoteFibonacciReversal.φ 1)",
+      "RoteFibonacciReversal.inv_phi_pos": "Real.instLT.lt 0 (instHDiv.hDiv 1 RoteFibonacciReversal.φ)",
+      "RoteFibonacciReversal.inv_phi_lt_one": "Real.instLT.lt (instHDiv.hDiv 1 RoteFibonacciReversal.φ) 1",
+      "RoteFibonacciReversal.inv_two_phi_pos": "Real.instLT.lt 0 (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ))",
+      "RoteFibonacciReversal.inv_two_phi_lt_half": "Real.instLT.lt (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ)) (1 / 2)",
+      "RoteFibonacciReversal.five_dvd_of_five_dvd_sq": "∀ {k : Int}, Int.instDvd.dvd 5 (instHPow.hPow k 2) → Int.instDvd.dvd 5 k",
+      "RoteFibonacciReversal.int_sq_eq_five_mul_sq_aux": "∀ (K : Nat) (m n : Int),   instLENat.le m.natAbs K → Eq (instHPow.hPow m 2) (instHMul.hMul 5 (instHPow.hPow n 2)) → And (Eq m 0) (Eq n 0)",
+      "RoteFibonacciReversal.int_sq_eq_five_mul_sq": "∀ {m n : Int}, Eq (instHPow.hPow m 2) (instHMul.hMul 5 (instHPow.hPow n 2)) → And (Eq m 0) (Eq n 0)",
+      "RoteFibonacciReversal.rat_sq_eq_five_mul_sq": "∀ {p q : Rat}, Eq (instHPow.hPow p 2) (instHMul.hMul 5 (instHPow.hPow q 2)) → And (Eq p 0) (Eq q 0)",
+      "RoteFibonacciReversal.rat_add_rat_mul_sqrt5_eq_zero": "∀ {p q : Rat}, Eq (instHAdd.hAdd p.cast (instHMul.hMul q.cast (Real.sqrt 5))) 0 → And (Eq p 0) (Eq q 0)",
+      "RoteFibonacciReversal.rat_add_rat_mul_phi_eq_zero": "∀ {a b : Rat}, Eq (instHAdd.hAdd a.cast (instHMul.hMul b.cast RoteFibonacciReversal.φ)) 0 → And (Eq a 0) (Eq b 0)",
+      "RoteFibonacciReversal.irrational_phi": "Irrational RoteFibonacciReversal.φ",
+      "RoteFibonacciReversal.irrational_inv_two_phi": "Irrational (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ))",
+      "RoteFibonacciReversal.nat_mul_inv_phi_ne_int": "∀ {k : Nat}, instLENat.le 1 k → ∀ (m : Int), Ne (instHDiv.hDiv k.cast RoteFibonacciReversal.φ) m.cast",
+      "RoteFibonacciReversal.nat_mul_phi_ne_int": "∀ {k : Nat}, instLENat.le 1 k → ∀ (m : Int), Ne (instHMul.hMul k.cast RoteFibonacciReversal.φ) m.cast",
+      "RoteFibonacciReversal.fract_nat_mul_inv_phi_ne_zero": "∀ {d : Nat}, instLENat.le 1 d → Ne (Int.fract (instHMul.hMul d.cast (instHDiv.hDiv 1 RoteFibonacciReversal.φ))) 0",
+      "RoteFibonacciReversal.fract_nat_mul_inv_two_phi_ne_zero": "∀ {d : Nat},   instLENat.le 1 d → Ne (Int.fract (instHMul.hMul d.cast (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ)))) 0",
+      "RoteFibonacciReversal.compWord_append": "∀ (u v : List Bool),   Eq (RoteFibonacciReversal.compWord (instHAppendOfAppend.hAppend u v))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.compWord u) (RoteFibonacciReversal.compWord v))",
+      "RoteFibonacciReversal.compWord_length": "∀ (w : List Bool), Eq (RoteFibonacciReversal.compWord w).length w.length",
+      "RoteFibonacciReversal.compWord_compWord": "∀ (w : List Bool), Eq (RoteFibonacciReversal.compWord (RoteFibonacciReversal.compWord w)) w",
+      "RoteFibonacciReversal.compWord_reverse": "∀ (w : List Bool), Eq (RoteFibonacciReversal.compWord w).reverse (RoteFibonacciReversal.compWord w.reverse)",
+      "RoteFibonacciReversal.compWord_getElem": "∀ (w : List Bool) (i : Nat) (hi : instLTNat.lt i w.length),   Eq (List.instGetElemNatLtLength.getElem (RoteFibonacciReversal.compWord w) i ⋯)     (List.instGetElemNatLtLength.getElem w i hi).not",
+      "RoteFibonacciReversal.sliceOne_length": "∀ {α : Type u_1} (x : Nat → α) (i n : Nat), Eq (RoteFibonacciReversal.sliceOne x i n).length n",
+      "RoteFibonacciReversal.prefixOf_length": "∀ {α : Type u_1} (x : Nat → α) (n : Nat), Eq (RoteFibonacciReversal.prefixOf x n).length n",
+      "RoteFibonacciReversal.sliceOne_getElem": "∀ {α : Type u_1} (x : Nat → α) (i n k : Nat) (hk : instLTNat.lt k n),   Eq (List.instGetElemNatLtLength.getElem (RoteFibonacciReversal.sliceOne x i n) k ⋯) (x (instHAdd.hAdd i k))",
+      "RoteFibonacciReversal.prefixOf_getElem": "∀ {α : Type u_1} (x : Nat → α) (n k : Nat) (hk : instLTNat.lt k n),   Eq (List.instGetElemNatLtLength.getElem (RoteFibonacciReversal.prefixOf x n) k ⋯) (x k)",
+      "RoteFibonacciReversal.sliceOne_zero": "∀ {α : Type u_1} (x : Nat → α) (i : Nat), Eq (RoteFibonacciReversal.sliceOne x i 0) List.nil",
+      "RoteFibonacciReversal.prefixOf_zero": "∀ {α : Type u_1} (x : Nat → α), Eq (RoteFibonacciReversal.prefixOf x 0) List.nil",
+      "RoteFibonacciReversal.sliceOne_add": "∀ {α : Type u_1} (x : Nat → α) (i m n : Nat),   Eq (RoteFibonacciReversal.sliceOne x i (instHAdd.hAdd m n))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.sliceOne x i m)       (RoteFibonacciReversal.sliceOne x (instHAdd.hAdd i m) n))",
+      "RoteFibonacciReversal.prefixOf_add": "∀ {α : Type u_1} (x : Nat → α) (m n : Nat),   Eq (RoteFibonacciReversal.prefixOf x (instHAdd.hAdd m n))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.prefixOf x m) (RoteFibonacciReversal.sliceOne x m n))",
+      "RoteFibonacciReversal.sliceOne_succ": "∀ {α : Type u_1} (x : Nat → α) (i n : Nat),   Eq (RoteFibonacciReversal.sliceOne x i (instHAdd.hAdd n 1))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.sliceOne x i n) (List.cons (x (instHAdd.hAdd i n)) List.nil))",
+      "RoteFibonacciReversal.prefixOf_succ": "∀ {α : Type u_1} (x : Nat → α) (n : Nat),   Eq (RoteFibonacciReversal.prefixOf x (instHAdd.hAdd n 1))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.prefixOf x n) (List.cons (x n) List.nil))",
+      "RoteFibonacciReversal.sliceOne_eq_iff": "∀ {α : Type u_1} (x : Nat → α) (i : Nat) (w : List α),   Iff (Eq (RoteFibonacciReversal.sliceOne x i w.length) w)     (∀ (k : Nat) (hk : instLTNat.lt k w.length),       Eq (x (instHAdd.hAdd i k)) (List.instGetElemNatLtLength.getElem w k hk))",
+      "RoteFibonacciReversal.sliceOne_eq_of_len": "∀ {α : Type u_1} (x : Nat → α) (i n : Nat) (w : List α),   Eq n w.length →     (∀ (k : Nat) (hk : instLTNat.lt k w.length),         Eq (x (instHAdd.hAdd i k)) (List.instGetElemNatLtLength.getElem w k hk)) →       Eq (RoteFibonacciReversal.sliceOne x i n) w",
+      "RoteFibonacciReversal.isFactorOne_of_infix": "∀ {α : Type u_1} {x : Nat → α} {u v : List α},   u.IsInfix v → RoteFibonacciReversal.IsFactorOne x v → RoteFibonacciReversal.IsFactorOne x u",
+      "RoteFibonacciReversal.applyMorph_singleton": "∀ {α : Type u_1} {β : Type u_2} (f : α → List β) (a : α),   Eq (RoteFibonacciReversal.applyMorph f (List.cons a List.nil)) (f a)",
+      "RoteFibonacciReversal.applyMorph_append": "∀ {α : Type u_1} {β : Type u_2} (f : α → List β) (u v : List α),   Eq (RoteFibonacciReversal.applyMorph f (instHAppendOfAppend.hAppend u v))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.applyMorph f u) (RoteFibonacciReversal.applyMorph f v))",
+      "RoteFibonacciReversal.applyMorph_length_ge": "∀ {α : Type u_1} {β : Type u_2} (f : α → List β),   (∀ (a : α), instLTNat.lt 0 (f a).length) →     ∀ (w : List α), instLENat.le w.length (RoteFibonacciReversal.applyMorph f w).length",
+      "RoteFibonacciReversal.applyMorph_prefix_of_prefix": "∀ {α : Type u_1} {β : Type u_2} (f : α → List β) {u v : List α},   u.IsPrefix v → (RoteFibonacciReversal.applyMorph f u).IsPrefix (RoteFibonacciReversal.applyMorph f v)",
+      "RoteFibonacciReversal.applyMorph_infix_of_infix": "∀ {α : Type u_1} {β : Type u_2} (f : α → List β) {u v : List α},   u.IsInfix v → (RoteFibonacciReversal.applyMorph f u).IsInfix (RoteFibonacciReversal.applyMorph f v)",
+      "RoteFibonacciReversal.iterMorph_append": "∀ {α : Type u_1} (f : α → List α) (n : Nat) (u v : List α),   Eq (RoteFibonacciReversal.iterMorph f n (instHAppendOfAppend.hAppend u v))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.iterMorph f n u) (RoteFibonacciReversal.iterMorph f n v))",
+      "RoteFibonacciReversal.iterMorph_add": "∀ {α : Type u_1} (f : α → List α) (m n : Nat) (w : List α),   Eq (RoteFibonacciReversal.iterMorph f (instHAdd.hAdd m n) w)     (RoteFibonacciReversal.iterMorph f m (RoteFibonacciReversal.iterMorph f n w))",
+      "RoteFibonacciReversal.iterMorph_length_ge": "∀ {α : Type u_1} (f : α → List α),   (∀ (a : α), instLTNat.lt 0 (f a).length) →     ∀ (n : Nat) (w : List α), instLENat.le w.length (RoteFibonacciReversal.iterMorph f n w).length",
+      "RoteFibonacciReversal.iterMorph_prefix_step": "∀ {α : Type u_1} {f : α → List α} {a₀ : α},   RoteFibonacciReversal.Prolongable f a₀ →     ∀ (n : Nat),       (RoteFibonacciReversal.iterMorph f n (List.cons a₀ List.nil)).IsPrefix         (RoteFibonacciReversal.iterMorph f (instHAdd.hAdd n 1) (List.cons a₀ List.nil))",
+      "RoteFibonacciReversal.iterMorph_prefix_le": "∀ {α : Type u_1} {f : α → List α} {a₀ : α},   RoteFibonacciReversal.Prolongable f a₀ →     ∀ {m n : Nat},       instLENat.le m n →         (RoteFibonacciReversal.iterMorph f m (List.cons a₀ List.nil)).IsPrefix           (RoteFibonacciReversal.iterMorph f n (List.cons a₀ List.nil))",
+      "RoteFibonacciReversal.lt_iterMorph_length": "∀ {α : Type u_1} {f : α → List α} {a₀ : α},   RoteFibonacciReversal.Prolongable f a₀ →     ∀ (n : Nat), instLTNat.lt n (RoteFibonacciReversal.iterMorph f n (List.cons a₀ List.nil)).length",
+      "RoteFibonacciReversal.fixedPoint_eq_iterMorph_getElem": "∀ {α : Type u_1} {f : α → List α} {a₀ : α} (hp : RoteFibonacciReversal.Prolongable f a₀) {n k : Nat}   (hk : instLTNat.lt n (RoteFibonacciReversal.iterMorph f k (List.cons a₀ List.nil)).length),   Eq (RoteFibonacciReversal.fixedPoint f a₀ hp n)     (List.instGetElemNatLtLength.getElem (RoteFibonacciReversal.iterMorph f k (List.cons a₀ List.nil)) n hk)",
+      "RoteFibonacciReversal.fixedPoint_zero": "∀ {α : Type u_1} {f : α → List α} {a₀ : α} (hp : RoteFibonacciReversal.Prolongable f a₀),   Eq (RoteFibonacciReversal.fixedPoint f a₀ hp 0) a₀",
+      "RoteFibonacciReversal.fixedPoint_prefix_eq": "∀ {α : Type u_1} {f : α → List α} {a₀ : α} (hp : RoteFibonacciReversal.Prolongable f a₀) (k : Nat),   Eq     (RoteFibonacciReversal.prefixOf (RoteFibonacciReversal.fixedPoint f a₀ hp)       (RoteFibonacciReversal.iterMorph f k (List.cons a₀ List.nil)).length)     (RoteFibonacciReversal.iterMorph f k (List.cons a₀ List.nil))",
+      "RoteFibonacciReversal.fixedPoint_prefix_isPrefix": "∀ {α : Type u_1} {f : α → List α} {a₀ : α} (hp : RoteFibonacciReversal.Prolongable f a₀) (n : Nat),   (RoteFibonacciReversal.prefixOf (RoteFibonacciReversal.fixedPoint f a₀ hp) n).IsPrefix     (RoteFibonacciReversal.iterMorph f n (List.cons a₀ List.nil))",
+      "RoteFibonacciReversal.fixedPoint_applyMorph_prefix_eq": "∀ {α : Type u_1} {f : α → List α} {a₀ : α} (hp : RoteFibonacciReversal.Prolongable f a₀) (n : Nat),   Eq     (RoteFibonacciReversal.prefixOf (RoteFibonacciReversal.fixedPoint f a₀ hp)       (RoteFibonacciReversal.applyMorph f           (RoteFibonacciReversal.prefixOf (RoteFibonacciReversal.fixedPoint f a₀ hp) n)).length)     (RoteFibonacciReversal.applyMorph f (RoteFibonacciReversal.prefixOf (RoteFibonacciReversal.fixedPoint f a₀ hp) n))",
+      "RoteFibonacciReversal.fixedPoint_unique": "∀ {α : Type u_1} {f : α → List α} {a₀ : α} (hp : RoteFibonacciReversal.Prolongable f a₀) (x : Nat → α),   Eq (x 0) a₀ →     (∀ (n : Nat),         Eq           (RoteFibonacciReversal.prefixOf x             (RoteFibonacciReversal.applyMorph f (RoteFibonacciReversal.prefixOf x n)).length)           (RoteFibonacciReversal.applyMorph f (RoteFibonacciReversal.prefixOf x n))) →       ∀ (n : Nat), Eq (x n) (RoteFibonacciReversal.fixedPoint f a₀ hp n)",
+      "RoteFibonacciReversal.floor_inv_phi_step": "∀ (k : Nat),   Or     (Eq (Int.floor (instHDiv.hDiv (instHAdd.hAdd k 2).cast RoteFibonacciReversal.φ))       (Int.floor (instHDiv.hDiv (instHAdd.hAdd k 1).cast RoteFibonacciReversal.φ)))     (Eq (Int.floor (instHDiv.hDiv (instHAdd.hAdd k 2).cast RoteFibonacciReversal.φ))       (instHAdd.hAdd (Int.floor (instHDiv.hDiv (instHAdd.hAdd k 1).cast RoteFibonacciReversal.φ)) 1))",
+      "RoteFibonacciReversal.floor_nat_mul_phi_eq": "∀ (k : Nat),   Eq (Int.floor (instHMul.hMul (instHAdd.hAdd k 1).cast RoteFibonacciReversal.φ))     (instHAdd.hAdd (instHAdd.hAdd k.cast 1)       (Int.floor (instHDiv.hDiv (instHAdd.hAdd k 1).cast RoteFibonacciReversal.φ)))",
+      "RoteFibonacciReversal.floor_nat_div_phi_nonneg": "∀ (k : Nat), Int.instLEInt.le 0 (Int.floor (instHDiv.hDiv (instHAdd.hAdd k 1).cast RoteFibonacciReversal.φ))",
+      "RoteFibonacciReversal.fibBeattyStep_cast": "∀ (k : Nat),   Eq (instHAdd.hAdd (RoteFibonacciReversal.fibBeattyStep k).cast 1)     (Int.floor (instHMul.hMul (instHAdd.hAdd k 1).cast RoteFibonacciReversal.φ))",
+      "RoteFibonacciReversal.floor_one_div_phi": "Eq (Int.floor (instHDiv.hDiv (Nat.cast 1) RoteFibonacciReversal.φ)) 0",
+      "RoteFibonacciReversal.fibBeattyStep_zero": "Eq (RoteFibonacciReversal.fibBeattyStep 0) 0",
+      "RoteFibonacciReversal.fibBeattyStep_succ": "∀ (k : Nat),   Eq (RoteFibonacciReversal.fibBeattyStep (instHAdd.hAdd k 1))     (instHAdd.hAdd (RoteFibonacciReversal.fibBeattyStep k)       (RoteFibonacciReversal.fibMorph (RoteFibonacciReversal.mechFib k)).length)",
+      "RoteFibonacciReversal.floor_at_fibBeattyStep": "∀ (k : Nat),   And     (Eq       (Int.floor (instHDiv.hDiv (instHAdd.hAdd (RoteFibonacciReversal.fibBeattyStep k) 1).cast RoteFibonacciReversal.φ))       k.cast)     (Eq       (Int.floor (instHDiv.hDiv (instHAdd.hAdd (RoteFibonacciReversal.fibBeattyStep k) 2).cast RoteFibonacciReversal.φ))       (instHAdd.hAdd k.cast 1))",
+      "RoteFibonacciReversal.mechFib_at_fibBeattyStep": "∀ (k : Nat),   Eq     (RoteFibonacciReversal.sliceOne RoteFibonacciReversal.mechFib (RoteFibonacciReversal.fibBeattyStep k)       (RoteFibonacciReversal.fibMorph (RoteFibonacciReversal.mechFib k)).length)     (RoteFibonacciReversal.fibMorph (RoteFibonacciReversal.mechFib k))",
+      "RoteFibonacciReversal.mechFib_prefix_applyMorph": "∀ (k : Nat),   Eq (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.mechFib (RoteFibonacciReversal.fibBeattyStep k))     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.fibMorph       (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.mechFib k))",
+      "RoteFibonacciReversal.fibWord_eq_mechFib": "∀ (j : Nat), Eq (RoteFibonacciReversal.fibWord j) (RoteFibonacciReversal.mechFib j)",
+      "RoteFibonacciReversal.fibWord_one_sub_toNat": "∀ (j : Nat),   Eq (instHSub.hSub 1 (RoteFibonacciReversal.fibWord j).toNat.cast)     (instHSub.hSub (Int.floor (instHDiv.hDiv (instHAdd.hAdd j 2).cast RoteFibonacciReversal.φ))       (Int.floor (instHDiv.hDiv (instHAdd.hAdd j 1).cast RoteFibonacciReversal.φ)))",
+      "RoteFibonacciReversal.fibWord_beatty_phi": "∀ (j : Nat),   Eq (RoteFibonacciReversal.fibWord j).toNat.cast     (instHSub.hSub (instHAdd.hAdd 2 (Int.floor (instHMul.hMul (instHAdd.hAdd j 1).cast RoteFibonacciReversal.φ)))       (Int.floor (instHMul.hMul (instHAdd.hAdd j 2).cast RoteFibonacciReversal.φ)))",
+      "RoteFibonacciReversal.roteFib_zero": "Eq (RoteFibonacciReversal.roteFib 0) Bool.false",
+      "RoteFibonacciReversal.roteFib_eqDiff_eq_fibWord_succ": "∀ (j : Nat),   Eq (RoteFibonacciReversal.eqDiff RoteFibonacciReversal.roteFib j) (RoteFibonacciReversal.fibWord (instHAdd.hAdd j 1))",
+      "RoteFibonacciReversal.roteFib_run_block": "∀ (k : Nat),   Eq     (RoteFibonacciReversal.sliceOne RoteFibonacciReversal.roteFib (RoteFibonacciReversal.fibBeattyStep k)       (instHSub.hSub 2 (RoteFibonacciReversal.fibWord k).toNat))     (List.replicate (instHSub.hSub 2 (RoteFibonacciReversal.fibWord k).toNat)       ((instDecidableEqNat (instHMod.hMod k 2) 1).decide (Eq (instHMod.hMod k 2) 1)))",
+      "RoteFibonacciReversal.roteFib_run_description": "∀ (k : Nat),   Eq     (List.flatMap       (fun i =>         List.replicate (instHSub.hSub 2 (RoteFibonacciReversal.fibWord i).toNat)           ((instDecidableEqNat (instHMod.hMod i 2) 1).decide (Eq (instHMod.hMod i 2) 1)))       (List.range k))     (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.roteFib (RoteFibonacciReversal.fibBeattyStep k))",
+      "RoteFibonacciReversal.f5_prolongable": "RoteFibonacciReversal.Prolongable RoteFibonacciReversal.f5 0",
+      "RoteFibonacciReversal.f5_head_eq": "∀ (b : Fin 5), Exists fun t => Eq (RoteFibonacciReversal.f5 b) (List.cons (RoteFibonacciReversal.f5First b) t)",
+      "RoteFibonacciReversal.valid2B5_single_closed": "∀ (a : Fin 5),   Eq     ((RoteFibonacciReversal.adjPairs (RoteFibonacciReversal.f5 a)).all fun p =>       RoteFibonacciReversal.valid2B5 p.fst p.snd)     Bool.true",
+      "RoteFibonacciReversal.valid2B5_step_closed": "∀ (a b : Fin 5),   Eq (RoteFibonacciReversal.valid2B5 a b) Bool.true →     Eq ((RoteFibonacciReversal.f5Pairs a b).all fun p => RoteFibonacciReversal.valid2B5 p.fst p.snd) Bool.true",
+      "RoteFibonacciReversal.adjPairs_append_cons": "∀ {α : Type u_1} (u : List α) (x : α) (v : List α),   Eq (RoteFibonacciReversal.adjPairs (instHAppendOfAppend.hAppend u (List.cons x v)))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.adjPairs (instHAppendOfAppend.hAppend u (List.cons x List.nil)))       (RoteFibonacciReversal.adjPairs (List.cons x v)))",
+      "RoteFibonacciReversal.applyMorph_f5_preserves_valid2": "∀ (w : List (Fin 5)),   Eq ((RoteFibonacciReversal.adjPairs w).all fun p => RoteFibonacciReversal.valid2B5 p.fst p.snd) Bool.true →     Eq       ((RoteFibonacciReversal.adjPairs (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.f5 w)).all fun p =>         RoteFibonacciReversal.valid2B5 p.fst p.snd)       Bool.true",
+      "RoteFibonacciReversal.iterMorph_f5_valid2": "∀ (k : Nat),   Eq     ((RoteFibonacciReversal.adjPairs           (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.f5 k (List.cons 0 List.nil))).all       fun p => RoteFibonacciReversal.valid2B5 p.fst p.snd)     Bool.true",
+      "RoteFibonacciReversal.adjPairs_getElem_mem": "∀ {α : Type u_1} (w : List α) (n : Nat) (hn : instLTNat.lt (instHAdd.hAdd n 1) w.length),   List.instMembership.mem (RoteFibonacciReversal.adjPairs w)     { fst := List.instGetElemNatLtLength.getElem w n ⋯,       snd := List.instGetElemNatLtLength.getElem w (instHAdd.hAdd n 1) hn }",
+      "RoteFibonacciReversal.b5_valid2": "∀ (n : Nat),   Eq (RoteFibonacciReversal.valid2B5 (RoteFibonacciReversal.b5 n) (RoteFibonacciReversal.b5 (instHAdd.hAdd n 1)))     Bool.true",
+      "RoteFibonacciReversal.b5_after_two": "∀ {n : Nat},   Eq (RoteFibonacciReversal.b5 n) 2 →     Or (Eq (RoteFibonacciReversal.b5 (instHAdd.hAdd n 1)) 1) (Eq (RoteFibonacciReversal.b5 (instHAdd.hAdd n 1)) 3)",
+      "RoteFibonacciReversal.b5_zero": "Eq (RoteFibonacciReversal.b5 0) 0",
+      "RoteFibonacciReversal.b5_one": "Eq (RoteFibonacciReversal.b5 1) 1",
+      "RoteFibonacciReversal.gRfLen_zero": "Eq (RoteFibonacciReversal.gRfLen 0) 0",
+      "RoteFibonacciReversal.gRfLen_succ": "∀ (n : Nat),   Eq (RoteFibonacciReversal.gRfLen (instHAdd.hAdd n 1))     (instHAdd.hAdd (RoteFibonacciReversal.gRfLen n) (RoteFibonacciReversal.gRf (RoteFibonacciReversal.b5 n)).length)",
+      "RoteFibonacciReversal.gRf_length_cases": "∀ (a : Fin 5),   Or (And (Eq a 2) (Eq (RoteFibonacciReversal.gRf a).length 0))     (And (Ne a 2) (Eq (RoteFibonacciReversal.gRf a).length 2))",
+      "RoteFibonacciReversal.gRfLen_ge_pair": "∀ (k : Nat),   instLENat.le (instHAdd.hAdd (instHMul.hMul 2 k) 2)     (RoteFibonacciReversal.gRfLen (instHAdd.hAdd (instHMul.hMul 2 k) 1))",
+      "RoteFibonacciReversal.gRfLen_ge": "∀ (n : Nat), instLENat.le n (RoteFibonacciReversal.gRfLen n)",
+      "RoteFibonacciReversal.gRfLen_mono": "∀ {m n : Nat}, instLENat.le m n → instLENat.le (RoteFibonacciReversal.gRfLen m) (RoteFibonacciReversal.gRfLen n)",
+      "RoteFibonacciReversal.applyMorph_gRf_prefix_le": "∀ {m n : Nat},   instLENat.le m n →     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.gRf           (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.b5 m)).IsPrefix       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.gRf         (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.b5 n))",
+      "RoteFibonacciReversal.wGrf_eq_applyMorph_getElem": "∀ {n k : Nat} (hk : instLTNat.lt n (RoteFibonacciReversal.gRfLen k)),   Eq (RoteFibonacciReversal.wGrf n)     (List.instGetElemNatLtLength.getElem       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.gRf         (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.b5 k))       n hk)",
+      "RoteFibonacciReversal.wGrf_prefix_gRf": "∀ (k : Nat),   Eq (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.wGrf (RoteFibonacciReversal.gRfLen k))     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.gRf       (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.b5 k))",
+      "RoteFibonacciReversal.wGrf_at_gRfLen": "∀ (k : Nat),   Eq     (RoteFibonacciReversal.sliceOne RoteFibonacciReversal.wGrf (RoteFibonacciReversal.gRfLen k)       (RoteFibonacciReversal.gRf (RoteFibonacciReversal.b5 k)).length)     (RoteFibonacciReversal.gRf (RoteFibonacciReversal.b5 k))",
+      "RoteFibonacciReversal.wGrf_next_bit": "∀ (k : Nat),   Eq (RoteFibonacciReversal.wGrf (RoteFibonacciReversal.gRfLen k))     (RoteFibonacciReversal.gRfNextBit (RoteFibonacciReversal.b5 k))",
+      "RoteFibonacciReversal.kappa_length_eq_gRf": "∀ (a b : Fin 5),   Eq (RoteFibonacciReversal.valid2B5 a b) Bool.true →     Eq (RoteFibonacciReversal.kappa a b).length (RoteFibonacciReversal.gRf a).length",
+      "RoteFibonacciReversal.kappa_eq_pair_bits": "∀ (a b : Fin 5),   Eq (RoteFibonacciReversal.valid2B5 a b) Bool.true →     Ne a 2 →       ∀ (hl : Eq (RoteFibonacciReversal.gRf a).length 2),         Eq (RoteFibonacciReversal.kappa a b)           (List.cons             (instBEqOfDecidableEq.beq (List.instGetElemNatLtLength.getElem (RoteFibonacciReversal.gRf a) 0 ⋯)               (List.instGetElemNatLtLength.getElem (RoteFibonacciReversal.gRf a) 1 ⋯))             (List.cons               (instBEqOfDecidableEq.beq (List.instGetElemNatLtLength.getElem (RoteFibonacciReversal.gRf a) 1 ⋯)                 (RoteFibonacciReversal.gRfNextBit b))               List.nil))",
+      "RoteFibonacciReversal.KPrefix_block": "∀ (i : Nat),   Eq     (RoteFibonacciReversal.sliceOne (RoteFibonacciReversal.eqDiff RoteFibonacciReversal.wGrf)       (RoteFibonacciReversal.gRfLen i) (RoteFibonacciReversal.gRf (RoteFibonacciReversal.b5 i)).length)     (RoteFibonacciReversal.kappa (RoteFibonacciReversal.b5 i) (RoteFibonacciReversal.b5 (instHAdd.hAdd i 1)))",
+      "RoteFibonacciReversal.KPrefix_eq_eqDiff_wGrf": "∀ (n : Nat),   Eq (RoteFibonacciReversal.KPrefix n)     (RoteFibonacciReversal.prefixOf (RoteFibonacciReversal.eqDiff RoteFibonacciReversal.wGrf)       (RoteFibonacciReversal.gRfLen n))",
+      "RoteFibonacciReversal.delay_relation": "∀ (a b : Fin 5),   Eq (RoteFibonacciReversal.valid2B5 a b) Bool.true →     Eq       (instHAppendOfAppend.hAppend         (instHAppendOfAppend.hAppend (RoteFibonacciReversal.uPos a) (RoteFibonacciReversal.KF a b))         (RoteFibonacciReversal.uNeg b))       (instHAppendOfAppend.hAppend         (instHAppendOfAppend.hAppend (RoteFibonacciReversal.uNeg a)           (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.fibMorph (RoteFibonacciReversal.kappa a b)))         (RoteFibonacciReversal.uPos b))",
+      "RoteFibonacciReversal.f5BlockStart_zero": "Eq (RoteFibonacciReversal.f5BlockStart 0) 0",
+      "RoteFibonacciReversal.f5BlockStart_succ": "∀ (n : Nat),   Eq (RoteFibonacciReversal.f5BlockStart (instHAdd.hAdd n 1))     (instHAdd.hAdd (RoteFibonacciReversal.f5BlockStart n)       (RoteFibonacciReversal.f5 (RoteFibonacciReversal.b5 n)).length)",
+      "RoteFibonacciReversal.b5_prefix_f5BlockStart": "∀ (n : Nat),   Eq (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.b5 (RoteFibonacciReversal.f5BlockStart n))     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.f5       (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.b5 n))",
+      "RoteFibonacciReversal.b5_at_f5BlockStart": "∀ (n : Nat),   Eq     (RoteFibonacciReversal.sliceOne RoteFibonacciReversal.b5 (RoteFibonacciReversal.f5BlockStart n)       (RoteFibonacciReversal.f5 (RoteFibonacciReversal.b5 n)).length)     (RoteFibonacciReversal.f5 (RoteFibonacciReversal.b5 n))",
+      "RoteFibonacciReversal.b5_at_f5BlockStart_head": "∀ (n : Nat),   Eq (RoteFibonacciReversal.b5 (RoteFibonacciReversal.f5BlockStart n))     (RoteFibonacciReversal.f5First (RoteFibonacciReversal.b5 n))",
+      "RoteFibonacciReversal.KPrefix_f5BlockStart_step": "∀ (n : Nat),   Eq (RoteFibonacciReversal.KPrefix (RoteFibonacciReversal.f5BlockStart (instHAdd.hAdd n 1)))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.KPrefix (RoteFibonacciReversal.f5BlockStart n))       (RoteFibonacciReversal.KF (RoteFibonacciReversal.b5 n) (RoteFibonacciReversal.b5 (instHAdd.hAdd n 1))))",
+      "RoteFibonacciReversal.KPrefix_telescope": "∀ (n : Nat),   Eq     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.KPrefix (RoteFibonacciReversal.f5BlockStart n))       (RoteFibonacciReversal.uNeg (RoteFibonacciReversal.b5 n)))     (instHAppendOfAppend.hAppend       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.fibMorph (RoteFibonacciReversal.KPrefix n))       (RoteFibonacciReversal.uPos (RoteFibonacciReversal.b5 n)))",
+      "RoteFibonacciReversal.eqDiff_wGrf_eq_fibWord": "∀ (j : Nat), Eq (RoteFibonacciReversal.eqDiff RoteFibonacciReversal.wGrf j) (RoteFibonacciReversal.fibWord j)",
+      "RoteFibonacciReversal.wGrf_zero": "Eq (RoteFibonacciReversal.wGrf 0) Bool.false",
+      "RoteFibonacciReversal.wGrf_eq_floor_mod2": "∀ (n : Nat),   Eq (RoteFibonacciReversal.wGrf n)     (((instHMod.hMod (Int.floor (instHDiv.hDiv (instHAdd.hAdd n 1).cast RoteFibonacciReversal.φ)) 2).instDecidableEq           1).decide       (Eq (instHMod.hMod (Int.floor (instHDiv.hDiv (instHAdd.hAdd n 1).cast RoteFibonacciReversal.φ)) 2) 1))",
+      "RoteFibonacciReversal.wGrf_succ_eq_not_roteFib": "∀ (n : Nat), Eq (RoteFibonacciReversal.wGrf (instHAdd.hAdd n 1)) (RoteFibonacciReversal.roteFib n).not",
+      "RoteFibonacciReversal.fract_fract_add": "∀ (x y : Real), Eq (Int.fract (instHAdd.hAdd (Int.fract x) y)) (Int.fract (instHAdd.hAdd x y))",
+      "RoteFibonacciReversal.fract_add_fract": "∀ (x y : Real), Eq (Int.fract (instHAdd.hAdd x (Int.fract y))) (Int.fract (instHAdd.hAdd x y))",
+      "RoteFibonacciReversal.fract_nat_mul_fract": "∀ (m : Nat) (x : Real), Eq (Int.fract (instHMul.hMul m.cast (Int.fract x))) (Int.fract (instHMul.hMul m.cast x))",
+      "RoteFibonacciReversal.uniform_kronecker_dense": "∀ (θ : Real),   (∀ (d : Nat), instLENat.le 1 d → Ne (Int.fract (instHMul.hMul d.cast θ)) 0) →     ∀ (a b : Real),       Real.instLE.le 0 a →         Real.instLT.lt a b →           Real.instLE.le b 1 →             Exists fun M =>               ∀ (u₀ : Real),                 Exists fun k =>                   And (instLENat.le k M)                     (And (Real.instLT.lt a (Int.fract (instHAdd.hAdd u₀ (instHMul.hMul k.cast θ))))                       (Real.instLT.lt (Int.fract (instHAdd.hAdd u₀ (instHMul.hMul k.cast θ))) b))",
+      "RoteFibonacciReversal.floor_mod2_eq_one_iff_fract_half": "∀ (x : Real), Iff (Eq (instHMod.hMod (Int.floor x) 2) 1) (Real.instLE.le (1 / 2) (Int.fract (instHDiv.hDiv x 2)))",
+      "RoteFibonacciReversal.wGrf_eq_rotCode": "∀ (n : Nat),   Eq (RoteFibonacciReversal.wGrf n)     (RoteFibonacciReversal.rotCode (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ)) n)",
+      "RoteFibonacciReversal.roteFib_eq_rotCode": "∀ (n : Nat),   Eq (RoteFibonacciReversal.roteFib n)     (RoteFibonacciReversal.rotCode       (instHAdd.hAdd (1 / 2) (instHMul.hMul 2 (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ)))) n)",
+      "RoteFibonacciReversal.avoidsCuts_of_shift": "∀ (k₀ : Nat),   instLENat.le 1 k₀ →     ∀ (c : Int),       RoteFibonacciReversal.AvoidsCuts         (instHAdd.hAdd (instHDiv.hDiv c.cast 2)           (instHMul.hMul k₀.cast (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ))))",
+      "RoteFibonacciReversal.avoidsCuts_wGrf": "RoteFibonacciReversal.AvoidsCuts (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ))",
+      "RoteFibonacciReversal.avoidsCuts_roteFib": "RoteFibonacciReversal.AvoidsCuts   (instHAdd.hAdd (1 / 2) (instHMul.hMul 2 (instHDiv.hDiv 1 (instHMul.hMul 2 RoteFibonacciReversal.φ))))",
+      "RoteFibonacciReversal.avoidsCuts_add_half": "∀ {t : Real}, RoteFibonacciReversal.AvoidsCuts t → RoteFibonacciReversal.AvoidsCuts (instHAdd.hAdd t (1 / 2))",
+      "RoteFibonacciReversal.rotCode_add_half": "∀ {t : Real},   RoteFibonacciReversal.AvoidsCuts t →     ∀ (n : Nat), Eq (RoteFibonacciReversal.rotCode (instHAdd.hAdd t (1 / 2)) n) (RoteFibonacciReversal.rotCode t n).not",
+      "RoteFibonacciReversal.rotCode_cylinder_open": "∀ {t : Real},   RoteFibonacciReversal.AvoidsCuts t →     ∀ (i L : Nat),       Exists fun a =>         Exists fun b =>           And (Real.instLE.le 0 a)             (And (Real.instLT.lt a b)               (And (Real.instLE.le b 1)                 (∀ (s : Real),                   Real.instLT.lt a (Int.fract s) →                     Real.instLT.lt (Int.fract s) b →                       Eq (RoteFibonacciReversal.sliceOne (RoteFibonacciReversal.rotCode s) 0 L)                         (RoteFibonacciReversal.sliceOne (RoteFibonacciReversal.rotCode t) i L))))",
+      "RoteFibonacciReversal.rotCode_same_factors": "∀ {t₁ t₂ : Real},   RoteFibonacciReversal.AvoidsCuts t₁ →     RoteFibonacciReversal.AvoidsCuts t₂ →       RoteFibonacciReversal.HasSameFactorsOne (RoteFibonacciReversal.rotCode t₁) (RoteFibonacciReversal.rotCode t₂)",
+      "RoteFibonacciReversal.wGrf_hasSameFactors_roteFib": "RoteFibonacciReversal.HasSameFactorsOne RoteFibonacciReversal.wGrf RoteFibonacciReversal.roteFib",
+      "RoteFibonacciReversal.roteFib_factors_closed_comp": "∀ (u : List Bool),   Iff (RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.roteFib u)     (RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.roteFib (RoteFibonacciReversal.compWord u))",
+      "RoteFibonacciReversal.roteFib_uniformly_recurrent": "RoteFibonacciReversal.UniformlyRecurrentOne RoteFibonacciReversal.roteFib",
+      "RoteFibonacciReversal.roteFib_not_eventuallyPeriodic": "Not (RoteFibonacciReversal.EventuallyPeriodicOne RoteFibonacciReversal.roteFib)",
+      "RoteFibonacciReversal.fibWord_not_eventuallyPeriodic": "Not (RoteFibonacciReversal.EventuallyPeriodicOne RoteFibonacciReversal.fibWord)",
+      "RoteFibonacciReversal.mem_factorsOfLen_iff": "∀ (x : Nat → Bool) (n : Nat) (w : List Bool),   Iff (SetLike.instMembership.mem (RoteFibonacciReversal.factorsOfLen x n) w)     (And (Eq w.length n) (RoteFibonacciReversal.IsFactorOne x w))",
+      "RoteFibonacciReversal.factorComplexity_zero": "∀ (x : Nat → Bool), Eq (RoteFibonacciReversal.factorComplexity x 0) 1",
+      "RoteFibonacciReversal.morse_hedlund_lower": "∀ (x : Nat → Bool),   Not (RoteFibonacciReversal.EventuallyPeriodicOne x) →     ∀ (n : Nat), instLENat.le (instHAdd.hAdd n 1) (RoteFibonacciReversal.factorComplexity x n)",
+      "RoteFibonacciReversal.fibWord_factor_complexity": "∀ (m : Nat), Eq (RoteFibonacciReversal.factorComplexity RoteFibonacciReversal.fibWord m) (instHAdd.hAdd m 1)",
+      "RoteFibonacciReversal.eqDiffList_length": "∀ (w : List Bool), Eq (RoteFibonacciReversal.eqDiffList w).length (instHSub.hSub w.length 1)",
+      "RoteFibonacciReversal.decodeEqDiff_length": "∀ (b : Bool) (ds : List Bool), Eq (RoteFibonacciReversal.decodeEqDiff b ds).length (instHAdd.hAdd ds.length 1)",
+      "RoteFibonacciReversal.eqDiffList_sliceOne": "∀ (x : Nat → Bool) (i n : Nat),   Eq (RoteFibonacciReversal.eqDiffList (RoteFibonacciReversal.sliceOne x i (instHAdd.hAdd n 1)))     (RoteFibonacciReversal.sliceOne (RoteFibonacciReversal.eqDiff x) i n)",
+      "RoteFibonacciReversal.roteFib_factor_complexity": "∀ {n : Nat},   instLENat.le 1 n → Eq (RoteFibonacciReversal.factorComplexity RoteFibonacciReversal.roteFib n) (instHMul.hMul 2 n)",
+      "RoteFibonacciReversal.fib_div_phi_approx": "∀ (n : Nat),   Eq (instHSub.hSub (instHDiv.hDiv (Nat.fib (instHAdd.hAdd n 1)).cast RoteFibonacciReversal.φ) (Nat.fib n).cast)     (instHDiv.hDiv (instHPow.hPow (-1) n) (instHPow.hPow RoteFibonacciReversal.φ (instHAdd.hAdd n 1)))",
+      "RoteFibonacciReversal.fib_binet_real": "∀ (n : Nat),   Eq (instHMul.hMul (Nat.fib n).cast (Real.sqrt 5))     (instHSub.hSub (instHPow.hPow RoteFibonacciReversal.φ n)       (instHPow.hPow (instHDiv.hDiv (-1) RoteFibonacciReversal.φ) n))",
+      "RoteFibonacciReversal.two_dvd_fib_three_mul": "∀ (k : Nat), Nat.instDvd.dvd 2 (Nat.fib (instHMul.hMul 3 k))",
+      "RoteFibonacciReversal.fib_ge_pred": "∀ (n : Nat), instLENat.le 4 n → instLENat.le (instHSub.hSub n 1) (Nat.fib n)",
+      "RoteFibonacciReversal.roteFib_fib_power": "∀ (k : Nat),   have m := instHAdd.hAdd (instHMul.hMul 6 k) 4;   have u :=     RoteFibonacciReversal.sliceOne RoteFibonacciReversal.roteFib (instHSub.hSub (Nat.fib (instHAdd.hAdd m 1)) 1)       (instHSub.hSub (instHAdd.hAdd (Nat.fib m) (Nat.fib (instHAdd.hAdd m 2))) 1);   And (RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.roteFib u) (RoteFibonacciReversal.IsPeriod u (Nat.fib m))",
+      "RoteFibonacciReversal.roteFib_has_pow_approaching_two_add_phi": "∀ (ε : Real),   Real.instLT.lt 0 ε →     Exists fun u =>       Exists fun p =>         And (Ne u List.nil)           (And (instLENat.le 1 p)             (And (RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.roteFib u)               (And (RoteFibonacciReversal.IsPeriod u p)                 (Real.instLT.lt (instHSub.hSub (instHAdd.hAdd 2 RoteFibonacciReversal.φ) ε)                   (instHDiv.hDiv u.length.cast p.cast)))))",
+      "RoteFibonacciReversal.iterMorph_Phi_three_conj": "∀ (u : List RoteFibonacciReversal.SL),   Eq     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 3 u)       RoteFibonacciReversal.cWord)     (instHAppendOfAppend.hAppend RoteFibonacciReversal.cWord       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.theta u))",
+      "RoteFibonacciReversal.blk_reverse": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.blk sp a).reverse (RoteFibonacciReversal.blk sp a)",
+      "RoteFibonacciReversal.blk_ne_nil": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SL), Ne (RoteFibonacciReversal.blk sp a) List.nil",
+      "RoteFibonacciReversal.blk_S_length_le": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SL),   instLENat.le (RoteFibonacciReversal.blk sp RoteFibonacciReversal.SL.S).length (RoteFibonacciReversal.blk sp a).length",
+      "RoteFibonacciReversal.applyPhase_not": "∀ (ph : Bool) (w : List Bool),   Eq (RoteFibonacciReversal.applyPhase ph.not w)     (RoteFibonacciReversal.compWord (RoteFibonacciReversal.applyPhase ph w))",
+      "RoteFibonacciReversal.applyPhase_append": "∀ (ph : Bool) (u v : List Bool),   Eq (RoteFibonacciReversal.applyPhase ph (instHAppendOfAppend.hAppend u v))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.applyPhase ph u) (RoteFibonacciReversal.applyPhase ph v))",
+      "RoteFibonacciReversal.applyPhase_reverse": "∀ (ph : Bool) (w : List Bool),   Eq (RoteFibonacciReversal.applyPhase ph w).reverse (RoteFibonacciReversal.applyPhase ph w.reverse)",
+      "RoteFibonacciReversal.applyPhase_length": "∀ (ph : Bool) (w : List Bool), Eq (RoteFibonacciReversal.applyPhase ph w).length w.length",
+      "RoteFibonacciReversal.flipParity_succ": "∀ (ph : Bool) (n : Nat),   Eq (RoteFibonacciReversal.flipParity ph (instHAdd.hAdd n 1)) (RoteFibonacciReversal.flipParity ph.not n)",
+      "RoteFibonacciReversal.flipParity_not": "∀ (ph : Bool) (n : Nat), Eq (RoteFibonacciReversal.flipParity ph.not n) (RoteFibonacciReversal.flipParity ph n).not",
+      "RoteFibonacciReversal.flipParity_add": "∀ (ph : Bool) (m n : Nat),   Eq (RoteFibonacciReversal.flipParity (RoteFibonacciReversal.flipParity ph m) n)     (RoteFibonacciReversal.flipParity ph (instHAdd.hAdd m n))",
+      "RoteFibonacciReversal.H_singleton": "∀ (sp : RoteFibonacciReversal.SuitablePair) (ph : Bool) (a : RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.H sp ph (List.cons a List.nil))     (RoteFibonacciReversal.applyPhase ph (RoteFibonacciReversal.blk sp a))",
+      "RoteFibonacciReversal.H_append": "∀ (sp : RoteFibonacciReversal.SuitablePair) (ph : Bool) (u v : List RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.H sp ph (instHAppendOfAppend.hAppend u v))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.H sp ph u)       (RoteFibonacciReversal.H sp (RoteFibonacciReversal.flipParity ph u.length) v))",
+      "RoteFibonacciReversal.H_comp": "∀ (sp : RoteFibonacciReversal.SuitablePair) (ph : Bool) (u : List RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.H sp ph.not u) (RoteFibonacciReversal.compWord (RoteFibonacciReversal.H sp ph u))",
+      "RoteFibonacciReversal.H_reverse": "∀ (sp : RoteFibonacciReversal.SuitablePair) (ph : Bool) (u : List RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.H sp ph u).reverse     (RoteFibonacciReversal.H sp (RoteFibonacciReversal.flipParity ph (instHAdd.hAdd u.length 1)) u.reverse)",
+      "RoteFibonacciReversal.H_length_ge": "∀ (sp : RoteFibonacciReversal.SuitablePair) (ph : Bool) (u : List RoteFibonacciReversal.SL),   instLENat.le (instHMul.hMul u.length (RoteFibonacciReversal.blk sp RoteFibonacciReversal.SL.S).length)     (RoteFibonacciReversal.H sp ph u).length",
+      "RoteFibonacciReversal.containsXXXR_comp": "∀ {w : List Bool},   RoteFibonacciReversal.ContainsXXXR w → RoteFibonacciReversal.ContainsXXXR (RoteFibonacciReversal.compWord w)",
+      "RoteFibonacciReversal.containsXXXR_of_infix": "∀ {u v : List Bool}, u.IsInfix v → RoteFibonacciReversal.ContainsXXXR u → RoteFibonacciReversal.ContainsXXXR v",
+      "RoteFibonacciReversal.evalSym_append": "∀ (sp : RoteFibonacciReversal.SuitablePair) (u v : List RoteFibonacciReversal.SymAtom),   Eq (RoteFibonacciReversal.evalSym sp (instHAppendOfAppend.hAppend u v))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.evalSym sp u) (RoteFibonacciReversal.evalSym sp v))",
+      "RoteFibonacciReversal.evalAtom_ne_nil": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SymAtom),   Ne (RoteFibonacciReversal.evalAtom sp a) List.nil",
+      "RoteFibonacciReversal.evalSym_ne_nil": "∀ (sp : RoteFibonacciReversal.SuitablePair) {w : List RoteFibonacciReversal.SymAtom},   Ne w List.nil → Ne (RoteFibonacciReversal.evalSym sp w) List.nil",
+      "RoteFibonacciReversal.evalAtom_revAtom": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SymAtom),   Eq (RoteFibonacciReversal.evalAtom sp (RoteFibonacciReversal.revAtom a)) (RoteFibonacciReversal.evalAtom sp a).reverse",
+      "RoteFibonacciReversal.evalAtom_barAtom": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SymAtom),   Eq (RoteFibonacciReversal.evalAtom sp (RoteFibonacciReversal.barAtom a))     (RoteFibonacciReversal.compWord (RoteFibonacciReversal.evalAtom sp a))",
+      "RoteFibonacciReversal.evalSym_revSym": "∀ (sp : RoteFibonacciReversal.SuitablePair) (w : List RoteFibonacciReversal.SymAtom),   Eq (RoteFibonacciReversal.evalSym sp (RoteFibonacciReversal.revSym w)) (RoteFibonacciReversal.evalSym sp w).reverse",
+      "RoteFibonacciReversal.evalSym_barSym": "∀ (sp : RoteFibonacciReversal.SuitablePair) (w : List RoteFibonacciReversal.SymAtom),   Eq (RoteFibonacciReversal.evalSym sp (RoteFibonacciReversal.barSym w))     (RoteFibonacciReversal.compWord (RoteFibonacciReversal.evalSym sp w))",
+      "RoteFibonacciReversal.evalSym_rep0": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SL) (idx : Nat),   Eq (RoteFibonacciReversal.evalSym sp (RoteFibonacciReversal.rep0 a idx)) (RoteFibonacciReversal.blk sp a)",
+      "RoteFibonacciReversal.evalSym_repOf": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SL) (ph : Bool) (idx : Nat),   Eq (RoteFibonacciReversal.evalSym sp (RoteFibonacciReversal.repOf a ph idx))     (RoteFibonacciReversal.applyPhase ph (RoteFibonacciReversal.blk sp a))",
+      "RoteFibonacciReversal.evalSym_expandWord": "∀ (sp : RoteFibonacciReversal.SuitablePair) (u : List RoteFibonacciReversal.SL) (choices : List Nat) (ph : Bool),   Eq (RoteFibonacciReversal.evalSym sp (RoteFibonacciReversal.expandWord u choices ph))     (RoteFibonacciReversal.H sp ph u)",
+      "RoteFibonacciReversal.list_split_three_slices": "∀ {α : Type u_1} (l : List α) (s k : Nat),   Eq l     (instHAppendOfAppend.hAppend       (instHAppendOfAppend.hAppend         (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend (List.take s l) (List.take k (List.drop s l)))           (List.take k (List.drop (instHAdd.hAdd s k) l)))         (List.take k (List.drop (instHAdd.hAdd s (instHMul.hMul 2 k)) l)))       (List.drop (instHAdd.hAdd s (instHMul.hMul 3 k)) l))",
+      "RoteFibonacciReversal.checkSymCert_sound": "∀ (cert : RoteFibonacciReversal.SymCert),   Eq (RoteFibonacciReversal.checkSymCert cert) Bool.true →     ∀ (sp : RoteFibonacciReversal.SuitablePair),       RoteFibonacciReversal.ContainsXXXR (RoteFibonacciReversal.H sp Bool.false cert.word)",
+      "RoteFibonacciReversal.currie_rampersad_lemma4": "∀ (sp : RoteFibonacciReversal.SuitablePair) (b : List RoteFibonacciReversal.SL),   List.instMembership.mem RoteFibonacciReversal.B_set b →     ∀ (ph : Bool), RoteFibonacciReversal.ContainsXXXR (RoteFibonacciReversal.H sp ph b)",
+      "RoteFibonacciReversal.nextPair_blk_S": "∀ (sp : RoteFibonacciReversal.SuitablePair),   Eq (RoteFibonacciReversal.blk (RoteFibonacciReversal.nextPair sp) RoteFibonacciReversal.SL.S)     (RoteFibonacciReversal.H sp Bool.false RoteFibonacciReversal.SigmaWord)",
+      "RoteFibonacciReversal.nextPair_blk_L": "∀ (sp : RoteFibonacciReversal.SuitablePair),   Eq (RoteFibonacciReversal.blk (RoteFibonacciReversal.nextPair sp) RoteFibonacciReversal.SL.L)     (RoteFibonacciReversal.H sp Bool.false RoteFibonacciReversal.LambdaWord)",
+      "RoteFibonacciReversal.nextPair_blk": "∀ (sp : RoteFibonacciReversal.SuitablePair) (a : RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.blk (RoteFibonacciReversal.nextPair sp) a)     (RoteFibonacciReversal.H sp Bool.false (RoteFibonacciReversal.theta a))",
+      "RoteFibonacciReversal.H_nextPair": "∀ (sp : RoteFibonacciReversal.SuitablePair) (ph : Bool) (u : List RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.H (RoteFibonacciReversal.nextPair sp) ph u)     (RoteFibonacciReversal.H sp ph (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.theta u))",
+      "RoteFibonacciReversal.levelPair_blk_S_length_step": "∀ (sp : RoteFibonacciReversal.SuitablePair),   instLENat.le (instHMul.hMul 13 (RoteFibonacciReversal.blk sp RoteFibonacciReversal.SL.S).length)     (RoteFibonacciReversal.blk (RoteFibonacciReversal.nextPair sp) RoteFibonacciReversal.SL.S).length",
+      "RoteFibonacciReversal.levelPair_blk_S_length_ge": "∀ (i : Nat),   instLENat.le (instHMul.hMul 5 (instHPow.hPow 2 i))     (RoteFibonacciReversal.blk (RoteFibonacciReversal.levelPair i) RoteFibonacciReversal.SL.S).length",
+      "RoteFibonacciReversal.sliceTwo_length": "∀ {α : Type u_1} (x : Int → α) (i : Int) (n : Nat), Eq (RoteFibonacciReversal.sliceTwo x i n).length n",
+      "RoteFibonacciReversal.sliceTwo_getElem": "∀ {α : Type u_1} (x : Int → α) (i : Int) (n k : Nat) (hk : instLTNat.lt k n),   Eq (List.instGetElemNatLtLength.getElem (RoteFibonacciReversal.sliceTwo x i n) k ⋯) (x (instHAdd.hAdd i k.cast))",
+      "RoteFibonacciReversal.sliceTwo_zero": "∀ {α : Type u_1} (x : Int → α) (i : Int), Eq (RoteFibonacciReversal.sliceTwo x i 0) List.nil",
+      "RoteFibonacciReversal.sliceTwo_add": "∀ {α : Type u_1} (x : Int → α) (i : Int) (m n : Nat),   Eq (RoteFibonacciReversal.sliceTwo x i (instHAdd.hAdd m n))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.sliceTwo x i m)       (RoteFibonacciReversal.sliceTwo x (instHAdd.hAdd i m.cast) n))",
+      "RoteFibonacciReversal.sliceTwo_succ": "∀ {α : Type u_1} (x : Int → α) (i : Int) (n : Nat),   Eq (RoteFibonacciReversal.sliceTwo x i (instHAdd.hAdd n 1))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.sliceTwo x i n)       (List.cons (x (instHAdd.hAdd i n.cast)) List.nil))",
+      "RoteFibonacciReversal.sliceTwo_eq_iff": "∀ {α : Type u_1} (x : Int → α) (i : Int) (w : List α),   Iff (Eq (RoteFibonacciReversal.sliceTwo x i w.length) w)     (∀ (k : Nat) (hk : instLTNat.lt k w.length),       Eq (x (instHAdd.hAdd i k.cast)) (List.instGetElemNatLtLength.getElem w k hk))",
+      "RoteFibonacciReversal.sliceTwo_eq_of_len": "∀ {α : Type u_1} (x : Int → α) (i : Int) (n : Nat) (w : List α),   Eq n w.length →     (∀ (k : Nat) (hk : instLTNat.lt k w.length),         Eq (x (instHAdd.hAdd i k.cast)) (List.instGetElemNatLtLength.getElem w k hk)) →       Eq (RoteFibonacciReversal.sliceTwo x i n) w",
+      "RoteFibonacciReversal.isFactorTwo_of_infix": "∀ {α : Type u_1} {x : Int → α} {u v : List α},   u.IsInfix v → RoteFibonacciReversal.IsFactorTwo x v → RoteFibonacciReversal.IsFactorTwo x u",
+      "RoteFibonacciReversal.RecurrentOne.exists_ge": "∀ {α : Type u_1} {x : Nat → α},   RoteFibonacciReversal.RecurrentOne x →     ∀ {w : List α},       RoteFibonacciReversal.IsFactorOne x w →         ∀ (N : Nat), Exists fun i => And (instLENat.le N i) (Eq (RoteFibonacciReversal.sliceOne x i w.length) w)",
+      "RoteFibonacciReversal.RecurrentOne.periodic_of_eventuallyPeriodic": "∀ {α : Type u_1} {x : Nat → α},   RoteFibonacciReversal.RecurrentOne x →     RoteFibonacciReversal.EventuallyPeriodicOne x → RoteFibonacciReversal.PeriodicOne x",
+      "RoteFibonacciReversal.step0Center_strict_step": "∀ (x : Nat → Bool) (hx : RoteFibonacciReversal.RecurrentOne x) (k : Nat),   instLENat.le (instHAdd.hAdd (RoteFibonacciReversal.step0Center x hx k) 1)     (RoteFibonacciReversal.step0Center x hx (instHAdd.hAdd k 1))",
+      "RoteFibonacciReversal.step0Center_ge": "∀ (x : Nat → Bool) (hx : RoteFibonacciReversal.RecurrentOne x) (k : Nat),   instLENat.le k (RoteFibonacciReversal.step0Center x hx k)",
+      "RoteFibonacciReversal.step0Center_mono": "∀ (x : Nat → Bool) (hx : RoteFibonacciReversal.RecurrentOne x) {m n : Nat},   instLENat.le m n → instLENat.le (RoteFibonacciReversal.step0Center x hx m) (RoteFibonacciReversal.step0Center x hx n)",
+      "RoteFibonacciReversal.step0Center_agree_step": "∀ (x : Nat → Bool) (hx : RoteFibonacciReversal.RecurrentOne x) (k : Nat) (t : Int),   Int.instLEInt.le (Int.instNegInt.neg (RoteFibonacciReversal.step0Center x hx k).cast) t →     Int.instLEInt.le t (RoteFibonacciReversal.step0Center x hx k).cast →       Eq (x (instHAdd.hAdd (RoteFibonacciReversal.step0Center x hx (instHAdd.hAdd k 1)).cast t).toNat)         (x (instHAdd.hAdd (RoteFibonacciReversal.step0Center x hx k).cast t).toNat)",
+      "RoteFibonacciReversal.step0Center_agree_le": "∀ (x : Nat → Bool) (hx : RoteFibonacciReversal.RecurrentOne x) {k m : Nat},   instLENat.le k m →     ∀ (t : Int),       Int.instLEInt.le (Int.instNegInt.neg (RoteFibonacciReversal.step0Center x hx k).cast) t →         Int.instLEInt.le t (RoteFibonacciReversal.step0Center x hx k).cast →           Eq (x (instHAdd.hAdd (RoteFibonacciReversal.step0Center x hx m).cast t).toNat)             (x (instHAdd.hAdd (RoteFibonacciReversal.step0Center x hx k).cast t).toNat)",
+      "RoteFibonacciReversal.oneSided_to_twoSided": "∀ (x : Nat → Bool),   RoteFibonacciReversal.RecurrentOne x →     Exists fun y =>       And (∀ (u : List Bool), Iff (RoteFibonacciReversal.IsFactorTwo y u) (RoteFibonacciReversal.IsFactorOne x u))         (And (RoteFibonacciReversal.RecurrentTwo y)           (And (RoteFibonacciReversal.PeriodicTwo y → RoteFibonacciReversal.PeriodicOne x)             (RoteFibonacciReversal.AvoidsXXXROne x → RoteFibonacciReversal.AvoidsXXXRTwo y)))",
+      "RoteFibonacciReversal.blkStart_zero": "∀ {α : Type u_1} (len : α → Nat) (y : Int → α), Eq (RoteFibonacciReversal.blkStart len y 0) 0",
+      "RoteFibonacciReversal.blkStart_succ": "∀ {α : Type u_1} (len : α → Nat) (y : Int → α) (k : Int),   Eq (RoteFibonacciReversal.blkStart len y (instHAdd.hAdd k 1))     (instHAdd.hAdd (RoteFibonacciReversal.blkStart len y k) (len (y k)).cast)",
+      "RoteFibonacciReversal.blkStart_pred": "∀ {α : Type u_1} (len : α → Nat) (y : Int → α) (k : Int),   Eq (RoteFibonacciReversal.blkStart len y (instHSub.hSub k 1))     (instHSub.hSub (RoteFibonacciReversal.blkStart len y k) (len (y (instHSub.hSub k 1))).cast)",
+      "RoteFibonacciReversal.blkStart_strictMono": "∀ {α : Type u_1} {len : α → Nat},   (∀ (a : α), instLTNat.lt 0 (len a)) → ∀ (y : Int → α), StrictMono (RoteFibonacciReversal.blkStart len y)",
+      "RoteFibonacciReversal.blkStart_ge_self": "∀ {α : Type u_1} {len : α → Nat},   (∀ (a : α), instLTNat.lt 0 (len a)) →     ∀ (y : Int → α) (n : Nat), Int.instLEInt.le n.cast (RoteFibonacciReversal.blkStart len y n.cast)",
+      "RoteFibonacciReversal.blkStart_le_self_neg": "∀ {α : Type u_1} {len : α → Nat},   (∀ (a : α), instLTNat.lt 0 (len a)) →     ∀ (y : Int → α) (n : Nat),       Int.instLEInt.le (RoteFibonacciReversal.blkStart len y (Int.instNegInt.neg n.cast)) (Int.instNegInt.neg n.cast)",
+      "RoteFibonacciReversal.exists_blkStart_bracket": "∀ {α : Type u_1} {len : α → Nat},   (∀ (a : α), instLTNat.lt 0 (len a)) →     ∀ (y : Int → α) (n : Int),       Exists fun k =>         And (Int.instLEInt.le (RoteFibonacciReversal.blkStart len y k) n)           (Int.instLTInt.lt n (RoteFibonacciReversal.blkStart len y (instHAdd.hAdd k 1)))",
+      "RoteFibonacciReversal.isMorphImage_slice": "∀ {α : Type u_1} {β : Type u_2} {f : α → List β} {x : Int → β} {y : Int → α} {s : Int},   (∀ (k : Int),       Eq         (RoteFibonacciReversal.sliceTwo x (instHAdd.hAdd s (RoteFibonacciReversal.blkStart (fun a => (f a).length) y k))           (f (y k)).length)         (f (y k))) →     ∀ (k : Int) (m : Nat),       Eq         (RoteFibonacciReversal.sliceTwo x (instHAdd.hAdd s (RoteFibonacciReversal.blkStart (fun a => (f a).length) y k))           (RoteFibonacciReversal.applyMorph f (RoteFibonacciReversal.sliceTwo y k m)).length)         (RoteFibonacciReversal.applyMorph f (RoteFibonacciReversal.sliceTwo y k m))",
+      "RoteFibonacciReversal.isMorphImage_factor": "∀ {α : Type u_1} {β : Type u_2} {f : α → List β} {x : Int → β} {y : Int → α},   RoteFibonacciReversal.IsMorphImage f x y →     ∀ {u : List α},       RoteFibonacciReversal.IsFactorTwo y u → RoteFibonacciReversal.IsFactorTwo x (RoteFibonacciReversal.applyMorph f u)",
+      "RoteFibonacciReversal.isHImage_slice_H": "∀ {sp : RoteFibonacciReversal.SuitablePair} {x : Int → Bool} {y : Int → RoteFibonacciReversal.SL} {s : Int} {ph : Bool},   (∀ (k : Int),       Eq         (RoteFibonacciReversal.sliceTwo x           (instHAdd.hAdd s (RoteFibonacciReversal.blkStart (fun a => (RoteFibonacciReversal.blk sp a).length) y k))           (RoteFibonacciReversal.blk sp (y k)).length)         (RoteFibonacciReversal.applyPhase (ite (Eq (instHMod.hMod k 2) 0) ph ph.not)           (RoteFibonacciReversal.blk sp (y k)))) →     ∀ (k : Int) (m : Nat),       have phk := ite (Eq (instHMod.hMod k 2) 0) ph ph.not;       Eq         (RoteFibonacciReversal.sliceTwo x           (instHAdd.hAdd s (RoteFibonacciReversal.blkStart (fun a => (RoteFibonacciReversal.blk sp a).length) y k))           (RoteFibonacciReversal.H sp phk (RoteFibonacciReversal.sliceTwo y k m)).length)         (RoteFibonacciReversal.H sp phk (RoteFibonacciReversal.sliceTwo y k m))",
+      "RoteFibonacciReversal.isHImage_avoids_B_set": "∀ {sp : RoteFibonacciReversal.SuitablePair} {x : Int → Bool} {y : Int → RoteFibonacciReversal.SL},   RoteFibonacciReversal.IsHImage sp x y →     RoteFibonacciReversal.AvoidsXXXRTwo x →       ∀ (b : List RoteFibonacciReversal.SL),         List.instMembership.mem RoteFibonacciReversal.B_set b → Not (RoteFibonacciReversal.IsFactorTwo y b)",
+      "RoteFibonacciReversal.isHImage_factor_in_two_blocks": "∀ {sp : RoteFibonacciReversal.SuitablePair} {x : Int → Bool} {y : Int → RoteFibonacciReversal.SL},   RoteFibonacciReversal.IsHImage sp x y →     ∀ {v : List Bool},       RoteFibonacciReversal.IsFactorTwo x v →         instLENat.le v.length (RoteFibonacciReversal.blk sp RoteFibonacciReversal.SL.S).length →           Exists fun k =>             Exists fun ph =>               v.IsInfix (RoteFibonacciReversal.H sp ph (List.cons (y k) (List.cons (y (instHAdd.hAdd k 1)) List.nil)))",
+      "RoteFibonacciReversal.blkStart_comp": "∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} (f : β → List γ) (g : α → List β) {y : Int → β} {z : Int → α} {sg : Int},   (∀ (k : Int),       Eq         (RoteFibonacciReversal.sliceTwo y           (instHAdd.hAdd sg (RoteFibonacciReversal.blkStart (fun a => (g a).length) z k)) (g (z k)).length)         (g (z k))) →     ∀ (k : Int),       Eq         (RoteFibonacciReversal.blkStart (fun b => (f b).length) y           (instHAdd.hAdd sg (RoteFibonacciReversal.blkStart (fun a => (g a).length) z k)))         (instHAdd.hAdd (RoteFibonacciReversal.blkStart (fun b => (f b).length) y sg)           (RoteFibonacciReversal.blkStart (fun a => (RoteFibonacciReversal.applyMorph f (g a)).length) z k))",
+      "RoteFibonacciReversal.isMorphImage_comp": "∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : β → List γ} {g : α → List β} {x : Int → γ} {y : Int → β}   {z : Int → α},   RoteFibonacciReversal.IsMorphImage f x y →     RoteFibonacciReversal.IsMorphImage g y z →       RoteFibonacciReversal.IsMorphImage (fun a => RoteFibonacciReversal.applyMorph f (g a)) x z",
+      "RoteFibonacciReversal.isMorphImage_Phi_three_to_theta": "∀ {y z : Int → RoteFibonacciReversal.SL},   RoteFibonacciReversal.IsMorphImage       (fun a => RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 3 (List.cons a List.nil)) y z →     RoteFibonacciReversal.IsMorphImage RoteFibonacciReversal.theta y z",
+      "RoteFibonacciReversal.isHImage_nextPair_of_theta": "∀ {sp : RoteFibonacciReversal.SuitablePair} {x : Int → Bool} {y z : Int → RoteFibonacciReversal.SL},   RoteFibonacciReversal.IsHImage sp x y →     RoteFibonacciReversal.IsMorphImage RoteFibonacciReversal.theta y z →       RoteFibonacciReversal.IsHImage (RoteFibonacciReversal.nextPair sp) x z",
+      "RoteFibonacciReversal.periodicTwo_of_isMorphImage": "∀ {α : Type u_1} {β : Type u_2} {f : α → List β},   (∀ (a : α), instLTNat.lt 0 (f a).length) →     ∀ {x : Int → β} {y : Int → α},       RoteFibonacciReversal.IsMorphImage f x y →         RoteFibonacciReversal.PeriodicTwo y → RoteFibonacciReversal.PeriodicTwo x",
+      "RoteFibonacciReversal.periodicTwo_of_isHImage": "∀ {sp : RoteFibonacciReversal.SuitablePair} {x : Int → Bool} {y : Int → RoteFibonacciReversal.SL},   RoteFibonacciReversal.IsHImage sp x y → RoteFibonacciReversal.PeriodicTwo y → RoteFibonacciReversal.PeriodicTwo x",
+      "RoteFibonacciReversal.containsXXXR_self": "∀ (u : List Bool),   Ne u List.nil →     RoteFibonacciReversal.ContainsXXXR (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend u u) u.reverse)",
+      "RoteFibonacciReversal.avoidsXXXRTwo_no_pattern": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     ∀ (u : List Bool),       Ne u List.nil →         ∀ (i : Int),           Ne             (RoteFibonacciReversal.sliceTwo x i               (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend u u) u.reverse).length)             (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend u u) u.reverse)",
+      "RoteFibonacciReversal.avoidsXXXRTwo_no_triple": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     ∀ (i : Int) (b : Bool), Not (And (Eq (x i) b) (And (Eq (x (instHAdd.hAdd i 1)) b) (Eq (x (instHAdd.hAdd i 2)) b)))",
+      "RoteFibonacciReversal.avoidsXXXRTwo_no_010110": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     ∀ (i : Int) (b : Bool),       Not         (And (Eq (x i) b)           (And (Eq (x (instHAdd.hAdd i 1)) b.not)             (And (Eq (x (instHAdd.hAdd i 2)) b)               (And (Eq (x (instHAdd.hAdd i 3)) b.not)                 (And (Eq (x (instHAdd.hAdd i 4)) b.not) (Eq (x (instHAdd.hAdd i 5)) b))))))",
+      "RoteFibonacciReversal.avoidsXXXRTwo_no_001001100": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     ∀ (i : Int) (b : Bool),       Not         (And (Eq (x i) b)           (And (Eq (x (instHAdd.hAdd i 1)) b)             (And (Eq (x (instHAdd.hAdd i 2)) b.not)               (And (Eq (x (instHAdd.hAdd i 3)) b)                 (And (Eq (x (instHAdd.hAdd i 4)) b)                   (And (Eq (x (instHAdd.hAdd i 5)) b.not)                     (And (Eq (x (instHAdd.hAdd i 6)) b.not)                       (And (Eq (x (instHAdd.hAdd i 7)) b) (Eq (x (instHAdd.hAdd i 8)) b)))))))))",
+      "RoteFibonacciReversal.avoidsXXXRTwo_no_010_cube": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     ∀ (i : Int) (b : Bool),       Not         (And (Eq (x i) b)           (And (Eq (x (instHAdd.hAdd i 1)) b.not)             (And (Eq (x (instHAdd.hAdd i 2)) b)               (And (Eq (x (instHAdd.hAdd i 3)) b)                 (And (Eq (x (instHAdd.hAdd i 4)) b.not)                   (And (Eq (x (instHAdd.hAdd i 5)) b)                     (And (Eq (x (instHAdd.hAdd i 6)) b)                       (And (Eq (x (instHAdd.hAdd i 7)) b.not) (Eq (x (instHAdd.hAdd i 8)) b)))))))))",
+      "RoteFibonacciReversal.avoidsXXXRTwo_no_0110_cube": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     ∀ (i : Int) (b : Bool),       Not         (And (Eq (x i) b)           (And (Eq (x (instHAdd.hAdd i 1)) b.not)             (And (Eq (x (instHAdd.hAdd i 2)) b.not)               (And (Eq (x (instHAdd.hAdd i 3)) b)                 (And (Eq (x (instHAdd.hAdd i 4)) b)                   (And (Eq (x (instHAdd.hAdd i 5)) b.not)                     (And (Eq (x (instHAdd.hAdd i 6)) b.not)                       (And (Eq (x (instHAdd.hAdd i 7)) b)                         (And (Eq (x (instHAdd.hAdd i 8)) b)                           (And (Eq (x (instHAdd.hAdd i 9)) b.not)                             (And (Eq (x (instHAdd.hAdd i 10)) b.not) (Eq (x (instHAdd.hAdd i 11)) b))))))))))))",
+      "RoteFibonacciReversal.alt4_forces_next": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     ∀ (i : Int) (b : Bool),       Eq (x i) b →         Eq (x (instHAdd.hAdd i 1)) b.not →           Eq (x (instHAdd.hAdd i 2)) b →             Eq (x (instHAdd.hAdd i 3)) b.not → And (Eq (x (instHAdd.hAdd i 4)) b) (Eq (x (instHAdd.hAdd i 5)) b.not)",
+      "RoteFibonacciReversal.alt4_forces_tail": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     ∀ (i : Int) (b : Bool),       Eq (x i) b →         Eq (x (instHAdd.hAdd i 1)) b.not →           Eq (x (instHAdd.hAdd i 2)) b →             Eq (x (instHAdd.hAdd i 3)) b.not →               ∀ (k : Nat), Eq (x (instHAdd.hAdd i k.cast)) (ite (Eq (instHMod.hMod k 2) 0) b b.not)",
+      "RoteFibonacciReversal.no_double_triple_chain": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     (∀ (j : Int),         Not           (And (Ne (x j) (x (instHAdd.hAdd j 1)))             (And (Ne (x (instHAdd.hAdd j 1)) (x (instHAdd.hAdd j 2)))               (Ne (x (instHAdd.hAdd j 2)) (x (instHAdd.hAdd j 3)))))) →       ∀ (i : Int) (b : Bool),         Not           (And (Eq (x i) b)             (And (Eq (x (instHAdd.hAdd i 1)) b)               (And (Eq (x (instHAdd.hAdd i 2)) b.not)                 (And (Eq (x (instHAdd.hAdd i 3)) b.not)                   (And (Eq (x (instHAdd.hAdd i 4)) b) (Eq (x (instHAdd.hAdd i 5)) b))))))",
+      "RoteFibonacciReversal.cut_step_fwd": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     (∀ (j : Int),         Not           (And (Ne (x j) (x (instHAdd.hAdd j 1)))             (And (Ne (x (instHAdd.hAdd j 1)) (x (instHAdd.hAdd j 2)))               (Ne (x (instHAdd.hAdd j 2)) (x (instHAdd.hAdd j 3)))))) →       ∀ {c : Int},         RoteFibonacciReversal.isCutAt x c →           Or             (And               (Eq (RoteFibonacciReversal.sliceTwo x c 5)                 (RoteFibonacciReversal.applyPhase (x c)                   (RoteFibonacciReversal.blk RoteFibonacciReversal.level0Pair RoteFibonacciReversal.SL.S)))               (And (RoteFibonacciReversal.isCutAt x (instHAdd.hAdd c 5))                 (∀ (d : Int),                   Int.instLTInt.lt c d →                     Int.instLTInt.lt d (instHAdd.hAdd c 5) → Not (RoteFibonacciReversal.isCutAt x d))))             (And               (Eq (RoteFibonacciReversal.sliceTwo x c 8)                 (RoteFibonacciReversal.applyPhase (x c)                   (RoteFibonacciReversal.blk RoteFibonacciReversal.level0Pair RoteFibonacciReversal.SL.L)))               (And (RoteFibonacciReversal.isCutAt x (instHAdd.hAdd c 8))                 (∀ (d : Int),                   Int.instLTInt.lt c d →                     Int.instLTInt.lt d (instHAdd.hAdd c 8) → Not (RoteFibonacciReversal.isCutAt x d))))",
+      "RoteFibonacciReversal.cut_step_bwd": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     (∀ (j : Int),         Not           (And (Ne (x j) (x (instHAdd.hAdd j 1)))             (And (Ne (x (instHAdd.hAdd j 1)) (x (instHAdd.hAdd j 2)))               (Ne (x (instHAdd.hAdd j 2)) (x (instHAdd.hAdd j 3)))))) →       ∀ {c : Int},         RoteFibonacciReversal.isCutAt x c →           Or (RoteFibonacciReversal.isCutAt x (instHSub.hSub c 5)) (RoteFibonacciReversal.isCutAt x (instHSub.hSub c 8))",
+      "RoteFibonacciReversal.exists_cut_of_no_alt4": "∀ {x : Int → Bool},   RoteFibonacciReversal.AvoidsXXXRTwo x →     (∀ (j : Int),         Not           (And (Ne (x j) (x (instHAdd.hAdd j 1)))             (And (Ne (x (instHAdd.hAdd j 1)) (x (instHAdd.hAdd j 2)))               (Ne (x (instHAdd.hAdd j 2)) (x (instHAdd.hAdd j 3)))))) →       Exists fun c => RoteFibonacciReversal.isCutAt x c",
+      "RoteFibonacciReversal.level0_structure": "∀ {x : Int → Bool},   RoteFibonacciReversal.RecurrentTwo x →     RoteFibonacciReversal.AvoidsXXXRTwo x →       Or (RoteFibonacciReversal.PeriodicTwo x)         (Exists fun y =>           And (RoteFibonacciReversal.IsHImage RoteFibonacciReversal.level0Pair x y)             (RoteFibonacciReversal.RecurrentTwo y))",
+      "RoteFibonacciReversal.phi_parse_of_no_SS_no_LLL": "∀ {z : Int → RoteFibonacciReversal.SL},   RoteFibonacciReversal.RecurrentTwo z →     (∀ (i : Int),         Not (And (Eq (z i) RoteFibonacciReversal.SL.S) (Eq (z (instHAdd.hAdd i 1)) RoteFibonacciReversal.SL.S))) →       (∀ (i : Int),           Not             (And (Eq (z i) RoteFibonacciReversal.SL.L)               (And (Eq (z (instHAdd.hAdd i 1)) RoteFibonacciReversal.SL.L)                 (Eq (z (instHAdd.hAdd i 2)) RoteFibonacciReversal.SL.L)))) →         Exists fun z' =>           And (RoteFibonacciReversal.IsMorphImage RoteFibonacciReversal.Phi z z')             (RoteFibonacciReversal.RecurrentTwo z')",
+      "RoteFibonacciReversal.mem_B_F1": "∀ (a : RoteFibonacciReversal.SL) (t : List RoteFibonacciReversal.SL),   Or (Eq t (List.cons RoteFibonacciReversal.SL.L List.nil))       (Or (Eq t (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.S List.nil)))         (Eq t (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil)))) →     List.instMembership.mem RoteFibonacciReversal.B_set       (instHAppendOfAppend.hAppend         (List.cons a           (List.cons RoteFibonacciReversal.SL.S             (List.cons RoteFibonacciReversal.SL.S               (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil)))))         t)",
+      "RoteFibonacciReversal.mem_B_F2": "∀ (t : List RoteFibonacciReversal.SL),   Or (Eq t (List.cons RoteFibonacciReversal.SL.L List.nil))       (Or (Eq t (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.S List.nil)))         (Eq t (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil)))) →     List.instMembership.mem RoteFibonacciReversal.B_set       (instHAppendOfAppend.hAppend         (List.cons RoteFibonacciReversal.SL.L           (List.cons RoteFibonacciReversal.SL.S             (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil))))         t)",
+      "RoteFibonacciReversal.mem_B_F3": "∀ (a c : RoteFibonacciReversal.SL),   List.instMembership.mem RoteFibonacciReversal.B_set     (List.cons a       (List.cons RoteFibonacciReversal.SL.L         (List.cons RoteFibonacciReversal.SL.L           (List.cons RoteFibonacciReversal.SL.L             (List.cons RoteFibonacciReversal.SL.L (List.cons RoteFibonacciReversal.SL.L (List.cons c List.nil)))))))",
+      "RoteFibonacciReversal.mem_B_F4": "∀ (a c : RoteFibonacciReversal.SL),   List.instMembership.mem RoteFibonacciReversal.B_set     (List.cons a       (List.cons RoteFibonacciReversal.SL.L         (List.cons RoteFibonacciReversal.SL.S           (List.cons RoteFibonacciReversal.SL.L             (List.cons RoteFibonacciReversal.SL.L (List.cons RoteFibonacciReversal.SL.L (List.cons c List.nil)))))))",
+      "RoteFibonacciReversal.mem_B_F5": "∀ (a c : RoteFibonacciReversal.SL),   List.instMembership.mem RoteFibonacciReversal.B_set     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.Phi       (List.cons a         (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.S (List.cons c List.nil)))))",
+      "RoteFibonacciReversal.mem_B_F6": "∀ (a : RoteFibonacciReversal.SL) (t : List RoteFibonacciReversal.SL),   Or (Eq t (List.cons RoteFibonacciReversal.SL.L List.nil))       (Or (Eq t (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.S List.nil)))         (Eq t (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil)))) →     List.instMembership.mem RoteFibonacciReversal.B_set       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.Phi         (instHAppendOfAppend.hAppend           (List.cons a             (List.cons RoteFibonacciReversal.SL.L               (List.cons RoteFibonacciReversal.SL.L                 (List.cons RoteFibonacciReversal.SL.L                   (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil))))))           t))",
+      "RoteFibonacciReversal.mem_B_F7": "∀ (c : RoteFibonacciReversal.SL),   List.instMembership.mem RoteFibonacciReversal.B_set     (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 2       (List.cons RoteFibonacciReversal.SL.L         (List.cons RoteFibonacciReversal.SL.L (List.cons RoteFibonacciReversal.SL.L (List.cons c List.nil)))))",
+      "RoteFibonacciReversal.mem_B_F8": "∀ (a c : RoteFibonacciReversal.SL),   List.instMembership.mem RoteFibonacciReversal.B_set     (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 2       (List.cons a         (List.cons RoteFibonacciReversal.SL.L           (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.S (List.cons c List.nil))))))",
+      "RoteFibonacciReversal.mem_B_F9": "∀ (a c : RoteFibonacciReversal.SL),   List.instMembership.mem RoteFibonacciReversal.B_set     (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi 2       (List.cons a         (List.cons RoteFibonacciReversal.SL.S           (List.cons RoteFibonacciReversal.SL.S             (List.cons RoteFibonacciReversal.SL.S               (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.S (List.cons c List.nil))))))))",
+      "RoteFibonacciReversal.two_sl_tail_cases": "∀ (y : Int → RoteFibonacciReversal.SL) (i : Int),   Or (Eq (RoteFibonacciReversal.sliceTwo y i 1) (List.cons RoteFibonacciReversal.SL.L List.nil))     (Or       (Eq (RoteFibonacciReversal.sliceTwo y i 2)         (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.S List.nil)))       (Eq (RoteFibonacciReversal.sliceTwo y i 2)         (List.cons RoteFibonacciReversal.SL.S (List.cons RoteFibonacciReversal.SL.L List.nil))))",
+      "RoteFibonacciReversal.three_phi_parsings": "∀ {y : Int → RoteFibonacciReversal.SL},   RoteFibonacciReversal.RecurrentTwo y →     (∀ (b : List RoteFibonacciReversal.SL),         List.instMembership.mem RoteFibonacciReversal.B_set b → Not (RoteFibonacciReversal.IsFactorTwo y b)) →       Or (RoteFibonacciReversal.PeriodicTwo y)         (And           (∀ (i : Int),             Not (And (Eq (y i) RoteFibonacciReversal.SL.S) (Eq (y (instHAdd.hAdd i 1)) RoteFibonacciReversal.SL.S)))           (Exists fun y₃ =>             And (RoteFibonacciReversal.IsMorphImage RoteFibonacciReversal.theta y y₃)               (RoteFibonacciReversal.RecurrentTwo y₃)))",
+      "RoteFibonacciReversal.fibMorph2_applyMorph_tau": "∀ (u : List RoteFibonacciReversal.SL),   Eq     (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.fibMorph 2       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.tau u))     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.tau       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.Phi u))",
+      "RoteFibonacciReversal.applyMorph_tau_iterMorph_Phi": "∀ (k : Nat),   Eq     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.tau       (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.Phi k (List.cons RoteFibonacciReversal.SL.S List.nil)))     (RoteFibonacciReversal.iterMorph RoteFibonacciReversal.fibMorph (instHAdd.hAdd (instHMul.hMul 2 k) 2)       (List.cons Bool.false List.nil))",
+      "RoteFibonacciReversal.applyMorph_tau_prefix_eq_fibWord": "∀ (n : Nat),   Eq     (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.tau       (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.phiInf n))     (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.fibWord       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.tau           (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.phiInf n)).length)",
+      "RoteFibonacciReversal.runMap_append": "∀ (ph : Bool) (u v : List Bool),   Eq (RoteFibonacciReversal.runMap ph (instHAppendOfAppend.hAppend u v))     (instHAppendOfAppend.hAppend (RoteFibonacciReversal.runMap ph u)       (RoteFibonacciReversal.runMap (RoteFibonacciReversal.flipParity ph u.length) v))",
+      "RoteFibonacciReversal.runMap_applyMorph_tau": "∀ (ph : Bool) (u : List RoteFibonacciReversal.SL),   Eq (RoteFibonacciReversal.runMap ph (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.tau u))     (RoteFibonacciReversal.H RoteFibonacciReversal.level0Pair ph u)",
+      "RoteFibonacciReversal.runMap_prefixOf_fibWord": "∀ (k : Nat),   Eq (RoteFibonacciReversal.runMap Bool.false (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.fibWord k))     (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.roteFib (RoteFibonacciReversal.fibBeattyStep k))",
+      "RoteFibonacciReversal.H_level0_prefix_phiInf_eq_roteFib": "∀ (n : Nat),   Eq     (RoteFibonacciReversal.H RoteFibonacciReversal.level0Pair Bool.false       (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.phiInf n))     (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.roteFib       (RoteFibonacciReversal.H RoteFibonacciReversal.level0Pair Bool.false           (RoteFibonacciReversal.prefixOf RoteFibonacciReversal.phiInf n)).length)",
+      "RoteFibonacciReversal.phiInf_factor_theta": "∀ {u : List RoteFibonacciReversal.SL},   RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.phiInf u →     RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.phiInf       (RoteFibonacciReversal.applyMorph RoteFibonacciReversal.theta u)",
+      "RoteFibonacciReversal.roteFib_contains_H_levelPair": "∀ (i : Nat) (u : List RoteFibonacciReversal.SL),   RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.phiInf u →     Exists fun ph =>       RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.roteFib         (RoteFibonacciReversal.H (RoteFibonacciReversal.levelPair i) ph u)",
+      "RoteFibonacciReversal.phiInf_has_non_SS_pair": "∀ (a b : RoteFibonacciReversal.SL),   Not (And (Eq a RoteFibonacciReversal.SL.S) (Eq b RoteFibonacciReversal.SL.S)) →     RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.phiInf (List.cons a (List.cons b List.nil))",
+      "RoteFibonacciReversal.descent_level": "∀ {x : Int → Bool},   RoteFibonacciReversal.RecurrentTwo x →     RoteFibonacciReversal.AvoidsXXXRTwo x →       Not (RoteFibonacciReversal.PeriodicTwo x) →         ∀ (i : Nat),           Exists fun y =>             And (RoteFibonacciReversal.IsHImage (RoteFibonacciReversal.levelPair i) x y)               (And (RoteFibonacciReversal.RecurrentTwo y)                 (∀ (k : Int),                   Not                     (And (Eq (y k) RoteFibonacciReversal.SL.S)                       (Eq (y (instHAdd.hAdd k 1)) RoteFibonacciReversal.SL.S))))",
+      "RoteFibonacciReversal.rote_fib_rigidity_two_sided": "∀ {x : Int → Bool},   RoteFibonacciReversal.RecurrentTwo x →     RoteFibonacciReversal.AvoidsXXXRTwo x →       Or (RoteFibonacciReversal.PeriodicTwo x)         (∀ (u : List Bool),           Iff (RoteFibonacciReversal.IsFactorTwo x u)             (RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.roteFib u))",
+      "RoteFibonacciReversal.rote_fib_rigidity_one_sided": "∀ {x : Nat → Bool},   RoteFibonacciReversal.RecurrentOne x →     RoteFibonacciReversal.AvoidsXXXROne x →       Or (RoteFibonacciReversal.PeriodicOne x) (RoteFibonacciReversal.HasSameFactorsOne x RoteFibonacciReversal.roteFib)",
+      "RoteFibonacciReversal.rote_fib_rigidity_grf_b5": "∀ {x : Nat → Bool},   RoteFibonacciReversal.RecurrentOne x →     RoteFibonacciReversal.AvoidsXXXROne x →       Or (RoteFibonacciReversal.PeriodicOne x) (RoteFibonacciReversal.HasSameFactorsOne x RoteFibonacciReversal.wGrf)",
+      "RoteFibonacciReversal.exists_recurrentTwo_in_factors": "∀ (w : Nat → Bool),   Exists fun x =>     And (RoteFibonacciReversal.RecurrentTwo x)       (∀ (u : List Bool), RoteFibonacciReversal.IsFactorTwo x u → RoteFibonacciReversal.IsFactorOne w u)",
+      "RoteFibonacciReversal.arbitrary_avoider_dichotomy": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     Or       (Exists fun p =>         And (instLENat.le 1 p)           (∀ (k : Nat),             Exists fun u =>               And (Eq u.length (instHMul.hMul k p))                 (And (RoteFibonacciReversal.IsFactorOne w u) (RoteFibonacciReversal.IsPeriod u p))))       (∀ (u : List Bool),         RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.roteFib u → RoteFibonacciReversal.IsFactorOne w u)",
+      "RoteFibonacciReversal.arbitrary_avoider_critExp_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     ∀ (ε : Real),       Real.instLT.lt 0 ε →         Exists fun u =>           Exists fun p =>             And (Ne u List.nil)               (And (instLENat.le 1 p)                 (And (RoteFibonacciReversal.IsFactorOne w u)                   (And (RoteFibonacciReversal.IsPeriod u p)                     (Real.instLT.lt (instHSub.hSub (instHAdd.hAdd 2 RoteFibonacciReversal.φ) ε)                       (instHDiv.hDiv u.length.cast p.cast)))))",
+      "RoteFibonacciReversal.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     instPartialOrderEReal.le (instHAdd.hAdd 2 RoteFibonacciReversal.φ).toEReal (RoteFibonacciReversal.critExpEReal w)",
+      "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.Challenge.AvoidsXXXROne w →     instPartialOrderEReal.le (instHAdd.hAdd 2 RoteFibonacciReversal.Challenge.φ).toEReal       (RoteFibonacciReversal.Challenge.critExpEReal w)",
+      "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4": "∀ (sp : RoteFibonacciReversal.Challenge.SuitablePair) (b : List RoteFibonacciReversal.Challenge.SL),   List.instMembership.mem RoteFibonacciReversal.Challenge.B_set b →     ∀ (ph : Bool), RoteFibonacciReversal.Challenge.ContainsXXXR (RoteFibonacciReversal.Challenge.H sp ph b)",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5": "∀ {x : Nat → Bool},   RoteFibonacciReversal.Challenge.RecurrentOne x →     RoteFibonacciReversal.Challenge.AvoidsXXXROne x →       Or (RoteFibonacciReversal.Challenge.PeriodicOne x)         (RoteFibonacciReversal.Challenge.HasSameFactorsOne x RoteFibonacciReversal.Challenge.wGrf)",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided": "∀ {x : Nat → Bool},   RoteFibonacciReversal.Challenge.RecurrentOne x →     RoteFibonacciReversal.Challenge.AvoidsXXXROne x →       Or (RoteFibonacciReversal.Challenge.PeriodicOne x)         (RoteFibonacciReversal.Challenge.HasSameFactorsOne x RoteFibonacciReversal.Challenge.roteFib)",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided": "∀ {x : Int → Bool},   RoteFibonacciReversal.Challenge.RecurrentTwo x →     RoteFibonacciReversal.Challenge.AvoidsXXXRTwo x →       Or (RoteFibonacciReversal.Challenge.PeriodicTwo x)         (∀ (u : List Bool),           Iff (RoteFibonacciReversal.Challenge.IsFactorTwo x u)             (RoteFibonacciReversal.Challenge.IsFactorOne RoteFibonacciReversal.Challenge.roteFib u))",
+      "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib": "RoteFibonacciReversal.Challenge.HasSameFactorsOne RoteFibonacciReversal.Challenge.wGrf   RoteFibonacciReversal.Challenge.roteFib"
+    },
+    "trusted_definition_surface": [
+      "RoteFibonacciReversal.AvoidsCuts (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.AvoidsXXXROne (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.AvoidsXXXRTwo (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.B_set (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.Challenge.AvoidsXXXROne (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.AvoidsXXXRTwo (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.B_set (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.ContainsXXXR (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.H (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.H._f (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.H.match_1 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.HasSameFactorsOne (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.IsFactorOne (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.IsFactorTwo (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.IsPeriod (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.PeriodicOne (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.PeriodicTwo (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.Phi (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.Phi.match_1 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.RecurrentOne (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.RecurrentTwo (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.SL (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.SL.L (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.SL.S (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.SL.casesOn (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.SL.rec (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.SuitablePair (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.SuitablePair.l (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.SuitablePair.m (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.applyMorph (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.applyPhase (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.b5 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.blk (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.compWord (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.critExpEReal (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.f5 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.f5._proof_1 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.f5.match_1 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.gRf (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.iterMorph (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.iterMorph._f (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.iterMorph.match_1 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.prefixOf (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.roteFib (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.sliceOne (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.sliceTwo (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.wGrf (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.φ (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.φ._proof_1 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.Challenge.φ._proof_2 (RoteFibonacciReversal.ChallengeBridge)",
+      "RoteFibonacciReversal.ContainsXXXR (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.EventuallyPeriodicOne (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.H (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.H._f (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.H.match_1 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.HasSameFactorsOne (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.IsFactorOne (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.IsFactorTwo (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.IsHImage (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.IsMorphImage (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.IsPeriod (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.IsPeriod._proof_2 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.KF (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.KPrefix (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.LambdaWord (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.PeriodicOne (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.PeriodicTwo (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.Phi (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.Phi.match_1 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.Prolongable (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.RecurrentOne (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.RecurrentTwo (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.SL (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SL.L (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SL.S (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SL.casesOn (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SL.rec (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SigmaWord (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SuitablePair (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SuitablePair.l (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SuitablePair.m (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SuitablePair.mk (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SuitablePair.p (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymAtom (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymAtom.bar (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymAtom.gen (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymAtom.mk (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymAtom.rev (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymCert (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymCert.choices (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymCert.len (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymCert.mk (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymCert.start (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymCert.word (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymGen (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymGen.casesOn (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymGen.ctorIdx (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymGen.l (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymGen.m (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymGen.p (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.SymGen.rec (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.UniformlyRecurrentOne (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.adjPairs (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.adjPairs._f (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.adjPairs.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.adjPairs_getElem_mem._proof_2 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.applyMorph (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.applyPhase (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.b5 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.barAtom (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.barSym (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.blk (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.blkStart (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.blkStart.match_1 (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.cWord (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.checkSymCert (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.compWord (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.compWord_getElem._proof_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.critExpEReal (RoteFibonacciReversal.MainRigidity)",
+      "RoteFibonacciReversal.decodeEqDiff (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.decodeEqDiff._f (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.decodeEqDiff.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.eqDiff (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.eqDiffList (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.eqDiffList._f (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.eqDiffList.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.evalAtom (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.evalAtom.match_1 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.evalSym (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.expandWord (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.expandWord._f (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.expandWord.match_1 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.f5 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.f5._proof_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.f5.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.f5BlockStart (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.f5First (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.f5First.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.f5Pairs (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.factorComplexity (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.factorsOfLen (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.fibBeattyStep (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.fibMorph (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.fibMorph.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.fibWord (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.fixedPoint (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.flipParity (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.gRf (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.gRfLen (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.gRfNextBit (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.instBEqSymAtom (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.instBEqSymGen (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.instBEqSymGen.beq (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.isCutAt (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.iterMorph (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.iterMorph._f (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.iterMorph.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.kappa (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.kappa.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.kappa_eq_pair_bits._proof_2 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.kappa_eq_pair_bits._proof_4 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.leftPrefix10 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.lem4Certs (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.level0Pair (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.level0Pair._proof_1 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.level0Pair._proof_2 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.level0Pair._proof_3 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.level0Pair._proof_4 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.level0Pair._proof_5 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.levelPair (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.levelPair._f (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.levelPair.match_1 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.mechFib (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.nextPair (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.nextPair._proof_1 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.nextPair._proof_2 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.nextPair._proof_3 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.nextPair._proof_7 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.nextPair._proof_8 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.phiInf (RoteFibonacciReversal.MainRigidity)",
+      "RoteFibonacciReversal.prefixOf (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.prefixOf_getElem._proof_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.rep0 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.rep0.match_1 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.rep0.match_3 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.repOf (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.revAtom (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.revSym (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.rightSuffix10 (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.rotCode (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.roteFib (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.runMap (RoteFibonacciReversal.MainRigidity)",
+      "RoteFibonacciReversal.runMap._f (RoteFibonacciReversal.MainRigidity)",
+      "RoteFibonacciReversal.runMap.match_1 (RoteFibonacciReversal.MainRigidity)",
+      "RoteFibonacciReversal.sliceOne (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.sliceOne_getElem._proof_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.sliceTwo (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.sliceTwo_getElem._proof_1 (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.step0Center (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.step0Center._f (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.step0Center.match_1 (RoteFibonacciReversal.Level0AndPhiParsing)",
+      "RoteFibonacciReversal.tau (RoteFibonacciReversal.MainRigidity)",
+      "RoteFibonacciReversal.tau.match_1 (RoteFibonacciReversal.MainRigidity)",
+      "RoteFibonacciReversal.theta (RoteFibonacciReversal.SuitablePairsAndLemma4)",
+      "RoteFibonacciReversal.uNeg (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.uNeg.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.uPos (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.uPos.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.valid2B5 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.valid2B5.match_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.wGrf (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.wGrf._proof_2 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.φ (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.φ._proof_1 (RoteFibonacciReversal.RoteFibonacciWord)",
+      "RoteFibonacciReversal.φ._proof_2 (RoteFibonacciReversal.RoteFibonacciWord)"
+    ],
+    "custom_definition_count": 215,
+    "spec_comparator_checked": 53,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib": "RoteFibonacciReversal.Challenge.HasSameFactorsOne RoteFibonacciReversal.Challenge.wGrf RoteFibonacciReversal.Challenge.roteFib",
+      "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4": "∀ (sp : RoteFibonacciReversal.Challenge.SuitablePair), ∀ b ∈ RoteFibonacciReversal.Challenge.B_set, ∀ (ph : Bool), RoteFibonacciReversal.Challenge.ContainsXXXR (RoteFibonacciReversal.Challenge.H sp ph b)",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided": "∀ {x : ℤ → Bool}, RoteFibonacciReversal.Challenge.RecurrentTwo x → RoteFibonacciReversal.Challenge.AvoidsXXXRTwo x → RoteFibonacciReversal.Challenge.PeriodicTwo x ∨ ∀ (u : List Bool), RoteFibonacciReversal.Challenge.IsFactorTwo x u ↔ RoteFibonacciReversal.Challenge.IsFactorOne RoteFibonacciReversal.Challenge.roteFib u",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided": "∀ {x : ℕ → Bool}, RoteFibonacciReversal.Challenge.RecurrentOne x → RoteFibonacciReversal.Challenge.AvoidsXXXROne x → RoteFibonacciReversal.Challenge.PeriodicOne x ∨ RoteFibonacciReversal.Challenge.HasSameFactorsOne x RoteFibonacciReversal.Challenge.roteFib",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5": "∀ {x : ℕ → Bool}, RoteFibonacciReversal.Challenge.RecurrentOne x → RoteFibonacciReversal.Challenge.AvoidsXXXROne x → RoteFibonacciReversal.Challenge.PeriodicOne x ∨ RoteFibonacciReversal.Challenge.HasSameFactorsOne x RoteFibonacciReversal.Challenge.wGrf",
+      "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∀ {w : ℕ → Bool}, RoteFibonacciReversal.Challenge.AvoidsXXXROne w → ↑(2 + RoteFibonacciReversal.Challenge.φ) ≤ RoteFibonacciReversal.Challenge.critExpEReal w"
+    },
+    "statement_sha256": {
+      "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib": "dbaaa243f42509b2d8afdd5e6f61af6e7fa09843ce58f22563be6145fb2becc7",
+      "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4": "8957e3bc8fae9ed773e5cb2bd71af8e4463e05038290608f2526001845d44f77",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided": "2deeb533c0e9c89eba1e547c51a530b0b42dd0ae986041c3e359a929e34c3fa2",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided": "3cabfca004b9c0f08b76f85ddc7669afcca584559b97c7bde342cb2da4f18ab2",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5": "b0fea6b5edd806b462aac621548c7d85e219ce9888e3345947afeac6ad43f881",
+      "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi": "13532320e6a426295c7420145e2ae304064fb7d3b983bedb49ea7e4a67c3820a"
+    },
+    "binders": {
+      "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib": 1,
+      "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4": 4,
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided": 3,
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided": 3,
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5": 3,
+      "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi": 2
+    },
+    "nonvacuity": {
+      "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib": "∃ (w : List Bool), True",
+      "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4": "∃ (sp : RoteFibonacciReversal.Challenge.SuitablePair) (b : List RoteFibonacciReversal.Challenge.SL) (_ : b ∈ RoteFibonacciReversal.Challenge.B_set) (ph : Bool), True",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided": "∃ (x : ℤ → Bool) (_ : RoteFibonacciReversal.Challenge.RecurrentTwo x) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXRTwo x), True",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided": "∃ (x : ℕ → Bool) (_ : RoteFibonacciReversal.Challenge.RecurrentOne x) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXROne x), True",
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5": "∃ (x : ℕ → Bool) (_ : RoteFibonacciReversal.Challenge.RecurrentOne x) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXROne x), True",
+      "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∃ (w : ℕ → Bool) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXROne w), True"
+    },
+    "witnesses": {},
+    "surface": [
+      "RoteFibonacciReversal.Challenge.roteFib",
+      "RoteFibonacciReversal.Challenge.φ",
+      "RoteFibonacciReversal.Challenge.wGrf",
+      "RoteFibonacciReversal.Challenge.b5",
+      "RoteFibonacciReversal.Challenge.f5",
+      "RoteFibonacciReversal.Challenge.iterMorph",
+      "RoteFibonacciReversal.Challenge.applyMorph",
+      "RoteFibonacciReversal.Challenge.prefixOf",
+      "RoteFibonacciReversal.Challenge.sliceOne",
+      "RoteFibonacciReversal.Challenge.gRf",
+      "RoteFibonacciReversal.Challenge.HasSameFactorsOne",
+      "RoteFibonacciReversal.Challenge.IsFactorOne",
+      "RoteFibonacciReversal.Challenge.H",
+      "RoteFibonacciReversal.Challenge.blk",
+      "RoteFibonacciReversal.Challenge.SuitablePair",
+      "RoteFibonacciReversal.Challenge.SuitablePair.mk",
+      "RoteFibonacciReversal.Challenge.compWord",
+      "RoteFibonacciReversal.Challenge.SL.rec",
+      "RoteFibonacciReversal.Challenge.SL.L",
+      "RoteFibonacciReversal.Challenge.SL",
+      "RoteFibonacciReversal.Challenge.SL.S",
+      "RoteFibonacciReversal.Challenge.applyPhase",
+      "RoteFibonacciReversal.Challenge.ContainsXXXR",
+      "RoteFibonacciReversal.Challenge.B_set",
+      "RoteFibonacciReversal.Challenge.Phi",
+      "RoteFibonacciReversal.Challenge.IsFactorTwo",
+      "RoteFibonacciReversal.Challenge.sliceTwo",
+      "RoteFibonacciReversal.Challenge.PeriodicTwo",
+      "RoteFibonacciReversal.Challenge.AvoidsXXXRTwo",
+      "RoteFibonacciReversal.Challenge.RecurrentTwo",
+      "RoteFibonacciReversal.Challenge.PeriodicOne",
+      "RoteFibonacciReversal.Challenge.AvoidsXXXROne",
+      "RoteFibonacciReversal.Challenge.RecurrentOne",
+      "RoteFibonacciReversal.Challenge.critExpEReal",
+      "RoteFibonacciReversal.Challenge.IsPeriod"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RoteFibonacciReversal.Challenge.roteFib",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RoteFibonacciReversal.Challenge.roteFib",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Int"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RoteFibonacciReversal.Challenge.φ",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "RoteFibonacciReversal.Challenge.φ",
+        "details": [
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": []
+  },
+  "target": "RoteFibonacciReversal",
+  "spec_file": "Challenge.lean",
+  "sanity_file": null,
+  "source_doc": null,
+  "source_files": 7,
+  "sources_sha256": "f15e9b2be6776a7abc874854072d76733fb759f225524316c1448de6b64810ea",
+  "per_file_sha256": {
+    "RoteFibonacciReversal.lean": "344e72359f49c4e072a8bf44cd0b0e4d752ef3172b5b157f3108f6949b70438e",
+    "RoteFibonacciReversal/ChallengeBridge.lean": "161488bc70544c739e092b3b27cbeb433e9ba7b96563981f1811a469291e7b37",
+    "RoteFibonacciReversal/Level0AndPhiParsing.lean": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
+    "RoteFibonacciReversal/MainRigidity.lean": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
+    "RoteFibonacciReversal/RoteFibonacciWord.lean": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
+    "RoteFibonacciReversal/SuitablePairsAndLemma4.lean": "5d4e6cd10dc8cc1fb6373eaacf937f3cadbb0e5b783e996ce3c9ec2e16a2ecdf",
+    "RoteFibonacciReversal/Verify.lean": "22fbc965ab3830148e06cc8eb59af68cb34be1ac4c9ae16dc7cc80b1f904f678"
+  },
+  "inputs_sha256": {
+    "RoteFibonacciReversal/Verify.lean": "22fbc965ab3830148e06cc8eb59af68cb34be1ac4c9ae16dc7cc80b1f904f678",
+    "RoteFibonacciReversal.lean": "344e72359f49c4e072a8bf44cd0b0e4d752ef3172b5b157f3108f6949b70438e",
+    "RoteFibonacciReversal/ChallengeBridge.lean": "161488bc70544c739e092b3b27cbeb433e9ba7b96563981f1811a469291e7b37",
+    "RoteFibonacciReversal/Level0AndPhiParsing.lean": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
+    "RoteFibonacciReversal/MainRigidity.lean": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
+    "RoteFibonacciReversal/RoteFibonacciWord.lean": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
+    "RoteFibonacciReversal/SuitablePairsAndLemma4.lean": "5d4e6cd10dc8cc1fb6373eaacf937f3cadbb0e5b783e996ce3c9ec2e16a2ecdf",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "e70ac94480f4b465c78ef514e4021b55490377edd6d57e397b7ffd542133a8ba"
+  },
+  "per_file_code_signatures": {
+    "RoteFibonacciReversal.lean": {
+      "code_sha256": "fe3728b5efd96ecacbb1ed40247e9cf0b2fa13c1b0e22f3a342f5483f5ddbc16",
+      "code_lines": 6,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RoteFibonacciReversal/ChallengeBridge.lean": {
+      "code_sha256": "9d3a58ddace0542d321ae1e0eaf8047e2c7db09c80c1c03cde673ab2b65131fd",
+      "code_lines": 222,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "mod_doc"
+        ],
+        [
+          187,
+          false,
+          "mod_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RoteFibonacciReversal/Level0AndPhiParsing.lean": {
+      "code_sha256": "dd385b9c0b23fe2cb735cabdb282bf0bffa53a09f34c30bef9a9047b2033ae95",
+      "code_lines": 2578,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "mod_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          576,
+          false,
+          "decl_doc"
+        ],
+        [
+          593,
+          false,
+          "decl_doc"
+        ],
+        [
+          637,
+          false,
+          "decl_doc"
+        ],
+        [
+          728,
+          false,
+          "decl_doc"
+        ],
+        [
+          794,
+          false,
+          "decl_doc"
+        ],
+        [
+          868,
+          false,
+          "mod_doc"
+        ],
+        [
+          872,
+          false,
+          "decl_doc"
+        ],
+        [
+          931,
+          false,
+          "decl_doc"
+        ],
+        [
+          996,
+          false,
+          "decl_doc"
+        ],
+        [
+          1295,
+          false,
+          "decl_doc"
+        ],
+        [
+          1751,
+          false,
+          "mod_doc"
+        ],
+        [
+          1751,
+          false,
+          "decl_doc"
+        ],
+        [
+          2048,
+          false,
+          "decl_doc"
+        ],
+        [
+          2078,
+          false,
+          "decl_doc"
+        ],
+        [
+          2095,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RoteFibonacciReversal/MainRigidity.lean": {
+      "code_sha256": "2e2524f50fdd69a8c0c7a4a406829cfd60dddab9ca0808d4160f6b95ebb65cb1",
+      "code_lines": 580,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "mod_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "mod_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          514,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          551,
+          false,
+          "decl_doc"
+        ],
+        [
+          554,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RoteFibonacciReversal/RoteFibonacciWord.lean": {
+      "code_sha256": "321d49a1ff949fb6e25a327153d40f6a819fde89b8fa2612cb73a4f4620c349f",
+      "code_lines": 2554,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "mod_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          439,
+          false,
+          "mod_doc"
+        ],
+        [
+          439,
+          false,
+          "decl_doc"
+        ],
+        [
+          445,
+          false,
+          "decl_doc"
+        ],
+        [
+          446,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          638,
+          false,
+          "decl_doc"
+        ],
+        [
+          649,
+          false,
+          "decl_doc"
+        ],
+        [
+          658,
+          false,
+          "mod_doc"
+        ],
+        [
+          658,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          688,
+          false,
+          "decl_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ],
+        [
+          733,
+          false,
+          "mod_doc"
+        ],
+        [
+          733,
+          false,
+          "decl_doc"
+        ],
+        [
+          743,
+          false,
+          "decl_doc"
+        ],
+        [
+          744,
+          false,
+          "decl_doc"
+        ],
+        [
+          750,
+          false,
+          "decl_doc"
+        ],
+        [
+          754,
+          false,
+          "decl_doc"
+        ],
+        [
+          758,
+          false,
+          "decl_doc"
+        ],
+        [
+          768,
+          false,
+          "decl_doc"
+        ],
+        [
+          825,
+          false,
+          "decl_doc"
+        ],
+        [
+          841,
+          false,
+          "decl_doc"
+        ],
+        [
+          878,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ],
+        [
+          918,
+          false,
+          "decl_doc"
+        ],
+        [
+          941,
+          false,
+          "decl_doc"
+        ],
+        [
+          951,
+          false,
+          "decl_doc"
+        ],
+        [
+          988,
+          false,
+          "decl_doc"
+        ],
+        [
+          997,
+          false,
+          "decl_doc"
+        ],
+        [
+          1004,
+          false,
+          "decl_doc"
+        ],
+        [
+          1006,
+          false,
+          "decl_doc"
+        ],
+        [
+          1009,
+          false,
+          "decl_doc"
+        ],
+        [
+          1077,
+          false,
+          "decl_doc"
+        ],
+        [
+          1123,
+          false,
+          "decl_doc"
+        ],
+        [
+          1168,
+          false,
+          "decl_doc"
+        ],
+        [
+          1204,
+          false,
+          "decl_doc"
+        ],
+        [
+          1213,
+          false,
+          "mod_doc"
+        ],
+        [
+          1233,
+          false,
+          "decl_doc"
+        ],
+        [
+          1405,
+          false,
+          "decl_doc"
+        ],
+        [
+          1407,
+          false,
+          "decl_doc"
+        ],
+        [
+          1523,
+          false,
+          "decl_doc"
+        ],
+        [
+          1605,
+          false,
+          "decl_doc"
+        ],
+        [
+          1628,
+          false,
+          "decl_doc"
+        ],
+        [
+          1633,
+          false,
+          "decl_doc"
+        ],
+        [
+          1655,
+          false,
+          "decl_doc"
+        ],
+        [
+          1680,
+          false,
+          "decl_doc"
+        ],
+        [
+          1726,
+          false,
+          "decl_doc"
+        ],
+        [
+          1804,
+          false,
+          "mod_doc"
+        ],
+        [
+          1804,
+          false,
+          "decl_doc"
+        ],
+        [
+          1807,
+          false,
+          "decl_doc"
+        ],
+        [
+          1831,
+          false,
+          "decl_doc"
+        ],
+        [
+          1934,
+          false,
+          "decl_doc"
+        ],
+        [
+          2086,
+          false,
+          "decl_doc"
+        ],
+        [
+          2090,
+          false,
+          "decl_doc"
+        ],
+        [
+          2172,
+          false,
+          "decl_doc"
+        ],
+        [
+          2261,
+          false,
+          "mod_doc"
+        ],
+        [
+          2261,
+          false,
+          "decl_doc"
+        ],
+        [
+          2336,
+          false,
+          "decl_doc"
+        ],
+        [
+          2481,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RoteFibonacciReversal/SuitablePairsAndLemma4.lean": {
+      "code_sha256": "eeb25a3bf15c5bea93070f1645d01df16722e1c51875267ea8021d34a72f824a",
+      "code_lines": 635,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "mod_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "mod_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "mod_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          512,
+          false,
+          "decl_doc"
+        ],
+        [
+          514,
+          false,
+          "decl_doc"
+        ],
+        [
+          524,
+          false,
+          "decl_doc"
+        ],
+        [
+          603,
+          false,
+          "decl_doc"
+        ],
+        [
+          617,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RoteFibonacciReversal/Verify.lean": {
+      "code_sha256": "a89c71833fa517aad727c4b7cc974e8030bd65fbbda991f584b62288962b6955",
+      "code_lines": 314,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "e70ac94480f4b465c78ef514e4021b55490377edd6d57e397b7ffd542133a8ba",
+    "lakefile.toml": "c87d25e73412e20583c0cf90637f695227ca06675336112fb0e93ccb7198025a"
+  },
+  "allow_native_decide": false,
+  "audit": null,
+  "sanity": null
+}

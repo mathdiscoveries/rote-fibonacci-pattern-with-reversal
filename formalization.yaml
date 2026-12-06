@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Factor-Language Rigidity of the Rote-Fibonacci Word Under Avoidance of x x x^R"
+  description: >-
+    A recurrent one-sided binary word avoiding x x x^R for every nonempty x is periodic or has
+    exactly the finite factors of the Rote-Fibonacci word r, and the same dichotomy holds for
+    recurrent two-sided words. The Badkobeh-Ochem projection g_rf(b_5) has the factor language
+    of r, so it also describes the aperiodic alternative for every recurrent one-sided avoider.
+    For every Currie-Rampersad suitable pair and either phase, each forbidden block word maps to
+    a word containing y y y^R for some nonempty y. Without a recurrence assumption, every
+    infinite binary avoider has critical exponent at least 2 + phi, where phi is the golden
+    ratio; this is the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit. In this
+    Lean 4.35 and Mathlib package, 6 of 6 main results are proved in Lean, and 6 of 6 abstract
+    claims are proved in Lean; an open conjecture on periodic avoiders is not formalized.
+    Zero sorry, zero native_decide, standard axioms only. Generated and checked by AI systems.
+    No human mathematician has yet refereed the proof. Preprint and archive:
+    https://mathdiscoveries.org/results/rote-fibonacci-pattern-with-reversal
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["68R15", "05A05", "11B85"]
+
+sources:
+  - title: "Factor-Language Rigidity of the Rote-Fibonacci Word Under Avoidance of x x x^R"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/rote-fibonacci-pattern-with-reversal"
+    type: paper
+    location: "https://mathdiscoveries.org/results/rote-fibonacci-pattern-with-reversal"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The companion preprint. 6 of 6 main results are proved in Lean (6 of 6 abstract claims
+      are proved in Lean); the preprint's open conjecture on periodic avoiders has no Lean claim.
+      AI systems generated and checked this work. No human mathematician has yet refereed the
+      proof.
+  - title: "Decision Algorithms for Fibonacci-Automatic Words, with Applications to Pattern Avoidance"
+    authors:
+      - "Chen Fei Du"
+      - "Hamoon Mousavi"
+      - "Luke Schaeffer"
+      - "Jeffrey Shallit"
+    id: "https://arxiv.org/abs/1406.0670v4"
+    type: paper
+    location: "preprint (2014), arXiv:1406.0670v4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text of version 4, Sections 5-5.1: the Rote-Fibonacci word, Corollary 36, Theorem 43, and Conjecture 46 (the 2 + phi lower bound proved here)."
+  - title: "Characterization of some binary words with few squares"
+    authors:
+      - "Golnaz Badkobeh"
+      - "Pascal Ochem"
+    id: "https://doi.org/10.1016/j.tcs.2015.03.044"
+    type: paper
+    location: "Theoretical Computer Science 588 (2015), 73-80"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text, Sections 1-3 and 5: the five-letter morphism, the fixed point b_5, and the erasing binary projection g_rf whose factor language is determined here."
+  - title: "Growth rate of binary words avoiding xxx^R"
+    authors:
+      - "James D. Currie"
+      - "Narad Rampersad"
+    id: "https://doi.org/10.1016/j.tcs.2015.11.004"
+    type: paper
+    location: "Theoretical Computer Science 609 (2016), 456-468; arXiv:1502.07014"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Full text of the authors' preprint and errata: suitable pairs, the block transducer, Lemma 4 (formalized here as currie_rampersad_lemma4), and Lemma 10."
+  - title: "Decision algorithms for Fibonacci-automatic words, II: Related sequences and avoidability"
+    authors:
+      - "Chen Fei Du"
+      - "Hamoon Mousavi"
+      - "Eric Rowland"
+      - "Luke Schaeffer"
+      - "Jeffrey Shallit"
+    id: "https://doi.org/10.1016/j.tcs.2016.10.005"
+    type: paper
+    location: "Theoretical Computer Science 657 (2017), 146-162"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text of the authors' journal manuscript, Sections 3-4.1: avoidance, critical exponent, and the lower-bound conjecture in its journal form."
+  - title: "Sequences with subword complexity 2n"
+    authors:
+      - "Günter Rote"
+    id: "https://doi.org/10.1006/jnth.1994.1012"
+    type: paper
+    location: "Journal of Number Theory 46 (1994), 196-213"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text, Sections 2-4: complement-symmetric binary sequences of complexity 2n, the class containing the Rote-Fibonacci word."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 6 compared theorems in comparator.json and all 306 public theorem declarations checked
+    in RoteFibonacciReversal/Verify.lean compile cleanly under leanprover/lean4:v4.35.0 with
+    Mathlib, zero sorry, zero native_decide, and only standard axioms [propext,
+    Classical.choice, Quot.sound]. sorry_count does not count the sorry bodies of the
+    statements in Challenge.lean, which Solution.lean proves.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every avoider. The open conjecture on periodic avoiders (Conjecture 7 of the preprint) is not formalized."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "An automated statement-fidelity assessment examined the 6 compared theorem statements and the definitions they use, comparing each formal statement against the informal statement in the companion preprint; it recorded the verdict exact for all 6 claims in the preprint's evidence records. Mechanical checking: RoteFibonacciReversal/Verify.lean (306 declarations, zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "RoteFibonacciReversal"
+  statements:
+    - source: "Theorem 1 (one-sided rigidity)"
+      lean: "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided"
+      module: "Solution"
+      status: proved
+      note: "A recurrent one-sided binary word avoiding x x x^R for every nonempty x is periodic or has exactly the factors of the Rote-Fibonacci word r."
+    - source: "Theorem 2 (two-sided rigidity)"
+      lean: "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided"
+      module: "Solution"
+      status: proved
+      note: "A recurrent two-sided binary word avoiding x x x^R is periodic or has exactly the factors of r."
+    - source: "Corollary 3 (critical exponent at least 2 + phi)"
+      lean: "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi"
+      module: "Solution"
+      status: proved
+      note: "Every infinite binary word avoiding x x x^R has critical exponent at least 2 + phi, the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit."
+    - source: "Proposition 4 (factor language of g_rf(b_5))"
+      lean: "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib"
+      module: "Solution"
+      status: proved
+      note: "The Badkobeh-Ochem projection g_rf(b_5) has the same finite factors as r."
+    - source: "Theorem 5 (rigidity relative to g_rf(b_5))"
+      lean: "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5"
+      module: "Solution"
+      status: proved
+      note: "A recurrent one-sided avoider is periodic or has exactly the factors of g_rf(b_5)."
+    - source: "Lemma 6 (Currie-Rampersad Lemma 4)"
+      lean: "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4"
+      module: "Solution"
+      status: proved
+      note: "For every suitable pair, every forbidden block word, and either phase, the block image contains y y y^R for some nonempty y."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

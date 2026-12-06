@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided",
+    "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided",
+    "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi",
+    "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib",
+    "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5",
+    "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

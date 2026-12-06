@@ -1,0 +1,55 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Factor-Language Rigidity of the Rote-Fibonacci Word Under Avoidance of x x x^R",
+  "description": "Lean 4.35 and Mathlib formalization of factor-language rigidity for binary words avoiding the pattern x x x^R. A recurrent one-sided or two-sided binary word avoiding x x x^R for every nonempty x is periodic or has exactly the finite factors of the Rote-Fibonacci word r. The Badkobeh-Ochem projection g_rf(b_5) has the factor language of r. For every Currie-Rampersad suitable pair and either phase, each forbidden block word maps to a word containing y y y^R for some nonempty y. Every infinite binary avoider has critical exponent at least 2 + phi, the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit. 6 of 6 main results are proved in Lean, and 6 of 6 abstract claims are proved in Lean; an open conjecture on periodic avoiders is not formalized. 6 compared theorems in Palomar Comparator, 306 axiom-audited declarations in RoteFibonacciReversal/Verify.lean, zero sorry, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "combinatorics on words",
+    "patterns with reversal",
+    "Rote-Fibonacci word",
+    "critical exponent"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/rote-fibonacci-pattern-with-reversal",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1406.0670v4",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1016/j.tcs.2015.03.044",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.tcs.2015.11.004",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.tcs.2016.10.005",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1006/jnth.1994.1012",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

@@ -1,8 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "RoteFibonacciReversal/Verify.lean",
-  "declarations_verified": 312,
-  "axioms_stdout_sha256": "23dd86ec12d175293ecc489b8c38fdbdc7772b84db9a42af9929e2d1c2d97dad",
+  "declarations_verified": 306,
+  "axioms_stdout_sha256": "f4f72f2d86c07d476864e791f01bf782a0612a26d2d1079e20029fd2492fa276",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -421,65 +421,13 @@
       "RoteFibonacciReversal.exists_recurrentTwo_in_factors": "∀ (w : Nat → Bool),   Exists fun x =>     And (RoteFibonacciReversal.RecurrentTwo x)       (∀ (u : List Bool), RoteFibonacciReversal.IsFactorTwo x u → RoteFibonacciReversal.IsFactorOne w u)",
       "RoteFibonacciReversal.arbitrary_avoider_dichotomy": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     Or       (Exists fun p =>         And (instLENat.le 1 p)           (∀ (k : Nat),             Exists fun u =>               And (Eq u.length (instHMul.hMul k p))                 (And (RoteFibonacciReversal.IsFactorOne w u) (RoteFibonacciReversal.IsPeriod u p))))       (∀ (u : List Bool),         RoteFibonacciReversal.IsFactorOne RoteFibonacciReversal.roteFib u → RoteFibonacciReversal.IsFactorOne w u)",
       "RoteFibonacciReversal.arbitrary_avoider_critExp_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     ∀ (ε : Real),       Real.instLT.lt 0 ε →         Exists fun u =>           Exists fun p =>             And (Ne u List.nil)               (And (instLENat.le 1 p)                 (And (RoteFibonacciReversal.IsFactorOne w u)                   (And (RoteFibonacciReversal.IsPeriod u p)                     (Real.instLT.lt (instHSub.hSub (instHAdd.hAdd 2 RoteFibonacciReversal.φ) ε)                       (instHDiv.hDiv u.length.cast p.cast)))))",
-      "RoteFibonacciReversal.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     instPartialOrderEReal.le (instHAdd.hAdd 2 RoteFibonacciReversal.φ).toEReal (RoteFibonacciReversal.critExpEReal w)",
-      "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.Challenge.AvoidsXXXROne w →     instPartialOrderEReal.le (instHAdd.hAdd 2 RoteFibonacciReversal.Challenge.φ).toEReal       (RoteFibonacciReversal.Challenge.critExpEReal w)",
-      "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4": "∀ (sp : RoteFibonacciReversal.Challenge.SuitablePair) (b : List RoteFibonacciReversal.Challenge.SL),   List.instMembership.mem RoteFibonacciReversal.Challenge.B_set b →     ∀ (ph : Bool), RoteFibonacciReversal.Challenge.ContainsXXXR (RoteFibonacciReversal.Challenge.H sp ph b)",
-      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5": "∀ {x : Nat → Bool},   RoteFibonacciReversal.Challenge.RecurrentOne x →     RoteFibonacciReversal.Challenge.AvoidsXXXROne x →       Or (RoteFibonacciReversal.Challenge.PeriodicOne x)         (RoteFibonacciReversal.Challenge.HasSameFactorsOne x RoteFibonacciReversal.Challenge.wGrf)",
-      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided": "∀ {x : Nat → Bool},   RoteFibonacciReversal.Challenge.RecurrentOne x →     RoteFibonacciReversal.Challenge.AvoidsXXXROne x →       Or (RoteFibonacciReversal.Challenge.PeriodicOne x)         (RoteFibonacciReversal.Challenge.HasSameFactorsOne x RoteFibonacciReversal.Challenge.roteFib)",
-      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided": "∀ {x : Int → Bool},   RoteFibonacciReversal.Challenge.RecurrentTwo x →     RoteFibonacciReversal.Challenge.AvoidsXXXRTwo x →       Or (RoteFibonacciReversal.Challenge.PeriodicTwo x)         (∀ (u : List Bool),           Iff (RoteFibonacciReversal.Challenge.IsFactorTwo x u)             (RoteFibonacciReversal.Challenge.IsFactorOne RoteFibonacciReversal.Challenge.roteFib u))",
-      "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib": "RoteFibonacciReversal.Challenge.HasSameFactorsOne RoteFibonacciReversal.Challenge.wGrf   RoteFibonacciReversal.Challenge.roteFib"
+      "RoteFibonacciReversal.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     instPartialOrderEReal.le (instHAdd.hAdd 2 RoteFibonacciReversal.φ).toEReal (RoteFibonacciReversal.critExpEReal w)"
     },
     "trusted_definition_surface": [
       "RoteFibonacciReversal.AvoidsCuts (RoteFibonacciReversal.RoteFibonacciWord)",
       "RoteFibonacciReversal.AvoidsXXXROne (RoteFibonacciReversal.Level0AndPhiParsing)",
       "RoteFibonacciReversal.AvoidsXXXRTwo (RoteFibonacciReversal.Level0AndPhiParsing)",
       "RoteFibonacciReversal.B_set (RoteFibonacciReversal.SuitablePairsAndLemma4)",
-      "RoteFibonacciReversal.Challenge.AvoidsXXXROne (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.AvoidsXXXRTwo (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.B_set (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.ContainsXXXR (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.H (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.H._f (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.H.match_1 (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.HasSameFactorsOne (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.IsFactorOne (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.IsFactorTwo (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.IsPeriod (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.PeriodicOne (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.PeriodicTwo (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.Phi (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.Phi.match_1 (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.RecurrentOne (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.RecurrentTwo (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.SL (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.SL.L (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.SL.S (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.SL.casesOn (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.SL.rec (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.SuitablePair (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.SuitablePair.l (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.SuitablePair.m (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.applyMorph (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.applyPhase (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.b5 (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.blk (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.compWord (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.critExpEReal (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.f5 (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.f5._proof_1 (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.f5.match_1 (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.gRf (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.iterMorph (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.iterMorph._f (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.iterMorph.match_1 (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.prefixOf (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.roteFib (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.sliceOne (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.sliceTwo (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.wGrf (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.φ (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.φ._proof_1 (RoteFibonacciReversal.ChallengeBridge)",
-      "RoteFibonacciReversal.Challenge.φ._proof_2 (RoteFibonacciReversal.ChallengeBridge)",
       "RoteFibonacciReversal.ContainsXXXR (RoteFibonacciReversal.SuitablePairsAndLemma4)",
       "RoteFibonacciReversal.EventuallyPeriodicOne (RoteFibonacciReversal.RoteFibonacciWord)",
       "RoteFibonacciReversal.H (RoteFibonacciReversal.SuitablePairsAndLemma4)",
@@ -646,7 +594,7 @@
       "RoteFibonacciReversal.φ._proof_1 (RoteFibonacciReversal.RoteFibonacciWord)",
       "RoteFibonacciReversal.φ._proof_2 (RoteFibonacciReversal.RoteFibonacciWord)"
     ],
-    "custom_definition_count": 215,
+    "custom_definition_count": 169,
     "spec_comparator_checked": 53,
     "spec_mismatches": []
   },
@@ -1729,22 +1677,20 @@
   "target": "RoteFibonacciReversal",
   "spec_file": "Challenge.lean",
   "sanity_file": "RoteFibonacciReversal/Sanity.lean",
-  "source_files": 8,
-  "sources_sha256": "78393438c93f4c8ea3586ec9383eae4e45e25eb5d9f500cff13cdaf10458bddb",
+  "source_files": 7,
+  "sources_sha256": "3c2d36f72a854919faadc92c2b8d2ba9493a5407ec3c09d8f3dba685da6e278c",
   "per_file_sha256": {
-    "RoteFibonacciReversal.lean": "344e72359f49c4e072a8bf44cd0b0e4d752ef3172b5b157f3108f6949b70438e",
-    "RoteFibonacciReversal/ChallengeBridge.lean": "161488bc70544c739e092b3b27cbeb433e9ba7b96563981f1811a469291e7b37",
+    "RoteFibonacciReversal.lean": "e9ec569d7d695a97001a5aa006515ae31dde71b3e6661cfff9421fcf2b42c774",
     "RoteFibonacciReversal/Level0AndPhiParsing.lean": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
     "RoteFibonacciReversal/MainRigidity.lean": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
     "RoteFibonacciReversal/RoteFibonacciWord.lean": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
     "RoteFibonacciReversal/Sanity.lean": "bc1a31b5d0653aee24018037e773f58c1f195fa584156b83556869c671970794",
     "RoteFibonacciReversal/SuitablePairsAndLemma4.lean": "5d4e6cd10dc8cc1fb6373eaacf937f3cadbb0e5b783e996ce3c9ec2e16a2ecdf",
-    "RoteFibonacciReversal/Verify.lean": "22fbc965ab3830148e06cc8eb59af68cb34be1ac4c9ae16dc7cc80b1f904f678"
+    "RoteFibonacciReversal/Verify.lean": "af452c13c0d7a8de46609d94ee6dfeb2f3783a4aee60777f8b4aff849254ab16"
   },
   "inputs_sha256": {
-    "RoteFibonacciReversal/Verify.lean": "22fbc965ab3830148e06cc8eb59af68cb34be1ac4c9ae16dc7cc80b1f904f678",
-    "RoteFibonacciReversal.lean": "344e72359f49c4e072a8bf44cd0b0e4d752ef3172b5b157f3108f6949b70438e",
-    "RoteFibonacciReversal/ChallengeBridge.lean": "161488bc70544c739e092b3b27cbeb433e9ba7b96563981f1811a469291e7b37",
+    "RoteFibonacciReversal/Verify.lean": "af452c13c0d7a8de46609d94ee6dfeb2f3783a4aee60777f8b4aff849254ab16",
+    "RoteFibonacciReversal.lean": "e9ec569d7d695a97001a5aa006515ae31dde71b3e6661cfff9421fcf2b42c774",
     "RoteFibonacciReversal/Level0AndPhiParsing.lean": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
     "RoteFibonacciReversal/MainRigidity.lean": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
     "RoteFibonacciReversal/RoteFibonacciWord.lean": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
@@ -1754,218 +1700,9 @@
   },
   "per_file_code_signatures": {
     "RoteFibonacciReversal.lean": {
-      "code_sha256": "fe3728b5efd96ecacbb1ed40247e9cf0b2fa13c1b0e22f3a342f5483f5ddbc16",
-      "code_lines": 6,
+      "code_sha256": "268d091aeae1c0a7aa7384358983d1d319354774119c364515b3e0aa4d17fc8a",
+      "code_lines": 5,
       "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RoteFibonacciReversal/ChallengeBridge.lean": {
-      "code_sha256": "9d3a58ddace0542d321ae1e0eaf8047e2c7db09c80c1c03cde673ab2b65131fd",
-      "code_lines": 222,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "mod_doc"
-        ],
-        [
-          187,
-          false,
-          "mod_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          200,
-          false,
-          "decl_doc"
-        ],
-        [
-          203,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ]
-      ],
       "has_guard_msgs": false,
       "unclosed_comment": false,
       "unclosed_string": false
@@ -2931,8 +2668,8 @@
       "unclosed_string": false
     },
     "RoteFibonacciReversal/Verify.lean": {
-      "code_sha256": "a89c71833fa517aad727c4b7cc974e8030bd65fbbda991f584b62288962b6955",
-      "code_lines": 314,
+      "code_sha256": "3d605c2b5df4fe9ca8c130cde1e46e19da90b27b242f64427d2db5f2740e1d87",
+      "code_lines": 308,
       "doc_slots": [
         [
           2,

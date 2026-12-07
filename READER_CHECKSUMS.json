@@ -12,18 +12,18 @@
     },
     {
       "path": "RoteFibonacciReversal/fidelity.json",
-      "source_sha256": "4bf952b1314972f052f88e0b63e33ba107d92665c4de5adb7d091cc541820272",
+      "source_sha256": "f0669536cf07a768bc376e55f5aafbebac2a0c217f606a5f10eeed159f5ef9d3",
       "source_lines": 160,
-      "reader_sha256": "e04ebf1b31363186018375a03519e61dca8205f20eede74b31667fa3f1433146",
+      "reader_sha256": "ac112758e6a39302ff8dccdf3285945292d019e97a42381a5a69a804235c497a",
       "reader_lines": 98,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "RoteFibonacciReversal/receipt.json",
-      "source_sha256": "4d76292b5b68d4c4417bcde47299726532589081bf41980a2a7ea32e9cb2fc03",
-      "source_lines": 3055,
-      "reader_sha256": "77338967c7fe6f47b7e9c50d1458f8809a7e27a9271a2fdae9574d86e9d22e2d",
-      "reader_lines": 3037,
+      "source_sha256": "542b2e0c53202bcdfdfd3f7f74ca2d6582ded5e1001540008fbad141b09f839f",
+      "source_lines": 2792,
+      "reader_sha256": "6db791ad84407dabd9cad04aa2407aefb6dcd11cccb0b691b8c22c112db5df93",
+      "reader_lines": 2774,
       "summary": "standalone reader metadata export"
     }
   ]

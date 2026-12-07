@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "sources_sha256": "78393438c93f4c8ea3586ec9383eae4e45e25eb5d9f500cff13cdaf10458bddb",
+  "sources_sha256": "3c2d36f72a854919faadc92c2b8d2ba9493a5407ec3c09d8f3dba685da6e278c",
   "claims": [
     {
       "claim_id": "claim-01-wGrf_hasSameFactors_roteFib",
@@ -62,37 +62,37 @@
       "declaration": "RoteFibonacciReversal.Challenge.φ",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Uses exact real division (HDiv.hDiv at ℝ, not truncating integer division) with the nonzero literal denominator (2 : ℝ) ≠ 0, so Lean's division-by-zero junk value (x / 0 = 0) is unreachable and φ equals (1 + √5)/2 exactly."
+      "justification": "The quotient defining φ has the constant real denominator 2, which is positive."
     },
     {
       "declaration": "RoteFibonacciReversal.Challenge.φ",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Real.sqrt is evaluated solely at the strictly positive literal constant (5 : ℝ) > 0, so its non-positive-input junk branch (Real.sqrt x = 0 for x ≤ 0) is never triggered and Real.sqrt 5 is the positive real square root of 5."
+      "justification": "Real.sqrt is evaluated at the positive real numeral 5. Its nonnegative square root lies strictly between 2 and 3."
     },
     {
       "declaration": "RoteFibonacciReversal.Challenge.roteFib",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Uses exact real division (HDiv.hDiv at ℝ) of ((n + 2 : ℕ) : ℝ) by φ = (1 + √5)/2. Because φ > 3/2 > 0 (proved in Sanity.lean as RoteFibSanity.phi_pos), the denominator is strictly positive and neither division by zero nor integer truncation occurs."
+      "justification": "From 2 < √5 < 3 one obtains 3/2 < φ < 2. Division by φ is therefore defined and (n + 2)/φ > 1 for every natural index n."
     },
     {
       "declaration": "RoteFibonacciReversal.Challenge.roteFib",
       "kind": "modulo_operator",
       "status": "safe",
-      "justification": "Uses HMod.hMod at Int with the strictly positive modulus (2 : ℤ). For every n : ℕ, ((n + 2 : ℕ) : ℝ) / φ ≥ 2 / φ > 1 (since φ < 2), so ⌊((n + 2 : ℕ) : ℝ) / φ⌋ ≥ 1 is strictly positive, eliminating any negative-dividend modulo ambiguity; moreover m % 2 = 0 iff 2 ∣ m across all of ℤ, and decide (m % 2 = 0) matches (1 + m) mod 2 under false ↔ 0, true ↔ 1."
+      "justification": "The modulus is the positive integer 2. The floor k is at least 1, and k % 2 = 0 exactly when (1 + k) mod 2 = 1, the bit encoded by true."
     },
     {
       "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Both u.length and p are cast to ℝ via Nat.cast : ℕ → ℝ before applying exact real division (HDiv.hDiv at ℝ), preventing integer-division truncation. Every element in the comprehension is guarded by 1 ≤ p (and IsPeriod u p also requires 1 ≤ p), so (p : ℝ) ≥ 1 > 0 and division by zero never occurs."
+      "justification": "Each candidate requires 1 ≤ p, also enforced by IsPeriod. After casting p to ℝ the denominator is strictly positive and the length ratio uses real division."
     },
     {
       "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "SupSet.sSup is taken in EReal (a CompleteLinearOrder), avoiding Real.sSup's junk value 0 on unbounded sets: words with unbounded repetition exponents (such as periodic avoiders) properly evaluate to ⊤ (+∞). The supremum set is always nonempty because u = [w 0] and p = 1 always satisfy u ≠ [], 1 ≤ p, IsFactorOne w u, and IsPeriod u p with ratio 1, so sSup ∅ = ⊥ never occurs and trivial periods p > u.length (ratios < 1) cannot change the supremum."
+      "justification": "The factor [w 0] with period 1 supplies the value 1 for every w. The set therefore has an element, and its supremum in the complete lattice EReal is ⊤ whenever the real exponents are unbounded above."
     }
   ]
 }

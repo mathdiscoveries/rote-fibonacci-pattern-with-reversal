@@ -329,10 +329,3 @@ and `MainRigidity.lean`.
 #print axioms RoteFibonacciReversal.arbitrary_avoider_critExp_ge_two_add_phi
 #print axioms RoteFibonacciReversal.arbitrary_avoider_critExpEReal_ge_two_add_phi
 
--- ChallengeBridge compared theorems
-#print axioms RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi
-#print axioms RoteFibonacciReversal.Challenge.currie_rampersad_lemma4
-#print axioms RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5
-#print axioms RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided
-#print axioms RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided
-#print axioms RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib

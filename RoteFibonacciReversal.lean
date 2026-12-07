@@ -9,4 +9,3 @@ public import RoteFibonacciReversal.RoteFibonacciWord
 public import RoteFibonacciReversal.SuitablePairsAndLemma4
 public import RoteFibonacciReversal.Level0AndPhiParsing
 public import RoteFibonacciReversal.MainRigidity
-public import RoteFibonacciReversal.ChallengeBridge

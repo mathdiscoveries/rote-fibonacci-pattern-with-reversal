@@ -59,9 +59,9 @@ The formalization does not rely on Du–Mousavi–Schaeffer–Shallit Theorem 37
 - **Zero Shortcuts & Zero Warnings:** Zero `sorry`, zero `admit`, zero custom `axiom`, zero `opaque`, zero `unsafe`, zero `implemented_by`, zero `@[extern]`, zero `partial`, zero `native_decide`, zero `set_option`, and `0` compiler warnings under `autoImplicit = false` and `relaxedAutoImplicit = false`.
 - **Verification Receipt (`lean/RoteFibonacciReversal/receipt.json`):**
   - Produced by the axiom audit of `RoteFibonacciReversal/Verify.lean`
-  - Status: `PASS` (`306` declarations verified across `6` source files, `allow_native_decide: false`)
-  - `axioms_stdout_sha256`: `23dd86ec12d175293ecc489b8c38fdbdc7772b84db9a42af9929e2d1c2d97dad`
-  - `receipt.json` SHA-256: `d6a8f11f9f8f0a242b90b2a7c9c771640021780703c5917203da013247ed9802`
+  - Status: `PASS` (`306` declarations verified across `7` source files, `allow_native_decide: false`)
+  - `axioms_stdout_sha256`: `f4f72f2d86c07d476864e791f01bf782a0612a26d2d1079e20029fd2492fa276`
+  - `receipt.json` SHA-256: `542b2e0c53202bcdfdfd3f7f74ca2d6582ded5e1001540008fbad141b09f839f`
 
 ---
 

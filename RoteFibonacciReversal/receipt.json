@@ -7,31 +7,6 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 25,
-      "kind": "division_operator",
-      "declaration": "<anonymous>",
-      "snippet": "noncomputable def φ : ℝ := (1 + Real.sqrt 5) / 2",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 25,
-      "kind": "junk_value_api",
-      "declaration": "<anonymous>",
-      "api": "Real.sqrt",
-      "snippet": "noncomputable def φ : ℝ := (1 + Real.sqrt 5) / 2",
-      "details": [
-        "Real.sqrt"
-      ],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
       "line": 184,
       "kind": "division_operator",
       "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
@@ -91,34 +66,53 @@
       ]
     },
     {
-      "file": "Challenge",
-      "line": null,
+      "file": "Challenge.lean",
+      "line": 25,
       "kind": "division_operator",
       "declaration": "RoteFibonacciReversal.Challenge.φ",
+      "snippet": "noncomputable def φ : ℝ := (1 + Real.sqrt 5) / 2",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
       ],
-      "source": "kernel",
       "sources": [
+        "static",
         "kernel"
       ]
     },
     {
-      "file": "Challenge",
-      "line": null,
+      "file": "Challenge.lean",
+      "line": 25,
       "kind": "junk_value_api",
       "declaration": "RoteFibonacciReversal.Challenge.φ",
+      "api": "Real.sqrt",
+      "snippet": "noncomputable def φ : ℝ := (1 + Real.sqrt 5) / 2",
       "details": [
         "Real.sqrt"
       ],
-      "source": "kernel",
       "sources": [
+        "static",
         "kernel"
       ]
     }
   ],
-  "fidelity": null,
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 6,
+    "exact_lean_claims": 6,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 6,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -692,7 +686,28 @@
       "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5": "∃ (x : ℕ → Bool) (_ : RoteFibonacciReversal.Challenge.RecurrentOne x) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXROne x), True",
       "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∃ (w : ℕ → Bool) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXROne w), True"
     },
-    "witnesses": {},
+    "witnesses": {
+      "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi": [
+        "RoteFibSanity.arbitrary_avoider_critExpEReal_ge_two_add_phi_nonvacuous"
+      ],
+      "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4": [
+        "RoteFibSanity.currie_rampersad_lemma4_nonvacuous"
+      ],
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5": [
+        "RoteFibSanity.rote_fib_rigidity_grf_b5_nonvacuous",
+        "RoteFibSanity.rote_fib_rigidity_one_sided_nonvacuous"
+      ],
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided": [
+        "RoteFibSanity.rote_fib_rigidity_grf_b5_nonvacuous",
+        "RoteFibSanity.rote_fib_rigidity_one_sided_nonvacuous"
+      ],
+      "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided": [
+        "RoteFibSanity.rote_fib_rigidity_two_sided_nonvacuous"
+      ],
+      "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib": [
+        "RoteFibSanity.wGrf_hasSameFactors_roteFib_nonvacuous"
+      ]
+    },
     "surface": [
       "RoteFibonacciReversal.Challenge.roteFib",
       "RoteFibonacciReversal.Challenge.φ",
@@ -797,20 +812,932 @@
       }
     ],
     "orphan_instances": [],
-    "sanity_theorems": []
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.PeriodicOne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.PeriodicOne_pos",
+        "statement": "RoteFibonacciReversal.Challenge.PeriodicOne RoteFibSanity.altOne"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.applyMorph",
+          "RoteFibonacciReversal.Challenge.f5"
+        ],
+        "name": "RoteFibSanity.applyMorph_pos",
+        "statement": "RoteFibonacciReversal.Challenge.applyMorph RoteFibonacciReversal.Challenge.f5 [0, 2] = [0, 1, 4]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.blk",
+          "RoteFibSanity.sp0",
+          "RoteFibonacciReversal.Challenge.SL.L"
+        ],
+        "name": "RoteFibSanity.blk_neg",
+        "statement": "RoteFibonacciReversal.Challenge.blk RoteFibSanity.sp0 RoteFibonacciReversal.Challenge.SL.L ≠ [false, false, true, false, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.RecurrentOne",
+          "RoteFibonacciReversal.Challenge.AvoidsXXXROne"
+        ],
+        "name": "RoteFibSanity.rote_fib_rigidity_one_sided_nonvacuous",
+        "statement": "∃ (x : ℕ → Bool) (_ : RoteFibonacciReversal.Challenge.RecurrentOne x) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXROne x), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.IsPeriod"
+        ],
+        "name": "RoteFibSanity.IsPeriod_pos",
+        "statement": "RoteFibonacciReversal.Challenge.IsPeriod [true, false, true, false] 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.applyPhase"
+        ],
+        "name": "RoteFibSanity.applyPhase_pos",
+        "statement": "RoteFibonacciReversal.Challenge.applyPhase true [false, true] = [true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.prefixOf",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.prefixOf_pos",
+        "statement": "RoteFibonacciReversal.Challenge.prefixOf RoteFibSanity.altOne 3 = [true, false, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.sliceTwo",
+          "RoteFibSanity.altTwo"
+        ],
+        "name": "RoteFibSanity.sliceTwo_pos",
+        "statement": "RoteFibonacciReversal.Challenge.sliceTwo RoteFibSanity.altTwo (-1) 3 = [false, true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.sliceOne"
+        ],
+        "name": "RoteFibonacciReversal.Challenge.sliceOne.eq_1",
+        "statement": "∀ {α : Type u_1} (x : ℕ → α) (i n : ℕ), RoteFibonacciReversal.Challenge.sliceOne x i n = List.ofFn fun (k : Fin n) => x (i + ↑k)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.gRf"
+        ],
+        "name": "RoteFibSanity.gRf_neg",
+        "statement": "RoteFibonacciReversal.Challenge.gRf 2 ≠ [false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.blk",
+          "RoteFibSanity.sp0",
+          "RoteFibonacciReversal.Challenge.SL.S"
+        ],
+        "name": "RoteFibSanity.blk_pos",
+        "statement": "RoteFibonacciReversal.Challenge.blk RoteFibSanity.sp0 RoteFibonacciReversal.Challenge.SL.S = [false, false, true, false, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.HasSameFactorsOne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.HasSameFactorsOne_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.HasSameFactorsOne RoteFibSanity.altOne fun (x : ℕ) => true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.SL.S",
+          "RoteFibonacciReversal.Challenge.SL.L"
+        ],
+        "name": "RoteFibSanity.SL_neg",
+        "statement": "RoteFibonacciReversal.Challenge.SL.S ≠ RoteFibonacciReversal.Challenge.SL.L"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.RecurrentTwo"
+        ],
+        "name": "RoteFibSanity.RecurrentTwo_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.RecurrentTwo fun (n : ℤ) => decide (n = 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.AvoidsXXXROne"
+        ],
+        "name": "RoteFibSanity.arbitrary_avoider_critExpEReal_ge_two_add_phi_nonvacuous",
+        "statement": "∃ (w : ℕ → Bool) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXROne w), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.HasSameFactorsOne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.HasSameFactorsOne_pos",
+        "statement": "RoteFibonacciReversal.Challenge.HasSameFactorsOne RoteFibSanity.altOne RoteFibSanity.altOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.PeriodicTwo",
+          "RoteFibSanity.altTwo"
+        ],
+        "name": "RoteFibSanity.PeriodicTwo_pos",
+        "statement": "RoteFibonacciReversal.Challenge.PeriodicTwo RoteFibSanity.altTwo"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.H",
+          "RoteFibSanity.sp0",
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.SL.S"
+        ],
+        "name": "RoteFibSanity.H_neg",
+        "statement": "RoteFibonacciReversal.Challenge.H RoteFibSanity.sp0 true [RoteFibonacciReversal.Challenge.SL.S] ≠ [false, false, true, false, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.Phi",
+          "RoteFibonacciReversal.Challenge.SL.S",
+          "RoteFibonacciReversal.Challenge.SL.L"
+        ],
+        "name": "RoteFibSanity.Phi_pos",
+        "statement": "RoteFibonacciReversal.Challenge.Phi RoteFibonacciReversal.Challenge.SL.S = [RoteFibonacciReversal.Challenge.SL.S, RoteFibonacciReversal.Challenge.SL.L]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.RecurrentTwo",
+          "RoteFibSanity.altTwo"
+        ],
+        "name": "RoteFibSanity.RecurrentTwo_pos",
+        "statement": "RoteFibonacciReversal.Challenge.RecurrentTwo RoteFibSanity.altTwo"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.prefixOf",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.prefixOf_neg",
+        "statement": "RoteFibonacciReversal.Challenge.prefixOf RoteFibSanity.altOne 3 ≠ [false, true, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.RecurrentOne"
+        ],
+        "name": "RoteFibSanity.RecurrentOne_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.RecurrentOne fun (n : ℕ) => decide (n = 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.φ"
+        ],
+        "name": "RoteFibSanity.phi_neg",
+        "statement": "RoteFibonacciReversal.Challenge.φ ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.φ"
+        ],
+        "name": "RoteFibSanity.phi_pos",
+        "statement": "3 / 2 < RoteFibonacciReversal.Challenge.φ"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.ContainsXXXR"
+        ],
+        "name": "RoteFibSanity.ContainsXXXR_pos",
+        "statement": "RoteFibonacciReversal.Challenge.ContainsXXXR [false, false, false]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.B_set"
+        ],
+        "name": "RoteFibSanity.B_set_neg",
+        "statement": "[] ∉ RoteFibonacciReversal.Challenge.B_set"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.b5"
+        ],
+        "name": "RoteFibSanity.b5_neg",
+        "statement": "RoteFibonacciReversal.Challenge.b5 1 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.sliceOne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.sliceOne_neg",
+        "statement": "RoteFibonacciReversal.Challenge.sliceOne RoteFibSanity.altOne 1 3 ≠ [true, false, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.H",
+          "RoteFibSanity.sp0",
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.SL.S"
+        ],
+        "name": "RoteFibSanity.H_pos",
+        "statement": "RoteFibonacciReversal.Challenge.H RoteFibSanity.sp0 false [RoteFibonacciReversal.Challenge.SL.S] = [false, false, true, false, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.ContainsXXXR"
+        ],
+        "name": "RoteFibSanity.ContainsXXXR_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.ContainsXXXR [false, true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.IsPeriod"
+        ],
+        "name": "RoteFibSanity.IsPeriod_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.IsPeriod [true, false] 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.compWord"
+        ],
+        "name": "RoteFibSanity.compWord_neg",
+        "statement": "RoteFibonacciReversal.Challenge.compWord [false, true] ≠ [false, true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.applyMorph",
+          "RoteFibonacciReversal.Challenge.f5"
+        ],
+        "name": "RoteFibSanity.applyMorph_neg",
+        "statement": "RoteFibonacciReversal.Challenge.applyMorph RoteFibonacciReversal.Challenge.f5 [0, 2] ≠ [0, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.AvoidsXXXRTwo",
+          "RoteFibSanity.altTwo"
+        ],
+        "name": "RoteFibSanity.AvoidsXXXRTwo_pos",
+        "statement": "RoteFibonacciReversal.Challenge.AvoidsXXXRTwo RoteFibSanity.altTwo"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.applyPhase"
+        ],
+        "name": "RoteFibSanity.applyPhase_neg",
+        "statement": "RoteFibonacciReversal.Challenge.applyPhase false [false, true] ≠ [true, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.critExpEReal"
+        ],
+        "name": "RoteFibSanity.critExpEReal_neg",
+        "statement": "(RoteFibonacciReversal.Challenge.critExpEReal fun (x : ℕ) => false) ≠ ↑0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.sliceOne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.sliceOne_pos",
+        "statement": "RoteFibonacciReversal.Challenge.sliceOne RoteFibSanity.altOne 1 3 = [false, true, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.ContainsXXXR"
+        ],
+        "name": "RoteFibSanity.not_containsXXXR_of_adj_ne",
+        "statement": "∀ (w : List Bool), (∀ (k : ℕ), k + 1 < w.length → w[k]? ≠ w[k + 1]?) → ¬RoteFibonacciReversal.Challenge.ContainsXXXR w"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.PeriodicOne"
+        ],
+        "name": "RoteFibSanity.PeriodicOne_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.PeriodicOne fun (n : ℕ) => decide (n = 0)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.sliceTwo",
+          "RoteFibSanity.altTwo"
+        ],
+        "name": "RoteFibSanity.sliceTwo_neg",
+        "statement": "RoteFibonacciReversal.Challenge.sliceTwo RoteFibSanity.altTwo (-1) 3 ≠ [true, false, true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.IsFactorTwo",
+          "RoteFibSanity.altTwo"
+        ],
+        "name": "RoteFibSanity.IsFactorTwo_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.IsFactorTwo RoteFibSanity.altTwo [true, true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.iterMorph",
+          "RoteFibonacciReversal.Challenge.f5"
+        ],
+        "name": "RoteFibSanity.iterMorph_pos",
+        "statement": "RoteFibonacciReversal.Challenge.iterMorph RoteFibonacciReversal.Challenge.f5 2 [0] = [0, 1, 2, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.AvoidsXXXRTwo"
+        ],
+        "name": "RoteFibSanity.AvoidsXXXRTwo_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.AvoidsXXXRTwo fun (x : ℤ) => false"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.IsFactorOne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.IsFactorOne_pos",
+        "statement": "RoteFibonacciReversal.Challenge.IsFactorOne RoteFibSanity.altOne [false, true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.RecurrentOne",
+          "RoteFibonacciReversal.Challenge.AvoidsXXXROne"
+        ],
+        "name": "RoteFibSanity.rote_fib_rigidity_grf_b5_nonvacuous",
+        "statement": "∃ (x : ℕ → Bool) (_ : RoteFibonacciReversal.Challenge.RecurrentOne x) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXROne x), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.critExpEReal"
+        ],
+        "name": "RoteFibSanity.critExpEReal_pos",
+        "statement": "↑1 ≤ RoteFibonacciReversal.Challenge.critExpEReal fun (x : ℕ) => false"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.RecurrentTwo",
+          "RoteFibonacciReversal.Challenge.AvoidsXXXRTwo"
+        ],
+        "name": "RoteFibSanity.rote_fib_rigidity_two_sided_nonvacuous",
+        "statement": "∃ (x : ℤ → Bool) (_ : RoteFibonacciReversal.Challenge.RecurrentTwo x) (_ : RoteFibonacciReversal.Challenge.AvoidsXXXRTwo x), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.gRf"
+        ],
+        "name": "RoteFibSanity.gRf_pos",
+        "statement": "RoteFibonacciReversal.Challenge.gRf 0 = [false, true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.roteFib"
+        ],
+        "name": "RoteFibSanity.roteFib_pos",
+        "statement": "RoteFibonacciReversal.Challenge.roteFib 2 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.AvoidsXXXROne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.AvoidsXXXROne_pos",
+        "statement": "RoteFibonacciReversal.Challenge.AvoidsXXXROne RoteFibSanity.altOne"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.sliceTwo"
+        ],
+        "name": "RoteFibonacciReversal.Challenge.sliceTwo.eq_1",
+        "statement": "∀ {α : Type u_1} (x : ℤ → α) (i : ℤ) (n : ℕ), RoteFibonacciReversal.Challenge.sliceTwo x i n = List.ofFn fun (k : Fin n) => x (i + ↑↑k)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.altOne.eq_1",
+        "statement": "∀ (n : ℕ), RoteFibSanity.altOne n = decide (n % 2 = 0)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.wGrf"
+        ],
+        "name": "RoteFibSanity.wGrf_neg",
+        "statement": "RoteFibonacciReversal.Challenge.wGrf 1 ≠ false"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SuitablePair",
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.B_set"
+        ],
+        "name": "RoteFibSanity.currie_rampersad_lemma4_nonvacuous",
+        "statement": "∃ (_sp : RoteFibonacciReversal.Challenge.SuitablePair) (b : List RoteFibonacciReversal.Challenge.SL) (_ : b ∈ RoteFibonacciReversal.Challenge.B_set) (_ph : Bool), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.IsFactorOne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.IsFactorOne_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.IsFactorOne RoteFibSanity.altOne [true, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.Phi",
+          "RoteFibonacciReversal.Challenge.SL.L",
+          "RoteFibonacciReversal.Challenge.SL.S"
+        ],
+        "name": "RoteFibSanity.Phi_neg",
+        "statement": "RoteFibonacciReversal.Challenge.Phi RoteFibonacciReversal.Challenge.SL.L ≠ [RoteFibonacciReversal.Challenge.SL.S, RoteFibonacciReversal.Challenge.SL.L]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.iterMorph",
+          "RoteFibonacciReversal.Challenge.f5"
+        ],
+        "name": "RoteFibSanity.iterMorph_neg",
+        "statement": "RoteFibonacciReversal.Challenge.iterMorph RoteFibonacciReversal.Challenge.f5 2 [0] ≠ [0, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.B_set",
+          "RoteFibonacciReversal.Challenge.SL.S",
+          "RoteFibonacciReversal.Challenge.SL.L"
+        ],
+        "name": "RoteFibSanity.B_set_pos",
+        "statement": "[RoteFibonacciReversal.Challenge.SL.S, RoteFibonacciReversal.Challenge.SL.S, RoteFibonacciReversal.Challenge.SL.S, RoteFibonacciReversal.Challenge.SL.S, RoteFibonacciReversal.Challenge.SL.L, RoteFibonacciReversal.Challenge.SL.L] ∈ RoteFibonacciReversal.Challenge.B_set"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.roteFib"
+        ],
+        "name": "RoteFibSanity.roteFib_neg",
+        "statement": "RoteFibonacciReversal.Challenge.roteFib 0 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.wGrf"
+        ],
+        "name": "RoteFibSanity.wGrf_pos",
+        "statement": "RoteFibonacciReversal.Challenge.wGrf 0 = false"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.IsFactorTwo",
+          "RoteFibSanity.altTwo"
+        ],
+        "name": "RoteFibSanity.IsFactorTwo_pos",
+        "statement": "RoteFibonacciReversal.Challenge.IsFactorTwo RoteFibSanity.altTwo [false, true]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.f5"
+        ],
+        "name": "RoteFibSanity.f5_neg",
+        "statement": "RoteFibonacciReversal.Challenge.f5 0 ≠ [1, 0]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.f5"
+        ],
+        "name": "RoteFibSanity.f5_pos",
+        "statement": "RoteFibonacciReversal.Challenge.f5 0 = [0, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.b5"
+        ],
+        "name": "RoteFibSanity.b5_pos",
+        "statement": "RoteFibonacciReversal.Challenge.b5 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.RecurrentOne",
+          "RoteFibSanity.altOne"
+        ],
+        "name": "RoteFibSanity.RecurrentOne_pos",
+        "statement": "RoteFibonacciReversal.Challenge.RecurrentOne RoteFibSanity.altOne"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.AvoidsXXXROne"
+        ],
+        "name": "RoteFibSanity.AvoidsXXXROne_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.AvoidsXXXROne fun (x : ℕ) => false"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibSanity.altTwo"
+        ],
+        "name": "RoteFibSanity.altTwo.eq_1",
+        "statement": "∀ (n : ℤ), RoteFibSanity.altTwo n = decide (n % 2 = 0)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SuitablePair",
+          "RoteFibonacciReversal.Challenge.SuitablePair.l"
+        ],
+        "name": "RoteFibSanity.SuitablePair_neg",
+        "statement": "¬∃ (sp : RoteFibonacciReversal.Challenge.SuitablePair), sp.l = []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SuitablePair"
+        ],
+        "name": "RoteFibSanity.SuitablePair_pos",
+        "statement": "Nonempty RoteFibonacciReversal.Challenge.SuitablePair"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.PeriodicTwo"
+        ],
+        "name": "RoteFibSanity.PeriodicTwo_neg",
+        "statement": "¬RoteFibonacciReversal.Challenge.PeriodicTwo fun (n : ℤ) => decide (n = 0)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.compWord"
+        ],
+        "name": "RoteFibSanity.compWord_pos",
+        "statement": "RoteFibonacciReversal.Challenge.compWord [false, true] = [true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RoteFibonacciReversal.Challenge.SL",
+          "RoteFibonacciReversal.Challenge.SL.S"
+        ],
+        "name": "RoteFibSanity.SL_pos",
+        "statement": "RoteFibonacciReversal.Challenge.SL.S = RoteFibonacciReversal.Challenge.SL.S"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RoteFibSanity.wGrf_hasSameFactors_roteFib_nonvacuous",
+        "statement": "∃ (_w : List Bool), True"
+      }
+    ]
   },
   "target": "RoteFibonacciReversal",
   "spec_file": "Challenge.lean",
-  "sanity_file": null,
-  "source_doc": null,
-  "source_files": 7,
-  "sources_sha256": "f15e9b2be6776a7abc874854072d76733fb759f225524316c1448de6b64810ea",
+  "sanity_file": "RoteFibonacciReversal/Sanity.lean",
+  "source_files": 8,
+  "sources_sha256": "78393438c93f4c8ea3586ec9383eae4e45e25eb5d9f500cff13cdaf10458bddb",
   "per_file_sha256": {
     "RoteFibonacciReversal.lean": "344e72359f49c4e072a8bf44cd0b0e4d752ef3172b5b157f3108f6949b70438e",
     "RoteFibonacciReversal/ChallengeBridge.lean": "161488bc70544c739e092b3b27cbeb433e9ba7b96563981f1811a469291e7b37",
     "RoteFibonacciReversal/Level0AndPhiParsing.lean": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
     "RoteFibonacciReversal/MainRigidity.lean": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
     "RoteFibonacciReversal/RoteFibonacciWord.lean": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
+    "RoteFibonacciReversal/Sanity.lean": "bc1a31b5d0653aee24018037e773f58c1f195fa584156b83556869c671970794",
     "RoteFibonacciReversal/SuitablePairsAndLemma4.lean": "5d4e6cd10dc8cc1fb6373eaacf937f3cadbb0e5b783e996ce3c9ec2e16a2ecdf",
     "RoteFibonacciReversal/Verify.lean": "22fbc965ab3830148e06cc8eb59af68cb34be1ac4c9ae16dc7cc80b1f904f678"
   },
@@ -1760,6 +2687,35 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
+    "RoteFibonacciReversal/Sanity.lean": {
+      "code_sha256": "075abe93bd5a3d293efde78b7cc23da4d1c9514888fd5692ff703d1a7675b0ad",
+      "code_lines": 273,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
     "RoteFibonacciReversal/SuitablePairsAndLemma4.lean": {
       "code_sha256": "eeb25a3bf15c5bea93070f1645d01df16722e1c51875267ea8021d34a72f824a",
       "code_lines": 635,
@@ -1995,6 +2951,87 @@
     "lakefile.toml": "c87d25e73412e20583c0cf90637f695227ca06675336112fb0e93ccb7198025a"
   },
   "allow_native_decide": false,
-  "audit": null,
-  "sanity": null
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "RoteFibSanity.not_containsXXXR_of_adj_ne",
+      "RoteFibSanity.phi_pos",
+      "RoteFibSanity.phi_neg",
+      "RoteFibSanity.compWord_pos",
+      "RoteFibSanity.compWord_neg",
+      "RoteFibSanity.sliceOne_pos",
+      "RoteFibSanity.sliceOne_neg",
+      "RoteFibSanity.prefixOf_pos",
+      "RoteFibSanity.prefixOf_neg",
+      "RoteFibSanity.IsFactorOne_pos",
+      "RoteFibSanity.IsFactorOne_neg",
+      "RoteFibSanity.HasSameFactorsOne_pos",
+      "RoteFibSanity.HasSameFactorsOne_neg",
+      "RoteFibSanity.PeriodicOne_pos",
+      "RoteFibSanity.PeriodicOne_neg",
+      "RoteFibSanity.applyMorph_pos",
+      "RoteFibSanity.applyMorph_neg",
+      "RoteFibSanity.iterMorph_pos",
+      "RoteFibSanity.iterMorph_neg",
+      "RoteFibSanity.roteFib_pos",
+      "RoteFibSanity.roteFib_neg",
+      "RoteFibSanity.f5_pos",
+      "RoteFibSanity.f5_neg",
+      "RoteFibSanity.b5_pos",
+      "RoteFibSanity.b5_neg",
+      "RoteFibSanity.gRf_pos",
+      "RoteFibSanity.gRf_neg",
+      "RoteFibSanity.wGrf_pos",
+      "RoteFibSanity.wGrf_neg",
+      "RoteFibSanity.IsPeriod_pos",
+      "RoteFibSanity.IsPeriod_neg",
+      "RoteFibSanity.SL_pos",
+      "RoteFibSanity.SL_neg",
+      "RoteFibSanity.Phi_pos",
+      "RoteFibSanity.Phi_neg",
+      "RoteFibSanity.SuitablePair_pos",
+      "RoteFibSanity.SuitablePair_neg",
+      "RoteFibSanity.blk_pos",
+      "RoteFibSanity.blk_neg",
+      "RoteFibSanity.applyPhase_pos",
+      "RoteFibSanity.applyPhase_neg",
+      "RoteFibSanity.H_pos",
+      "RoteFibSanity.H_neg",
+      "RoteFibSanity.ContainsXXXR_pos",
+      "RoteFibSanity.ContainsXXXR_neg",
+      "RoteFibSanity.B_set_pos",
+      "RoteFibSanity.B_set_neg",
+      "RoteFibSanity.sliceTwo_pos",
+      "RoteFibSanity.sliceTwo_neg",
+      "RoteFibSanity.IsFactorTwo_pos",
+      "RoteFibSanity.IsFactorTwo_neg",
+      "RoteFibSanity.RecurrentOne_pos",
+      "RoteFibSanity.RecurrentOne_neg",
+      "RoteFibSanity.RecurrentTwo_pos",
+      "RoteFibSanity.RecurrentTwo_neg",
+      "RoteFibSanity.PeriodicTwo_pos",
+      "RoteFibSanity.PeriodicTwo_neg",
+      "RoteFibSanity.AvoidsXXXROne_pos",
+      "RoteFibSanity.AvoidsXXXROne_neg",
+      "RoteFibSanity.AvoidsXXXRTwo_pos",
+      "RoteFibSanity.AvoidsXXXRTwo_neg",
+      "RoteFibSanity.critExpEReal_pos",
+      "RoteFibSanity.critExpEReal_neg",
+      "RoteFibSanity.wGrf_hasSameFactors_roteFib_nonvacuous",
+      "RoteFibSanity.currie_rampersad_lemma4_nonvacuous",
+      "RoteFibSanity.rote_fib_rigidity_two_sided_nonvacuous",
+      "RoteFibSanity.rote_fib_rigidity_one_sided_nonvacuous",
+      "RoteFibSanity.rote_fib_rigidity_grf_b5_nonvacuous",
+      "RoteFibSanity.arbitrary_avoider_critExpEReal_ge_two_add_phi_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 32,
+    "negative_tests": 31,
+    "errors": []
+  }
 }

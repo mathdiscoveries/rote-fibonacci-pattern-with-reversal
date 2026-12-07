@@ -312,3 +312,11 @@
 'RoteFibonacciReversal.arbitrary_avoider_critExpEReal_ge_two_add_phi' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RoteFibonacciReversal.Challenge.currie_rampersad_lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib' depends on axioms: [propext, Classical.choice, Quot.sound]

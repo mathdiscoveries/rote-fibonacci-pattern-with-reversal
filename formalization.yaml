@@ -4,18 +4,18 @@ version: "v0.4"
 project:
   name: "Factor-Language Rigidity of the Rote-Fibonacci Word Under Avoidance of x x x^R"
   description: >-
-    A recurrent one-sided binary word avoiding x x x^R for every nonempty x is periodic or has
-    exactly the finite factors of the Rote-Fibonacci word r, and the same dichotomy holds for
-    recurrent two-sided words. The Badkobeh-Ochem projection g_rf(b_5) has the factor language
-    of r, so it also describes the aperiodic alternative for every recurrent one-sided avoider.
-    For every Currie-Rampersad suitable pair and either phase, each forbidden block word maps to
-    a word containing y y y^R for some nonempty y. Without a recurrence assumption, every
-    infinite binary avoider has critical exponent at least 2 + phi, where phi is the golden
-    ratio; this is the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit. In this
-    Lean 4.35 and Mathlib package, 6 of 6 main results are proved in Lean, and 6 of 6 abstract
-    claims are proved in Lean; an open conjecture on periodic avoiders is not formalized.
-    Zero sorry, zero native_decide, standard axioms only. Generated and checked by AI systems.
-    No human mathematician has yet refereed the proof. Preprint and archive:
+    Every recurrent one-sided or two-sided binary word avoiding x x x^R for every nonempty x is
+    periodic or has exactly the finite factors of the Rote-Fibonacci word r. The Badkobeh-Ochem
+    projection g_rf(b_5) has the factor language of r, describing the aperiodic alternative for
+    recurrent one-sided avoiders. For every Currie-Rampersad suitable pair and either phase,
+    each forbidden block word maps to a word containing y y y^R for nonempty y. Every infinite
+    binary avoider has critical exponent at least 2 + phi (golden ratio phi), the lower bound
+    conjectured by Du, Mousavi, Schaeffer, and Shallit. In this Lean 4.35 and Mathlib package,
+    6 of 6 main results and 6 of 6 abstract claims are proved in Lean; Conjecture 7 on periodic
+    avoiders is not formalized (claimed proved in a later Zenodo preprint by He, 2026; necessity
+    re-derived by hand and single-process finite check re-run independently through N <= 600;
+    not machine-checked). Zero sorry, zero native_decide, standard axioms only. Generated and
+    checked by AI systems. No human mathematician has yet refereed the proof.
     https://mathdiscoveries.org/results/rote-fibonacci-pattern-with-reversal
   authors:
     - "Tyler B. Hughes"
@@ -38,9 +38,11 @@ sources:
     author_endorsement: participated
     note: >-
       The companion preprint. 6 of 6 main results are proved in Lean (6 of 6 abstract claims
-      are proved in Lean); the preprint's open conjecture on periodic avoiders has no Lean claim.
-      AI systems generated and checked this work. No human mathematician has yet refereed the
-      proof.
+      are proved in Lean); Conjecture 7 on periodic avoiders has no Lean claim (Conjecture 7
+      claimed proved in a later Zenodo preprint by He, 2026, doi:10.5281/zenodo.25027632;
+      necessity re-derived by hand and single-process finite check re-run independently through
+      period N <= 600 plus k = 1..8 z^4 prefix checks; not machine-checked). AI systems
+      generated and checked this work. No human mathematician has yet refereed the proof.
   - title: "Decision Algorithms for Fibonacci-Automatic Words, with Applications to Pattern Avoidance"
     authors:
       - "Chen Fei Du"
@@ -95,6 +97,87 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Full text, Sections 2-4: complement-symmetric binary sequences of complexity 2n, the class containing the Rote-Fibonacci word."
+  - title: "Primitive periodic reversal avoiders and the exact Rote-Fibonacci prefix return"
+    authors:
+      - "Zixuan He"
+    id: "https://doi.org/10.5281/zenodo.25027632"
+    type: paper
+    location: "Zenodo preprint v1.0 (2026-12-10), doi:10.5281/zenodo.25027632"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Later Zenodo preprint (v1.0 deposit lists only the preprint PDF, with no code or proof assistant files) claiming to prove Conjecture 7 on periodic avoiders of x x x^R; necessity direction re-derived by hand and single-process exhaustive finite check re-run independently through period N <= 600 (46,357,979 nodes) plus k = 1..8 z^4 prefix checks; not machine-checked."
+  - title: "Avoidability index for binary patterns with reversal"
+    authors:
+      - "James D. Currie"
+      - "Philip Lafrance"
+    id: "https://arxiv.org/abs/1508.02101"
+    type: paper
+    location: "preprint (2015), arXiv:1508.02101"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read (2026-12-10 companion search log); full text not read. Neighbouring result on the avoidability index of binary patterns with reversal, not the words avoiding x x x^R."
+  - title: "Binary words avoiding xx^Rx and strongly unimodal sequences"
+    authors:
+      - "James D. Currie"
+      - "Narad Rampersad"
+    id: "https://arxiv.org/abs/1508.02964"
+    type: paper
+    location: "preprint (2015), arXiv:1508.02964"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read (2026-12-10 companion search log); full text not read. Neighbouring result on the growth of binary words avoiding a different pattern, x x^R x."
+  - title: "Words Avoiding Reversed Factors, Revisited"
+    authors:
+      - "Lukas Fleischer"
+      - "Jeffrey Shallit"
+    id: "https://arxiv.org/abs/1911.11704"
+    type: paper
+    location: "preprint (2019), arXiv:1911.11704"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read (2026-12-10 companion search log); full text not read. Neighbouring result on infinite words whose sufficiently long finite factors never occur reversed, a different reversal condition."
+  - title: "Complementary symmetric Rote sequences: the critical exponent and the recurrence function"
+    authors:
+      - "Lubomíra Dvořáková"
+      - "Kateřina Medková"
+      - "Edita Pelantová"
+    id: "https://doi.org/10.23638/DMTCS-22-1-20"
+    type: paper
+    location: "Discrete Mathematics & Theoretical Computer Science 22:1 (2020), #20; arXiv:2003.06916"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read (2026-12-10 companion search log); full text not read. Neighbouring result on the critical exponent and recurrence function of complementary symmetric Rote sequences, without reversal-pattern avoidance."
+  - title: "Doubled patterns with reversal and square-free doubled patterns"
+    authors:
+      - "Antoine Domenech"
+      - "Pascal Ochem"
+    id: "https://arxiv.org/abs/2105.04673"
+    type: paper
+    location: "preprint (2021), arXiv:2105.04673"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read (2026-12-10 companion search log); full text not read. Neighbouring result showing doubled patterns with reversal are 3-avoidable; an avoidability index rather than binary avoiders of x x x^R."
+  - title: "Low complexity binary words avoiding (5/2)^+-powers"
+    authors:
+      - "James D. Currie"
+      - "Narad Rampersad"
+    id: "https://doi.org/10.46298/dmtcs.15939"
+    type: paper
+    location: "Discrete Mathematics & Theoretical Computer Science (2025), doi:10.46298/dmtcs.15939; arXiv:2506.19050"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read (2026-12-10 companion search log); full text not read. Neighbouring result giving a structure theorem for Rote words avoiding (5/2)^+-powers, not x x x^R."
+  - title: "Generalized reflection complexity"
+    authors:
+      - "Adam Blažek"
+      - "Lubomíra Dvořáková"
+      - "Edita Pelantová"
+    id: "https://arxiv.org/abs/2610.14637"
+    type: paper
+    location: "preprint (2026), arXiv:2610.14637"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read (2026-12-10 companion search log); full text not read. Neighbouring result on reflection complexity of complementary symmetric Rote sequences, without pattern avoidance."
 
 related_formalizations: []
 
@@ -124,7 +207,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every avoider. The open conjecture on periodic avoiders (Conjecture 7 of the preprint) is not formalized."
+  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every avoider. Conjecture 7 on periodic avoiders (Conjecture 7 of the preprint) is not formalized; Conjecture 7 is claimed proved in a later Zenodo preprint by He (2026, doi:10.5281/zenodo.25027632); necessity re-derived by hand and single-process finite check re-run independently through period N <= 600 plus k = 1..8 z^4 prefix checks; not machine-checked."
 
 review:
   status: agent-reviewed
@@ -166,4 +249,4 @@ alignment:
       status: proved
       note: "For every suitable pair, every forbidden block word, and either phase, the block image contains y y y^R for some nonempty y."
 
-acknowledgements: "Built on Lean 4 and Mathlib."
+acknowledgements: "Built on Lean 4 and Mathlib; neighbouring results found in the full prior-work search: J. D. Currie and P. Lafrance, Avoidability index for binary patterns with reversal (arXiv:1508.02101, 2015); J. D. Currie and N. Rampersad, Binary words avoiding xx^Rx and strongly unimodal sequences (arXiv:1508.02964, 2015); L. Fleischer and J. Shallit, Words Avoiding Reversed Factors, Revisited (arXiv:1911.11704, 2019); L. Dvořáková, K. Medková and E. Pelantová, Complementary symmetric Rote sequences: the critical exponent and the recurrence function (arXiv:2003.06916, 2020); A. Domenech and P. Ochem, Doubled patterns with reversal and square-free doubled patterns (arXiv:2105.04673, 2021); J. Currie and N. Rampersad, Low complexity binary words avoiding (5/2)^+-powers (arXiv:2506.19050, 2025); A. Blažek, L. Dvořáková and E. Pelantová, Generalized reflection complexity (arXiv:2610.14637, 2026)."

@@ -6,7 +6,7 @@
     }
   ],
   "title": "Factor-Language Rigidity of the Rote-Fibonacci Word Under Avoidance of x x x^R",
-  "description": "Lean 4.35 and Mathlib formalization of factor-language rigidity for binary words avoiding the pattern x x x^R. A recurrent one-sided or two-sided binary word avoiding x x x^R for every nonempty x is periodic or has exactly the finite factors of the Rote-Fibonacci word r. The Badkobeh-Ochem projection g_rf(b_5) has the factor language of r. For every Currie-Rampersad suitable pair and either phase, each forbidden block word maps to a word containing y y y^R for some nonempty y. Every infinite binary avoider has critical exponent at least 2 + phi, the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit. 6 of 6 main results are proved in Lean, and 6 of 6 abstract claims are proved in Lean; an open conjecture on periodic avoiders is not formalized. 6 compared theorems in Challenge.lean / Solution.lean / comparator.json, 306 explicitly listed declarations axiom-audited in RoteFibonacciReversal/Verify.lean (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms propext, Classical.choice, and Quot.sound only, while Challenge.lean holds the 6 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4.35 and Mathlib formalization of factor-language rigidity for binary words avoiding the pattern x x x^R. A recurrent one-sided or two-sided binary word avoiding x x x^R for every nonempty x is periodic or has exactly the finite factors of the Rote-Fibonacci word r. The Badkobeh-Ochem projection g_rf(b_5) has the factor language of r. For every Currie-Rampersad suitable pair and either phase, each forbidden block word maps to a word containing y y y^R for some nonempty y. Every infinite binary avoider has critical exponent at least 2 + phi, the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit. 6 of 6 main results are proved in Lean, and 6 of 6 abstract claims are proved in Lean; Conjecture 7 on periodic avoiders is not formalized (Conjecture 7 claimed proved in a later Zenodo preprint by He, 2026, doi:10.5281/zenodo.25027632; necessity re-derived by hand and single-process finite check re-run independently through period N <= 600 plus k = 1..8 z^4 prefix checks; not machine-checked). 6 compared theorems in Challenge.lean / Solution.lean / comparator.json, 306 explicitly listed declarations axiom-audited in RoteFibonacciReversal/Verify.lean (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms propext, Classical.choice, and Quot.sound only, while Challenge.lean holds the 6 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -47,6 +47,21 @@
     },
     {
       "identifier": "10.1006/jnth.1994.1012",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.25027632",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.23638/DMTCS-22-1-20",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.46298/dmtcs.15939",
       "relation": "references",
       "resource_type": "publication-article"
     }

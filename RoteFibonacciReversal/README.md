@@ -2,7 +2,7 @@
 
 **Author:** Tyler B. Hughes
 
-Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization, with zero `sorry`, zero `native_decide`, and standard axioms only, of:
+Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization (`Solution.lean` and the audited `RoteFibonacciReversal` library contain zero `sorry`, zero `native_decide`, and standard axioms only, while `Challenge.lean` intentionally holds the 6 Palomar Comparator `sorry` placeholders) of:
 1. **Factor language of `g_rf(b_5)`** (settling Badkobeh & Ochem, *Theoret. Comput. Sci.* 588, 2015, Section 5): the binary projection `g_rf(b_5)` of the 5-letter fixed point `b_5 = f_5^ω(0)` satisfies `g_rf(b_5)[n] = ⌊(n + 1) / φ⌋ mod 2 = (0 · comp(r))[n]` for all `n : ℕ`, hence `Fact(g_rf(b_5)) = Fact(r)` (where `r` is the Rote–Fibonacci word of Du–Mousavi–Schaeffer–Shallit, arXiv:1406.0670), with exact factor complexity `|Fact_n(r)| = 2n` for all `n ≥ 1`.
 2. **Rigidity** (Rote–Fibonacci rigidity for `x x x^R`): every one-sided or two-sided recurrent binary word avoiding nonempty factors of the form `x x x^R` is either strictly periodic or has the **exact same factor language** as the Rote–Fibonacci word `r` (equivalently `g_rf(b_5)`).
 3. **Checked Corollary — Du–Mousavi–Schaeffer–Shallit Conjecture 46:** every infinite binary word `w` avoiding `x x x^R` either contains arbitrarily large powers of some fixed period `p ≥ 1` or contains every factor of `r`; in either case its critical exponent satisfies `critExp(w) ≥ 2 + φ = (5 + √5) / 2` (and `((2 + φ : ℝ) : EReal) ≤ critExpEReal w`).
@@ -61,7 +61,7 @@ The formalization does not rely on Du–Mousavi–Schaeffer–Shallit Theorem 37
   - Produced by the axiom audit of `RoteFibonacciReversal/Verify.lean`
   - Status: `PASS` (`306` declarations verified across `7` source files, `allow_native_decide: false`)
   - `axioms_stdout_sha256`: `f4f72f2d86c07d476864e791f01bf782a0612a26d2d1079e20029fd2492fa276`
-  - `receipt.json` SHA-256: `542b2e0c53202bcdfdfd3f7f74ca2d6582ded5e1001540008fbad141b09f839f`
+  - Source `receipt.json` SHA-256 (internal build record): `542b2e0c53202bcdfdfd3f7f74ca2d6582ded5e1001540008fbad141b09f839f`; sanitized reader-copy `receipt.json` SHA-256: `6db791ad84407dabd9cad04aa2407aefb6dcd11cccb0b691b8c22c112db5df93` (as recorded in `READER_CHECKSUMS.json`)
 
 ---
 

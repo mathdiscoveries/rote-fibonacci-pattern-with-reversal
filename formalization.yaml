@@ -12,10 +12,11 @@ project:
     binary avoider has critical exponent at least 2 + phi (golden ratio phi), the lower bound
     conjectured by Du, Mousavi, Schaeffer, and Shallit. In this Lean 4.35 and Mathlib package,
     6 of 6 main results and 6 of 6 abstract claims are proved in Lean; Conjecture 7 on periodic
-    avoiders is not formalized (claimed proved in a later Zenodo preprint by He, 2026; necessity
-    re-derived by hand and single-process finite check re-run independently through N <= 600;
-    not machine-checked). Zero sorry, zero native_decide, standard axioms only. Generated and
-    checked by AI systems. No human mathematician has yet refereed the proof.
+    avoiders is not formalized (claimed proved in a later Zenodo preprint by He, 2026,
+    doi:10.5281/zenodo.25027632; not machine-checked). The proof modules contain zero sorry,
+    zero native_decide, and standard axioms only (the specification file holds 6 intentional
+    placeholders). Generated and checked by AI systems. No human mathematician has yet refereed
+    the proof.
     https://mathdiscoveries.org/results/rote-fibonacci-pattern-with-reversal
   authors:
     - "Tyler B. Hughes"
@@ -40,9 +41,8 @@ sources:
       The companion preprint. 6 of 6 main results are proved in Lean (6 of 6 abstract claims
       are proved in Lean); Conjecture 7 on periodic avoiders has no Lean claim (Conjecture 7
       claimed proved in a later Zenodo preprint by He, 2026, doi:10.5281/zenodo.25027632;
-      necessity re-derived by hand and single-process finite check re-run independently through
-      period N <= 600 plus k = 1..8 z^4 prefix checks; not machine-checked). AI systems
-      generated and checked this work. No human mathematician has yet refereed the proof.
+      not machine-checked here). AI systems generated and checked this work. No human
+      mathematician has yet refereed the proof.
   - title: "Decision Algorithms for Fibonacci-Automatic Words, with Applications to Pattern Avoidance"
     authors:
       - "Chen Fei Du"
@@ -105,7 +105,7 @@ sources:
     location: "Zenodo preprint v1.0 (2026-12-10), doi:10.5281/zenodo.25027632"
     relationship: background
     author_endorsement: not-contacted
-    note: "Later Zenodo preprint (v1.0 deposit lists only the preprint PDF, with no code or proof assistant files) claiming to prove Conjecture 7 on periodic avoiders of x x x^R; necessity direction re-derived by hand and single-process exhaustive finite check re-run independently through period N <= 600 (46,357,979 nodes) plus k = 1..8 z^4 prefix checks; not machine-checked."
+    note: "Later Zenodo preprint (v1.0 deposit lists only the preprint PDF, with no code or proof assistant files) claiming to prove Conjecture 7 on periodic avoiders of x x x^R; not machine-checked here."
   - title: "Avoidability index for binary patterns with reversal"
     authors:
       - "James D. Currie"
@@ -183,11 +183,13 @@ related_formalizations: []
 
 status:
   scope: >-
-    All 6 compared theorems in comparator.json and all 306 public theorem declarations checked
-    in RoteFibonacciReversal/Verify.lean compile cleanly under leanprover/lean4:v4.35.0 with
-    Mathlib, zero sorry, zero native_decide, and only standard axioms [propext,
-    Classical.choice, Quot.sound]. sorry_count does not count the sorry bodies of the
-    statements in Challenge.lean, which Solution.lean proves.
+    Solution.lean proves all 6 compared theorems in comparator.json by delegating to the
+    RoteFibonacciReversal library, while RoteFibonacciReversal/Verify.lean imports the library
+    and axiom-audits 306 explicitly listed library theorems and lemmas under
+    leanprover/lean4:v4.35.0 with Mathlib. Solution.lean and the audited library contain zero
+    sorry, zero native_decide, and standard axioms [propext, Classical.choice, Quot.sound]
+    only; Challenge.lean intentionally holds the 6 Palomar Comparator sorry placeholders
+    (excluded from sorry_count).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -207,7 +209,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every avoider. Conjecture 7 on periodic avoiders (Conjecture 7 of the preprint) is not formalized; Conjecture 7 is claimed proved in a later Zenodo preprint by He (2026, doi:10.5281/zenodo.25027632); necessity re-derived by hand and single-process finite check re-run independently through period N <= 600 plus k = 1..8 z^4 prefix checks; not machine-checked."
+  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every avoider. Conjecture 7 on periodic avoiders (Conjecture 7 of the preprint) is not formalized; Conjecture 7 is claimed proved in a later Zenodo preprint by He (2026, doi:10.5281/zenodo.25027632); not machine-checked here."
 
 review:
   status: agent-reviewed

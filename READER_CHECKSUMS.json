@@ -12,26 +12,84 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "a85ea4bad1f770b5cc6bb2c45df824563c8a21abc64a7e28d3cfd66024868577",
+      "source_sha256": "0578bb8023ee54e2711859cfceb85801c800ccab6382233f2d9eb3070f8d2ef0",
       "source_lines": 44,
-      "reader_sha256": "6843570f597c9c52b0eedab0dfbd6ddd230053c5604952dd164f79cfb5ecdc8e",
+      "reader_sha256": "5404772a71abf15b34d54c5d3c2cdaa88d872ed33b0fe196555bee392e1c0bfa",
       "reader_lines": 46,
       "summary": "reader checksum note added"
     },
     {
+      "path": "RoteFibonacciReversal.lean",
+      "source_sha256": "e9ec569d7d695a97001a5aa006515ae31dde71b3e6661cfff9421fcf2b42c774",
+      "source_lines": 11,
+      "reader_sha256": "e9ec569d7d695a97001a5aa006515ae31dde71b3e6661cfff9421fcf2b42c774",
+      "reader_lines": 11,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7f54fdd2f0f51aa2993fda3c7cdcefc5436e9cf5860e0adfc590e8e35ea75bea",
+      "dossier_code_sha256": "19956d2084f2e65082818f3db119c42363065a8876b8ee4f31f14b005bdc1a44"
+    },
+    {
+      "path": "RoteFibonacciReversal/Level0AndPhiParsing.lean",
+      "source_sha256": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
+      "source_lines": 2765,
+      "reader_sha256": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
+      "reader_lines": 2765,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "39b9d6e58a7d6179e6fc7019b658c05dd43ac0c27a585de657a49f6f8dcacd3f",
+      "dossier_code_sha256": "885739319d8181585fb7e264f05d804da59301d137fb6f8a16a1bfe03068e240"
+    },
+    {
+      "path": "RoteFibonacciReversal/MainRigidity.lean",
+      "source_sha256": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
+      "source_lines": 698,
+      "reader_sha256": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
+      "reader_lines": 698,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "14c1d12c66df7bad71a2a32c37b9791dbbe7542a6f606eece565662f99454f81",
+      "dossier_code_sha256": "2f414e55d81d005348caf45631975db041927c10e8c2c13f6ea8cbfea19b56b7"
+    },
+    {
+      "path": "RoteFibonacciReversal/RoteFibonacciWord.lean",
+      "source_sha256": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
+      "source_lines": 2900,
+      "reader_sha256": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
+      "reader_lines": 2900,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1bbf8781df374bc87f03a927c237173c7d2afd45d96ee836ff551cee48a8e324",
+      "dossier_code_sha256": "7f72cd29210b8cbb825a5bb89113bfa6628a67a36cbd594563760e55cc3a988e"
+    },
+    {
+      "path": "RoteFibonacciReversal/SuitablePairsAndLemma4.lean",
+      "source_sha256": "5d4e6cd10dc8cc1fb6373eaacf937f3cadbb0e5b783e996ce3c9ec2e16a2ecdf",
+      "source_lines": 817,
+      "reader_sha256": "5d4e6cd10dc8cc1fb6373eaacf937f3cadbb0e5b783e996ce3c9ec2e16a2ecdf",
+      "reader_lines": 817,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9019018949dae4aa5fbe5f3adc6b4f4885189ad808db46d569ed64a456d0c57b",
+      "dossier_code_sha256": "ca2b50d04a24a8126ef45680422512a345f69a235cd3da5a583def44af025b29"
+    },
+    {
       "path": "RoteFibonacciReversal/fidelity.json",
-      "source_sha256": "f0669536cf07a768bc376e55f5aafbebac2a0c217f606a5f10eeed159f5ef9d3",
-      "source_lines": 160,
-      "reader_sha256": "ac112758e6a39302ff8dccdf3285945292d019e97a42381a5a69a804235c497a",
-      "reader_lines": 98,
+      "source_sha256": "c653840fba8298cf543cc545cfdfc21db6bfc87e77bc51f15f5cc0cec5700cb0",
+      "source_lines": 166,
+      "reader_sha256": "de3eb4caac41d786c5bbc1cac5ce40c9a5b0f9d06d7ed75141597bedc24cc511",
+      "reader_lines": 104,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "RoteFibonacciReversal/receipt.json",
-      "source_sha256": "542b2e0c53202bcdfdfd3f7f74ca2d6582ded5e1001540008fbad141b09f839f",
-      "source_lines": 2792,
-      "reader_sha256": "6db791ad84407dabd9cad04aa2407aefb6dcd11cccb0b691b8c22c112db5df93",
-      "reader_lines": 2774,
+      "source_sha256": "c4635b645c216491ea66c369ac1d6a6ea7446bb668da7f65337bcfa5ebd03d02",
+      "source_lines": 3053,
+      "reader_sha256": "01161d6ba4f25c1633a2af4015c96ba8c73ba445a79923ed5f1ca7804638c9a2",
+      "reader_lines": 2829,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "07e8c1a03de1ce64c4ae4f907a722ad0e907e19cdbf5eb687ca38fbb490e6600",
+      "source_lines": 257,
+      "reader_sha256": "7ff8a91fc5c41b6313641fca7412746ec35cfe8a5065d6b4aed3121c2c9a8714",
+      "reader_lines": 254,
       "summary": "standalone reader metadata export"
     }
   ]

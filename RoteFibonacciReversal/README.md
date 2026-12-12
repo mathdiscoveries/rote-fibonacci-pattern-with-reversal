@@ -61,7 +61,7 @@ The formalization does not rely on Du–Mousavi–Schaeffer–Shallit Theorem 37
   - Produced by the axiom audit of `RoteFibonacciReversal/Verify.lean`
   - Status: `PASS` (`Verify.lean` axiom-audits `306` theorems and lemmas from the `4` proof modules `RoteFibonacciWord.lean`, `SuitablePairsAndLemma4.lean`, `Level0AndPhiParsing.lean`, and `MainRigidity.lean`, `allow_native_decide: false`; the receipt hashes all `7` target Lean source files, adding the library root `RoteFibonacciReversal.lean`, `Sanity.lean`, and `Verify.lean`)
   - `axioms_stdout_sha256`: `f4f72f2d86c07d476864e791f01bf782a0612a26d2d1079e20029fd2492fa276`
-  - Source `receipt.json` SHA-256 (internal build record): `542b2e0c53202bcdfdfd3f7f74ca2d6582ded5e1001540008fbad141b09f839f`; sanitized reader-copy `receipt.json` SHA-256: `6db791ad84407dabd9cad04aa2407aefb6dcd11cccb0b691b8c22c112db5df93` (as recorded in `READER_CHECKSUMS.json`)
+  - Source `receipt.json` SHA-256 (internal build record): `c4635b645c216491ea66c369ac1d6a6ea7446bb668da7f65337bcfa5ebd03d02`; sanitized reader-copy `receipt.json` SHA-256: `01161d6ba4f25c1633a2af4015c96ba8c73ba445a79923ed5f1ca7804638c9a2` (as recorded in `READER_CHECKSUMS.json`)
 
 ---
 

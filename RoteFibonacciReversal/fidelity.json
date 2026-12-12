@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "sources_sha256": "3c2d36f72a854919faadc92c2b8d2ba9493a5407ec3c09d8f3dba685da6e278c",
+  "sources_sha256": "5705e8a712376df80f5676f28c42a41bae2e68e94d1e29282253c74cb7084a5d",
   "claims": [
     {
       "claim_id": "claim-01-wGrf_hasSameFactors_roteFib",
@@ -9,7 +9,8 @@
       "lean_statement_sha256": "dbaaa243f42509b2d8afdd5e6f61af6e7fa09843ce58f22563be6145fb2becc7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "RoteFibSanity.wGrf_hasSameFactors_roteFib_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
     },
     {
       "claim_id": "claim-02-currie_rampersad_lemma4",
@@ -18,6 +19,7 @@
       "lean_statement_sha256": "8957e3bc8fae9ed773e5cb2bd71af8e4463e05038290608f2526001845d44f77",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "RoteFibSanity.currie_rampersad_lemma4_nonvacuous"
     },
     {
@@ -27,6 +29,7 @@
       "lean_statement_sha256": "2deeb533c0e9c89eba1e547c51a530b0b42dd0ae986041c3e359a929e34c3fa2",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_two_sided_nonvacuous"
     },
     {
@@ -36,6 +39,7 @@
       "lean_statement_sha256": "3cabfca004b9c0f08b76f85ddc7669afcca584559b97c7bde342cb2da4f18ab2",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_one_sided_nonvacuous"
     },
     {
@@ -45,6 +49,7 @@
       "lean_statement_sha256": "b0fea6b5edd806b462aac621548c7d85e219ce9888e3345947afeac6ad43f881",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_grf_b5_nonvacuous"
     },
     {
@@ -54,45 +59,46 @@
       "lean_statement_sha256": "13532320e6a426295c7420145e2ae304064fb7d3b983bedb49ea7e4a67c3820a",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
       "nonvacuous_witness": "RoteFibSanity.arbitrary_avoider_critExpEReal_ge_two_add_phi_nonvacuous"
     }
   ],
   "footgun_signoffs": [
     {
-      "declaration": "RoteFibonacciReversal.Challenge.φ",
+      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The quotient defining φ has the constant real denominator 2, which is positive."
+      "justification": "Both operands are real. A positive natural period casts to a real denominator at least one, so the quotient is defined and retains the fractional part."
     },
     {
-      "declaration": "RoteFibonacciReversal.Challenge.φ",
+      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Real.sqrt is evaluated at the positive real numeral 5. Its nonnegative square root lies strictly between 2 and 3."
+      "justification": "sSup is taken in the complete lattice EReal. The length-one factor [w 0] with period one contributes 1 for every w, and an unbounded set of ratios has supremum +∞."
     },
     {
       "declaration": "RoteFibonacciReversal.Challenge.roteFib",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "From 2 < √5 < 3 one obtains 3/2 < φ < 2. Division by φ is therefore defined and (n + 2)/φ > 1 for every natural index n."
+      "justification": "The numerator is cast to ℝ before division. The denominator φ = (1 + √5)/2 is strictly positive."
     },
     {
       "declaration": "RoteFibonacciReversal.Challenge.roteFib",
       "kind": "modulo_operator",
       "status": "safe",
-      "justification": "The modulus is the positive integer 2. The floor k is at least 1, and k % 2 = 0 exactly when (1 + k) mod 2 = 1, the bit encoded by true."
+      "justification": "The integer floor is reduced modulo the positive integer 2. Remainder zero gives true, exactly the bit (1 + floor) mod 2 when true represents one."
     },
     {
-      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
+      "declaration": "RoteFibonacciReversal.Challenge.φ",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Each candidate requires 1 ≤ p, also enforced by IsPeriod. After casting p to ℝ the denominator is strictly positive and the length ratio uses real division."
+      "justification": "Division by the nonzero real constant 2 gives the exact real half of 1 + √5."
     },
     {
-      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
+      "declaration": "RoteFibonacciReversal.Challenge.φ",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "The factor [w 0] with period 1 supplies the value 1 for every w. The set therefore has an element, and its supremum in the complete lattice EReal is ⊤ whenever the real exponents are unbounded above."
+      "justification": "The radicand 5 is positive, so Real.sqrt returns the ordinary positive square root."
     }
   ]
 }

@@ -12,8 +12,8 @@ import Mathlib.Tactic.NormNum
 /-!
 # Literal-Mode Statement-Fidelity Sanity Checks for `RoteFibonacciReversal.Challenge`
 Concrete affirmative and negative tests covering all definitions in `Challenge.lean`
-and non-vacuity witnesses for all 5 quantified compared theorems (the 6th,
-`wGrf_hasSameFactors_roteFib`, has 0 leading binders).
+and hypothesis-satisfiability witnesses for all 5 quantified compared theorems
+(the 6th, `wGrf_hasSameFactors_roteFib`, is hypothesis-free and witness-inapplicable).
 -/
 
 @[expose] public section
@@ -318,11 +318,7 @@ theorem critExpEReal_neg : critExpEReal (fun _ => false) ≠ ((0 : ℝ) : EReal)
   have h01 : (1 : ℝ) ≤ 0 := EReal.coe_le_coe_iff.mp h
   linarith
 
-/-! ## Non-Vacuity Witnesses (All 6 Compared Theorems) -/
-
-theorem wGrf_hasSameFactors_roteFib_nonvacuous :
-    ∃ (_w : List Bool), True :=
-  ⟨[], trivial⟩
+/-! ## Hypothesis-Satisfiability Witnesses (5 Quantified Compared Theorems) -/
 
 theorem currie_rampersad_lemma4_nonvacuous :
     ∃ (_sp : SuitablePair) (b : List SL) (_ : b ∈ B_set) (_ph : Bool), True :=

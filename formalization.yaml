@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Factor-Language Rigidity of the Rote-Fibonacci Word Under Avoidance of x x x^R"
+  name: "Rote-Fibonacci x x x^R Rigidity (Du et al. Conj. 46)"
   description: >-
     Every recurrent one-sided or two-sided binary word avoiding x x x^R for every nonempty x is
     periodic or has exactly the finite factors of the Rote-Fibonacci word r. A second, direct
@@ -29,7 +29,7 @@ classification:
   msc2020: ["68R15", "05A05", "11B85"]
 
 sources:
-  - title: "Factor-Language Rigidity of the Rote-Fibonacci Word Under Avoidance of x x x^R"
+  - title: "Rote-Fibonacci x x x^R Rigidity (Du et al. Conj. 46)"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/rote-fibonacci-pattern-with-reversal"
@@ -213,14 +213,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: >-
-    Solution.lean proves all 6 compared theorems in comparator.json by delegating to the
-    RoteFibonacciReversal library, while RoteFibonacciReversal/Verify.lean imports the library
-    and axiom-audits 306 explicitly listed library theorems and lemmas under
-    leanprover/lean4:v4.35.0 with Mathlib. Solution.lean and the audited library contain zero
-    sorry, zero native_decide, and standard axioms [propext, Classical.choice, Quot.sound]
-    only; Challenge.lean intentionally holds the 6 Palomar Comparator sorry placeholders
-    (excluded from sorry_count).
+  scope: "Solution.lean proves all 6 compared theorems in comparator.json by delegating to the RoteFibonacciReversal library, while RoteFibonacciReversal/Verify.lean imports the library and axiom-audits 306 explicitly listed library theorems and lemmas under leanprover/lean4:v4.35.0 with Mathlib. Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms [propext, Classical.choice, Quot.sound] only; Challenge.lean intentionally holds the 6 Palomar Comparator sorry placeholders (excluded from sorry_count). RoteFibonacciReversal/Verify.lean lists the axioms of 306 declarations; 68 theorems in RoteFibonacciReversal/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

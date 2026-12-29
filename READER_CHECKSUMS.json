@@ -4,17 +4,17 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "cab2ec14e8b9a4433cfacb5892b6db660c1198e843b5448627db2247526c4cfd",
+      "source_sha256": "bdda79530ed73f9460efc164d72aaea745bf396b4be78e83108ace00af11c182",
       "source_lines": 75,
-      "reader_sha256": "f01307a47317fa5d4fbffe53d36e9ba0e0124cc9b6f8f0126b689777f10c2684",
+      "reader_sha256": "0b0aca3ea60dd0843cee40f6acc1b472cf47d203c9980bd605960f481c49640d",
       "reader_lines": 80,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "0b4610ae37b8ed11d892e82ddc0e6fc262842c35a0b1847ab6c7d0e043845b06",
+      "source_sha256": "62e0322b8f822a59a47d499a6c3a0738fb6e95229c41557f9be6d2e08188dcd8",
       "source_lines": 48,
-      "reader_sha256": "36bf664f4fb969dc7db8c938aa5d36d644acd4547cd77c410935f986ab564b80",
+      "reader_sha256": "e216da622d5eb4fdbcad96351248b4cb2e495b9317a9dbc528b6ad1ecd42deb7",
       "reader_lines": 50,
       "summary": "reader checksum note added"
     },
@@ -990,11 +990,11 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "637092cd17a7b83d5f98b59a4d8dcaccaf8327215334dfc3e2916634b1b25e2e",
+      "source_sha256": "d7951d5f07c1120050e3aaeedaefabb732190ac68d6d8bc2701bcc89e8b01d72",
       "source_lines": 288,
-      "reader_sha256": "79fd4cab227a0f55bfcf9195fd327f20ae50dcfd0afdbb949ae50a3fbdafb3a2",
-      "reader_lines": 285,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "998ef606c7cc17fde73eae70bf69642a86b9e5ace590375507603144e00dce1b",
+      "reader_lines": 278,
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     }
   ]
 }

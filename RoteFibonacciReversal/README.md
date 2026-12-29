@@ -1,9 +1,9 @@
-# `RoteFibonacciReversal` — Rote–Fibonacci Reversal Pattern `x x x^R` Rigidity, Conjecture 46 Corollary, and Badkobeh–Ochem `g_rf(b_5)` Resolution
+# `RoteFibonacciReversal` — Rote–Fibonacci Reversal Pattern `x x x^R` Rigidity, Conjecture 46 Corollary, and Badkobeh–Ochem `g_rf(b_5)` Factor Equality
 
 **Author:** Tyler B. Hughes
 
 Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization (`Solution.lean` and the audited `RoteFibonacciReversal` library contain zero `sorry`, zero `native_decide`, and standard axioms only, while `Challenge.lean` intentionally holds the 6 Palomar Comparator `sorry` placeholders) of:
-1. **Factor language of `g_rf(b_5)`** (settling Badkobeh & Ochem, *Theoret. Comput. Sci.* 588, 2015, Section 5): the binary projection `g_rf(b_5)` of the 5-letter fixed point `b_5 = f_5^ω(0)` satisfies `g_rf(b_5)[n] = ⌊(n + 1) / φ⌋ mod 2 = (0 · comp(r))[n]` for all `n : ℕ`, hence `Fact(g_rf(b_5)) = Fact(r)` (where `r` is the Rote–Fibonacci word of Du–Mousavi–Schaeffer–Shallit, arXiv:1406.0670), with exact factor complexity `|Fact_n(r)| = 2n` for all `n ≥ 1`.
+1. **Factor language of `g_rf(b_5)`** (the equality `Fact(g_rf(b_5)) = Fact(r)` was remarked by Badkobeh & Ochem, *Theoret. Comput. Sci.* 588, 2015, Section 5, and first proved as Theorem 3 of our earlier paper on `b_5`, doi:10.5281/zenodo.24681181; this is a second, direct proof): here the binary projection `g_rf(b_5)` of the 5-letter fixed point `b_5 = f_5^ω(0)` satisfies `g_rf(b_5)[n] = ⌊(n + 1) / φ⌋ mod 2 = (0 · comp(r))[n]` for all `n : ℕ`, which gives `Fact(g_rf(b_5)) = Fact(r)` (where `r` is the Rote–Fibonacci word of Du–Mousavi–Schaeffer–Shallit, arXiv:1406.0670), with exact factor complexity `|Fact_n(r)| = 2n` for all `n ≥ 1`.
 2. **Rigidity** (Rote–Fibonacci rigidity for `x x x^R`): every one-sided or two-sided recurrent binary word avoiding nonempty factors of the form `x x x^R` is either strictly periodic or has the **exact same factor language** as the Rote–Fibonacci word `r` (equivalently `g_rf(b_5)`).
 3. **Checked Corollary — Du–Mousavi–Schaeffer–Shallit Conjecture 46:** every infinite binary word `w` avoiding `x x x^R` either contains arbitrarily large powers of some fixed period `p ≥ 1` or contains every factor of `r`; in either case its critical exponent satisfies `critExp(w) ≥ 2 + φ = (5 + √5) / 2` (and `((2 + φ : ℝ) : EReal) ≤ critExpEReal w`).
 
@@ -20,7 +20,7 @@ The formalization does not rely on Du–Mousavi–Schaeffer–Shallit Theorem 37
 | `RoteFibonacciReversal/Level0AndPhiParsing.lean` | Two-sided words/slices, recurrence/periodicity/avoidance (`RecurrentOne`, `RecurrentTwo`, `PeriodicTwo`, `AvoidsXXXRTwo`), **Step 0** (`oneSided_to_twoSided` via nested center recursion), two-sided block boundaries `blkStart`, `IsMorphImage`, `IsHImage`, conjugation `Φ³ → θ`, Lemma 10 lifting, forward periodicity lifting, **Step 1** (`level0_structure`: every recurrent `x x x^R`-avoider is either period 2 or an `H`-image at Level 0 of a recurrent `y : ℤ → SL`), and **Step 3** (`phi_parse_of_no_SS_no_LLL` and `three_phi_parsings`: 3-stage `Φ`-parsing proving every recurrent `B_set`-avoider over `{S, L}` is either periodic or a `θ`-image with no `SS`). |
 | `RoteFibonacciReversal/MainRigidity.lean` | Algebraic `r`-hierarchy (`phiInf = Φ^ω(S)`, `tau`, `μ² ∘ τ = τ ∘ Φ`, `H_level0_prefix_phiInf_eq_roteFib`, `phiInf_factor_theta`, `roteFib_contains_H_levelPair`, `phiInf_has_non_SS_pair` — **zero Walnut**), **Step 5** (`descent_level`: arbitrary-depth `levelPair i` factorization), **Main Rigidity Theorems** (`rote_fib_rigidity_two_sided`, `rote_fib_rigidity_one_sided`, `rote_fib_rigidity_grf_b5`), Zorn minimal-subshift extraction (`exists_recurrentTwo_in_factors`), arbitrary-avoider dichotomy (`arbitrary_avoider_dichotomy`), and **checked Conjecture 46 corollaries** (`arbitrary_avoider_critExp_ge_two_add_phi`, `arbitrary_avoider_critExpEReal_ge_two_add_phi`). |
 | `RoteFibonacciReversal.lean` | Public library root re-exporting all four submodules. |
-| `RoteFibonacciReversal/Verify.lean` | Imports `RoteFibonacciReversal` and runs `#print axioms` on all `306` public `theorem` and `lemma` declarations. |
+| `RoteFibonacciReversal/Verify.lean` | Imports `RoteFibonacciReversal` and runs `#print axioms` on `306` explicitly listed declarations. |
 
 ---
 
@@ -55,7 +55,7 @@ The formalization does not rely on Du–Mousavi–Schaeffer–Shallit Theorem 37
 
 - **No external hypotheses:** Every theorem takes **zero** unproved computational certificates or external hypotheses (in particular, **zero** dependence on Walnut or Du–Mousavi–Schaeffer–Shallit Theorem 37). All mathematical objects (`φ`, `fibWord`, `roteFib`, `b5`, `wGrf`, `SuitablePair`, `H`, `ContainsXXXR`, `B_set`, `RecurrentOne`/`Two`, `IsPeriod`, `critExpEReal`) are defined directly from first principles over Mathlib.
 - **Pure Kernel Only (`allow_native_decide: false`):** All 37 symbolic certificates of Currie–Rampersad Lemma 4 (`lem4Certs_words_eq`, `lem4Certs_all_valid`) are checked in Lean's pure kernel via `decide +kernel`.
-- **Standard 3 Axioms Only:** Every public `theorem` and `lemma` (`306 / 306` in `RoteFibonacciReversal/Verify.lean`) depends at most on `[propext, Classical.choice, Quot.sound]`.
+- **Standard 3 Axioms Only:** Each of the `306` explicitly listed declarations in `RoteFibonacciReversal/Verify.lean` depends at most on `[propext, Classical.choice, Quot.sound]`.
 - **Zero Shortcuts & Zero Warnings:** Zero `sorry`, zero `admit`, zero custom `axiom`, zero `opaque`, zero `unsafe`, zero `implemented_by`, zero `@[extern]`, zero `partial`, zero `native_decide`, zero `set_option`, and `0` compiler warnings under `autoImplicit = false` and `relaxedAutoImplicit = false`.
 - **Verification Receipt (`lean/RoteFibonacciReversal/receipt.json`):**
   - Produced by the axiom audit of `RoteFibonacciReversal/Verify.lean`

@@ -5,15 +5,15 @@ project:
   name: "Factor-Language Rigidity of the Rote-Fibonacci Word Under Avoidance of x x x^R"
   description: >-
     Every recurrent one-sided or two-sided binary word avoiding x x x^R for every nonempty x is
-    periodic or has exactly the finite factors of the Rote-Fibonacci word r. The Badkobeh-Ochem
-    projection g_rf(b_5) has the factor language of r, describing the aperiodic alternative for
-    recurrent one-sided avoiders. For every Currie-Rampersad suitable pair and either phase,
+    periodic or has exactly the finite factors of the Rote-Fibonacci word r. A second, direct
+    proof shows that the Badkobeh-Ochem projection g_rf(b_5) has the factor language of r, first
+    shown in our b_5 paper. For every Currie-Rampersad suitable pair and either phase,
     each forbidden block word maps to a word containing y y y^R for nonempty y. Every infinite
     binary avoider has critical exponent at least 2 + phi (golden ratio phi), the lower bound
     conjectured by Du, Mousavi, Schaeffer, and Shallit. In this Lean 4.35 and Mathlib package,
     6 of 6 main results and 6 of 6 abstract claims are proved in Lean; Conjecture 7 on periodic
-    avoiders is not formalized (claimed proved in a later Zenodo preprint by He, 2026,
-    doi:10.5281/zenodo.25027632; not machine-checked). The proof modules contain zero sorry,
+    avoiders is not formalized (a Zenodo preprint by Z. He, 2026, record 25027632, removed
+    2026-12-18 by Zenodo, claimed a proof; unrefereed, not machine-checked). Proof modules contain zero sorry,
     zero native_decide, and standard axioms only (the specification file holds 6 intentional
     placeholders). Generated and checked by AI systems. No human mathematician has yet refereed
     the proof.
@@ -39,9 +39,11 @@ sources:
     author_endorsement: participated
     note: >-
       The companion preprint. 6 of 6 main results are proved in Lean (6 of 6 abstract claims
-      are proved in Lean); Conjecture 7 on periodic avoiders has no Lean claim (Conjecture 7
-      claimed proved in a later Zenodo preprint by He, 2026, doi:10.5281/zenodo.25027632;
-      not machine-checked here). AI systems generated and checked this work. No human
+      are proved in Lean); Conjecture 7 on periodic avoiders has no Lean claim. A Zenodo
+      preprint by Z. He of 2026-12-10 (record 25027632) claimed a proof of Conjecture 7.
+      Zenodo removed the record on 2026-12-18. We had read it before then and found no gap in
+      its argument for the direction that Conjecture 7 states; the proof is unrefereed and not machine-checked, and
+      nothing here relies on it. AI systems generated and checked this work. No human
       mathematician has yet refereed the proof.
   - title: "Decision Algorithms for Fibonacci-Automatic Words, with Applications to Pattern Avoidance"
     authors:
@@ -65,6 +67,25 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Full text, Sections 1-3 and 5: the five-letter morphism, the fixed point b_5, and the erasing binary projection g_rf whose factor language is determined here."
+  - title: "Badkobeh-Ochem's Word b5: Interval-Exchange Coding, Complexity 4n+1, Rote-Fibonacci, and Critical Exponent"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.24681181"
+    type: paper
+    location: "preprint (2026), Zenodo version 4.1, doi:10.5281/zenodo.24681181"
+    relationship: background
+    author_endorsement: participated
+    note: "Our earlier paper on b_5. Its Theorem 3 already proves that g_rf(b_5) has the factor language of r; wGrf_hasSameFactors_roteFib is a second, direct proof of the same fact."
+  - title: "More characterizations of morphic words"
+    authors:
+      - "Golnaz Badkobeh"
+      - "Pascal Ochem"
+    id: "https://doi.org/10.1016/j.tcs.2026.115875"
+    type: paper
+    location: "Theoretical Computer Science 1072 (2026), 115875; arXiv:2312.10757v2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv version 2, Section 3: characterizations of two other images of b_5; g_rf and the pattern x x x^R do not occur."
   - title: "Growth rate of binary words avoiding xxx^R"
     authors:
       - "James D. Currie"
@@ -97,15 +118,25 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Full text, Sections 2-4: complement-symmetric binary sequences of complexity 2n, the class containing the Rote-Fibonacci word."
-  - title: "Primitive periodic reversal avoiders and the exact Rote-Fibonacci prefix return"
+  - title: "On the aperiodic avoidability of binary patterns with variables and reversals"
     authors:
-      - "Zixuan He"
-    id: "https://doi.org/10.5281/zenodo.25027632"
+      - "Robert Mercaş"
+    id: "https://doi.org/10.1016/j.tcs.2016.12.022"
     type: paper
-    location: "Zenodo preprint v1.0 (2026-12-10), doi:10.5281/zenodo.25027632"
+    location: "Theoretical Computer Science 682 (2017), 180-189; arXiv:1508.04571"
     relationship: background
     author_endorsement: not-contacted
-    note: "Later Zenodo preprint (v1.0 deposit lists only the preprint PDF, with no code or proof assistant files) claiming to prove Conjecture 7 on periodic avoiders of x x x^R; not machine-checked here."
+    note: "Full text of the author's preprint: which binary patterns with reversal are avoided by aperiodic words."
+  - title: "The Repetition Threshold for Rote Sequences"
+    authors:
+      - "Nicolas Ollinger"
+      - "Jeffrey Shallit"
+    id: "https://arxiv.org/abs/2406.17867"
+    type: paper
+    location: "preprint (2024), arXiv:2406.17867v3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text of version 3, Sections 2-4: the infimum of critical exponents over all binary words of complexity 2n is 5/2."
   - title: "Avoidability index for binary patterns with reversal"
     authors:
       - "James D. Currie"
@@ -199,17 +230,17 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every avoider. Conjecture 7 on periodic avoiders (Conjecture 7 of the preprint) is not formalized; Conjecture 7 is claimed proved in a later Zenodo preprint by He (2026, doi:10.5281/zenodo.25027632); not machine-checked here."
+  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every avoider. Conjecture 7 on periodic avoiders (Conjecture 7 of the preprint) is not formalized; a Zenodo preprint by Z. He of 2026-12-10 (record 25027632, removed by Zenodo on 2026-12-18) claimed a proof, which is unrefereed and not machine-checked, and nothing here relies on it."
 
 review:
   status: agent-reviewed

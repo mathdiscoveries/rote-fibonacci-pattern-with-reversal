@@ -10,7 +10,7 @@ Lean 4 (`v4.35.0`) + Mathlib formalization of the main results of the companion 
 
 1. **One-sided rigidity** (`rote_fib_rigidity_one_sided`): a recurrent word `x : ℕ → Bool` avoiding $x x x^R$ for every nonempty $x$ is periodic or has exactly the finite factors of the Rote–Fibonacci word `roteFib`.
 2. **Two-sided rigidity** (`rote_fib_rigidity_two_sided`): the same dichotomy for recurrent words `x : ℤ → Bool`.
-3. **Critical exponent at least $2 + \varphi$** (`arbitrary_avoider_critExpEReal_ge_two_add_phi`): every infinite binary avoider, recurrent or not, has `((2 + φ : ℝ) : EReal) ≤ critExpEReal w`. This is the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit.
+3. **Critical exponent at least $2 + \varphi$** (`arbitrary_avoider_critExpEReal_ge_two_add_phi`): every one-sided infinite binary avoider, recurrent or not, has `((2 + φ : ℝ) : EReal) ≤ critExpEReal w`. This is the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit.
 4. **Factor language of $g_{\mathrm{rf}}(b_5)$** (`wGrf_hasSameFactors_roteFib`): the Badkobeh–Ochem projection has the same finite factors as the Rote–Fibonacci word. Our earlier paper on $b_5$ already proved this (its Theorem 3); this package gives a second, direct proof.
 5. **Rigidity relative to $g_{\mathrm{rf}}(b_5)$** (`rote_fib_rigidity_grf_b5`): a recurrent one-sided avoider is periodic or has exactly the factors of `wGrf`.
 6. **Currie–Rampersad Lemma 4** (`currie_rampersad_lemma4`): for every suitable pair, every forbidden block word `b ∈ B_set`, and either phase, the block image `H sp ph b` contains $y y y^R$ for some nonempty $y$.

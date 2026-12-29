@@ -13,8 +13,8 @@ public import RoteFibonacciReversal.SuitablePairsAndLemma4
 This module formalizes the dynamical and combinatorial parsing backbone of factor-language rigidity:
 
 1. **Two-sided infinite words** (`sliceTwo`, `IsFactorTwo`, `RecurrentOne`, `RecurrentTwo`,
-   `PeriodicTwo`, `AvoidsXXXROne`, `AvoidsXXXRTwo`), equivalence of "every factor occurs twice"
-   with unbounded recurrence (`RecurrentOne.exists_ge`), and `RecurrentOne.periodic_of_eventuallyPeriodic`.
+   `PeriodicTwo`, `AvoidsXXXROne`, `AvoidsXXXRTwo`), the implication from every factor occurring
+   at least twice to arbitrarily late occurrences in a one-sided word (`RecurrentOne.exists_ge`), and `RecurrentOne.periodic_of_eventuallyPeriodic`.
 2. **Step 0 (`oneSided_to_twoSided`)**: every one-sided recurrent word `x : ℕ → Bool` yields a
    two-sided recurrent word `y : ℤ → Bool` with identical factor sets (`∀ u, IsFactorTwo y u ↔
    IsFactorOne x u`), preserving `AvoidsXXXR` and mapping `PeriodicTwo y → PeriodicOne x`.
@@ -23,10 +23,10 @@ This module formalizes the dynamical and combinatorial parsing backbone of facto
    Lemma 10 lifting (`isHImage_nextPair_of_theta`), and two-block factor covering
    (`isHImage_factor_in_two_blocks`).
 4. **Step 1 (`level0_structure`)**: every two-sided recurrent binary word avoiding `x x x^R`
-   is either periodic (`(01)^ℤ`, period 2) or an `H`-image at Level 0 (`IsHImage level0Pair x y`)
+   is either periodic (`PeriodicTwo x`) or an `H`-image at Level 0 (`IsHImage level0Pair x y`)
    of a two-sided recurrent word `y : ℤ → SL`.
 5. **Step 3 (`three_phi_parsings`)**: every two-sided recurrent word `y : ℤ → SL` avoiding all
-   37 words of `B_set` is either periodic (`S^ℤ` or a shift of `(SLL)^ℤ`) or a `θ`-image
+   37 words of `B_set` is either periodic (`PeriodicTwo y`) or a `θ`-image
    (`IsMorphImage theta y y₃`) of a two-sided recurrent word `y₃ : ℤ → SL` (via three consecutive
    `Phi`-parsings and `c = SLSL` conjugation), and in the `θ`-image branch `y` contains no `SS`.
 -/
@@ -424,7 +424,8 @@ theorem blkStart_le_self_neg {α : Type*} {len : α → ℕ} (hlen : ∀ a, 0 < 
     rw [hcast, blkStart_pred]
     omega
 
-/-- Every integer `n : ℤ` lies inside a unique block `[blkStart k, blkStart (k + 1))`. -/
+/-- With positive block lengths, every integer `n : ℤ` lies in a block
+`[blkStart k, blkStart (k + 1))`. -/
 theorem exists_blkStart_bracket {α : Type*} {len : α → ℕ} (hlen : ∀ a, 0 < len a)
     (y : ℤ → α) (n : ℤ) :
     ∃ k : ℤ, blkStart len y k ≤ n ∧ n < blkStart len y (k + 1) := by
@@ -451,7 +452,9 @@ theorem exists_blkStart_bracket {α : Type*} {len : α → ℕ} (hlen : ∀ a, 0
   rw [← hspan] at hhi
   exact haux (2 * n.natAbs + 1) (-(n.natAbs : ℤ)) hlo hhi
 
-/-- Two-sided morphism image relation: `x` is a shift of `f(y)`. -/
+/-- Two-sided morphism image relation: for some offset `s`, the block `f (y k)` occurs in `x` at
+`s + blkStart (fun a => (f a).length) y k` for every integer `k`. For non-erasing `f` this makes
+`x` a shift of `f(y)`. -/
 def IsMorphImage {α β : Type*} (f : α → List β) (x : ℤ → β) (y : ℤ → α) : Prop :=
   ∃ s : ℤ, ∀ k : ℤ,
     sliceTwo x (s + blkStart (fun a => (f a).length) y k) (f (y k)).length = f (y k)
@@ -836,7 +839,7 @@ theorem isHImage_nextPair_of_theta {sp : SuitablePair} {x : ℤ → Bool} {y z :
   rw [hH_blk] at hsl
   simpa [applyPhase_length] using hsl
 
-/-- Periodicity lifts forward through `IsMorphImage`. -/
+/-- Periodicity lifts forward through `IsMorphImage` for non-erasing morphisms. -/
 theorem periodicTwo_of_isMorphImage {α β : Type*} {f : α → List β}
     (hf : ∀ a, 0 < (f a).length) {x : ℤ → β} {y : ℤ → α}
     (hm : IsMorphImage f x y) (hpy : PeriodicTwo y) : PeriodicTwo x := by
@@ -1430,7 +1433,8 @@ theorem exists_cut_of_no_alt4 {x : ℤ → Bool} (hav : AvoidsXXXRTwo x)
            by simpa [add_assoc] using h8, by simpa [add_assoc] using h9'⟩
 
 /-- **Step 1 of factor-language rigidity**: Every two-sided recurrent binary word avoiding `x x x^R` is
-either periodic (period 2, `(01)^ℤ`) or an `H`-image at Level 0 of a two-sided recurrent `y : ℤ → SL`. -/
+either periodic or an `H`-image at Level 0 of a two-sided recurrent `y : ℤ → SL`. The proof uses
+period 2 in the alternating case. -/
 theorem level0_structure {x : ℤ → Bool} (hrec : RecurrentTwo x) (hav : AvoidsXXXRTwo x) :
     PeriodicTwo x ∨ ∃ y : ℤ → SL, IsHImage level0Pair x y ∧ RecurrentTwo y := by
   by_cases halt : ∃ j : ℤ, x j ≠ x (j + 1) ∧ x (j + 1) ≠ x (j + 2) ∧ x (j + 2) ≠ x (j + 3)
@@ -1839,7 +1843,8 @@ theorem level0_structure {x : ℤ → Bool} (hrec : RecurrentTwo x) (hav : Avoid
                  by rw [hm1, h0]; exact hc0_k.2.1,
                  by rw [h0, h1]; exact hc0_k.2.2⟩
         rcases hcut_surj (p + 2) hp_cut with ⟨k, hk⟩
-        -- By induction on j ≤ w.length, `cut (k + j) - (p + 2) = cut (k₀ + j) - cut k₀` and `y (k + j) = y (k₀ + j)`
+        -- Induction gives `cut (k + j) - (p + 2) = cut (k₀ + j) - cut k₀` for `j ≤ w.length`.
+        -- Consecutive cuts give `y (k + j) = y (k₀ + j)` for `j < w.length`.
         have hmatch : ∀ j : ℕ, j ≤ w.length →
             cut (k + (j : ℤ)) - (p + 2) = cut (k₀ + (j : ℤ)) - cut k₀ := by
           intro j hj
@@ -2259,7 +2264,7 @@ theorem two_sl_tail_cases (y : ℤ → SL) (i : ℤ) :
       rcases this with rfl | rfl <;> simp [h0, h1]
 
 /-- **Step 3 of factor-language rigidity**: Every two-sided recurrent word `y : ℤ → SL` avoiding all 37 words
-of `B_set` is either periodic (`S^ℤ` or a shift of `(SLL)^ℤ`) OR a `theta`-image of a two-sided
+of `B_set` is either periodic (`PeriodicTwo y`) OR a `theta`-image of a two-sided
 recurrent word `y₃ : ℤ → SL` (and in that branch `y` itself has no `SS`). -/
 theorem three_phi_parsings {y : ℤ → SL} (hrec : RecurrentTwo y)
     (hnoB : ∀ b ∈ B_set, ¬ IsFactorTwo y b) :

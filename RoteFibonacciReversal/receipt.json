@@ -2,7 +2,7 @@
   "status": "PASS",
   "verify_file": "RoteFibonacciReversal/Verify.lean",
   "declarations_verified": 306,
-  "axioms_stdout_sha256": "f4f72f2d86c07d476864e791f01bf782a0612a26d2d1079e20029fd2492fa276",
+  "axioms_stdout_sha256": "76307abcfae57c8a675638a8a7677aa36b7d2c2a19bd03ab840b9750fb5eb87a",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -102,16 +102,24 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 6,
+    "total_claims": 7,
     "exact_lean_claims": 6,
-    "lean_coverage_pct": 100.0,
+    "lean_coverage_pct": 85.7,
     "counts_by_fidelity": {
       "exact": 6,
       "weaker": 0,
       "different": 0,
-      "unformalized": 0
+      "unformalized": 1
     },
-    "errors": []
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "conj:per",
+        "fidelity": "unformalized",
+        "outside_lean_class": "registered_open_problem",
+        "outside_lean_barrier": "Explicitly marked as an unsettled open conjecture (Du et al. Conjecture 47) in sources/claims.md and excluded from the claimed statements in sources/target.md; no proof is claimed in the paper."
+      }
+    ]
   },
   "kernel_audit": {
     "ok": true,
@@ -423,6 +431,7 @@
       "RoteFibonacciReversal.arbitrary_avoider_critExp_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     ∀ (ε : Real),       Real.instLT.lt 0 ε →         Exists fun u =>           Exists fun p =>             And (Ne u List.nil)               (And (instLENat.le 1 p)                 (And (RoteFibonacciReversal.IsFactorOne w u)                   (And (RoteFibonacciReversal.IsPeriod u p)                     (Real.instLT.lt (instHSub.hSub (instHAdd.hAdd 2 RoteFibonacciReversal.φ) ε)                       (instHDiv.hDiv u.length.cast p.cast)))))",
       "RoteFibonacciReversal.arbitrary_avoider_critExpEReal_ge_two_add_phi": "∀ {w : Nat → Bool},   RoteFibonacciReversal.AvoidsXXXROne w →     instPartialOrderEReal.le (instHAdd.hAdd 2 RoteFibonacciReversal.φ).toEReal (RoteFibonacciReversal.critExpEReal w)"
     },
+    "verify_axiom_queries_count": 306,
     "trusted_definition_surface": [
       "RoteFibonacciReversal.AvoidsCuts (RoteFibonacciReversal.RoteFibonacciWord)",
       "RoteFibonacciReversal.AvoidsXXXROne (RoteFibonacciReversal.Level0AndPhiParsing)",
@@ -595,7 +604,10 @@
       "RoteFibonacciReversal.φ._proof_2 (RoteFibonacciReversal.RoteFibonacciWord)"
     ],
     "custom_definition_count": 169,
-    "spec_comparator_checked": 50,
+    "spec_comparator_checked": 53,
+    "spec_comparator_theorems_checked": 6,
+    "spec_comparator_definitions_checked": 47,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1734,22 +1746,22 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "RoteFibonacciReversal/Sanity.lean",
   "source_files": 7,
-  "sources_sha256": "5705e8a712376df80f5676f28c42a41bae2e68e94d1e29282253c74cb7084a5d",
+  "sources_sha256": "52f62d9ca8100b3b209ab9bd46af21f6954d66eb4ee5d6e745fb6d2211a59c2a",
   "per_file_sha256": {
     "RoteFibonacciReversal.lean": "e9ec569d7d695a97001a5aa006515ae31dde71b3e6661cfff9421fcf2b42c774",
-    "RoteFibonacciReversal/Level0AndPhiParsing.lean": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
+    "RoteFibonacciReversal/Level0AndPhiParsing.lean": "b790fb982025ee77ca030b162da76e53ee22c1a99f9ffaab10a016d966a2741a",
     "RoteFibonacciReversal/MainRigidity.lean": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
-    "RoteFibonacciReversal/RoteFibonacciWord.lean": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
+    "RoteFibonacciReversal/RoteFibonacciWord.lean": "c6968e3849a9ce08c1230ed81ebbfe21378e1a1fe9fed3245dfcc60562400b7a",
     "RoteFibonacciReversal/Sanity.lean": "89976a6cc3abad1cf2b79a33012801d19518b1fac9018db7b4a59de26c1ccf56",
     "RoteFibonacciReversal/SuitablePairsAndLemma4.lean": "5d4e6cd10dc8cc1fb6373eaacf937f3cadbb0e5b783e996ce3c9ec2e16a2ecdf",
-    "RoteFibonacciReversal/Verify.lean": "af452c13c0d7a8de46609d94ee6dfeb2f3783a4aee60777f8b4aff849254ab16"
+    "RoteFibonacciReversal/Verify.lean": "1259d7cd3b36c0f4cde6c2d83b0aaf207dd56bd65aae1afb46723cbfd9f744c9"
   },
   "inputs_sha256": {
-    "RoteFibonacciReversal/Verify.lean": "af452c13c0d7a8de46609d94ee6dfeb2f3783a4aee60777f8b4aff849254ab16",
+    "RoteFibonacciReversal/Verify.lean": "1259d7cd3b36c0f4cde6c2d83b0aaf207dd56bd65aae1afb46723cbfd9f744c9",
     "RoteFibonacciReversal.lean": "e9ec569d7d695a97001a5aa006515ae31dde71b3e6661cfff9421fcf2b42c774",
-    "RoteFibonacciReversal/Level0AndPhiParsing.lean": "1194e4667ac2a7007c2f2d7bab566414884e5fb75e44f5fbc00f7138716f37ea",
+    "RoteFibonacciReversal/Level0AndPhiParsing.lean": "b790fb982025ee77ca030b162da76e53ee22c1a99f9ffaab10a016d966a2741a",
     "RoteFibonacciReversal/MainRigidity.lean": "c09b08ef93a0fb25b4c02eed8cbb008c350f8f65e5ae16f4052852c400e0a986",
-    "RoteFibonacciReversal/RoteFibonacciWord.lean": "83fdee3fb038fc86f6550dd6f689a2b86ec64893f534a999d63b2a718f521a23",
+    "RoteFibonacciReversal/RoteFibonacciWord.lean": "c6968e3849a9ce08c1230ed81ebbfe21378e1a1fe9fed3245dfcc60562400b7a",
     "RoteFibonacciReversal/SuitablePairsAndLemma4.lean": "5d4e6cd10dc8cc1fb6373eaacf937f3cadbb0e5b783e996ce3c9ec2e16a2ecdf",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "e70ac94480f4b465c78ef514e4021b55490377edd6d57e397b7ffd542133a8ba"
@@ -2082,138 +2094,128 @@
       "unclosed_string": false
     },
     "RoteFibonacciReversal/RoteFibonacciWord.lean": {
-      "code_sha256": "321d49a1ff949fb6e25a327153d40f6a819fde89b8fa2612cb73a4f4620c349f",
-      "code_lines": 2554,
+      "code_sha256": "7e6ee74f255c0118f6084cb4081deb6a41d010a2a5a890d8967fd3a58ac7590d",
+      "code_lines": 2563,
       "doc_slots": [
         [
-          13,
+          22,
           false,
           "mod_doc"
         ],
         [
-          15,
+          24,
           false,
           "mod_doc"
         ],
         [
-          15,
+          24,
           false,
           "decl_doc"
         ],
         [
-          175,
+          184,
           false,
           "mod_doc"
         ],
         [
-          175,
+          184,
           false,
           "decl_doc"
         ],
         [
-          194,
+          203,
           false,
           "decl_doc"
         ],
         [
-          196,
+          205,
           false,
           "decl_doc"
         ],
         [
-          256,
+          265,
           false,
           "decl_doc"
         ],
         [
-          258,
+          267,
           false,
           "decl_doc"
         ],
         [
-          260,
+          269,
           false,
           "decl_doc"
         ],
         [
-          262,
+          271,
           false,
           "decl_doc"
         ],
         [
-          264,
+          273,
           false,
           "decl_doc"
         ],
         [
-          285,
+          294,
           false,
           "decl_doc"
         ],
         [
-          312,
+          321,
           false,
           "decl_doc"
         ],
         [
-          341,
+          350,
           false,
           "decl_doc"
         ],
         [
-          375,
+          384,
           false,
           "decl_doc"
         ],
         [
-          418,
+          427,
           false,
           "decl_doc"
         ],
         [
-          439,
+          448,
           false,
           "mod_doc"
         ],
         [
-          439,
+          448,
           false,
           "decl_doc"
         ],
         [
-          445,
+          454,
           false,
           "decl_doc"
         ],
         [
-          446,
+          455,
           false,
           "decl_doc"
         ],
         [
-          481,
+          490,
           false,
           "decl_doc"
         ],
         [
-          625,
+          634,
           false,
           "decl_doc"
         ],
         [
-          638,
+          647,
           false,
           "decl_doc"
-        ],
-        [
-          649,
-          false,
-          "decl_doc"
-        ],
-        [
-          658,
-          false,
-          "mod_doc"
         ],
         [
           658,
@@ -2221,9 +2223,9 @@
           "decl_doc"
         ],
         [
-          660,
+          667,
           false,
-          "decl_doc"
+          "mod_doc"
         ],
         [
           667,
@@ -2231,92 +2233,97 @@
           "decl_doc"
         ],
         [
-          688,
+          669,
           false,
           "decl_doc"
         ],
         [
-          722,
+          676,
           false,
           "decl_doc"
         ],
         [
-          733,
+          697,
+          false,
+          "decl_doc"
+        ],
+        [
+          731,
+          false,
+          "decl_doc"
+        ],
+        [
+          742,
           false,
           "mod_doc"
         ],
         [
-          733,
+          742,
           false,
           "decl_doc"
         ],
         [
-          743,
+          752,
           false,
           "decl_doc"
         ],
         [
-          744,
+          753,
           false,
           "decl_doc"
         ],
         [
-          750,
+          759,
           false,
           "decl_doc"
         ],
         [
-          754,
+          763,
           false,
           "decl_doc"
         ],
         [
-          758,
+          767,
           false,
           "decl_doc"
         ],
         [
-          768,
+          777,
           false,
           "decl_doc"
         ],
         [
-          825,
+          834,
           false,
           "decl_doc"
         ],
         [
-          841,
+          850,
           false,
           "decl_doc"
         ],
         [
-          878,
+          887,
           false,
           "decl_doc"
         ],
         [
-          911,
+          920,
           false,
           "decl_doc"
         ],
         [
-          918,
+          927,
           false,
           "decl_doc"
         ],
         [
-          941,
+          950,
           false,
           "decl_doc"
         ],
         [
-          951,
-          false,
-          "decl_doc"
-        ],
-        [
-          988,
+          960,
           false,
           "decl_doc"
         ],
@@ -2326,152 +2333,157 @@
           "decl_doc"
         ],
         [
-          1004,
-          false,
-          "decl_doc"
-        ],
-        [
           1006,
           false,
           "decl_doc"
         ],
         [
-          1009,
+          1013,
           false,
           "decl_doc"
         ],
         [
-          1077,
+          1015,
           false,
           "decl_doc"
         ],
         [
-          1123,
+          1018,
           false,
           "decl_doc"
         ],
         [
-          1168,
+          1086,
           false,
           "decl_doc"
         ],
         [
-          1204,
+          1132,
+          false,
+          "decl_doc"
+        ],
+        [
+          1177,
           false,
           "decl_doc"
         ],
         [
           1213,
           false,
-          "mod_doc"
-        ],
-        [
-          1233,
-          false,
           "decl_doc"
         ],
         [
-          1405,
-          false,
-          "decl_doc"
-        ],
-        [
-          1407,
-          false,
-          "decl_doc"
-        ],
-        [
-          1523,
-          false,
-          "decl_doc"
-        ],
-        [
-          1605,
-          false,
-          "decl_doc"
-        ],
-        [
-          1628,
-          false,
-          "decl_doc"
-        ],
-        [
-          1633,
-          false,
-          "decl_doc"
-        ],
-        [
-          1655,
-          false,
-          "decl_doc"
-        ],
-        [
-          1680,
-          false,
-          "decl_doc"
-        ],
-        [
-          1726,
-          false,
-          "decl_doc"
-        ],
-        [
-          1804,
+          1222,
           false,
           "mod_doc"
         ],
         [
-          1804,
+          1242,
           false,
           "decl_doc"
         ],
         [
-          1807,
+          1414,
           false,
           "decl_doc"
         ],
         [
-          1831,
+          1416,
           false,
           "decl_doc"
         ],
         [
-          1934,
+          1532,
           false,
           "decl_doc"
         ],
         [
-          2086,
+          1614,
           false,
           "decl_doc"
         ],
         [
-          2090,
+          1637,
           false,
           "decl_doc"
         ],
         [
-          2172,
+          1642,
           false,
           "decl_doc"
         ],
         [
-          2261,
+          1664,
+          false,
+          "decl_doc"
+        ],
+        [
+          1689,
+          false,
+          "decl_doc"
+        ],
+        [
+          1735,
+          false,
+          "decl_doc"
+        ],
+        [
+          1813,
           false,
           "mod_doc"
         ],
         [
-          2261,
+          1813,
           false,
           "decl_doc"
         ],
         [
-          2336,
+          1816,
           false,
           "decl_doc"
         ],
         [
-          2481,
+          1840,
+          false,
+          "decl_doc"
+        ],
+        [
+          1943,
+          false,
+          "decl_doc"
+        ],
+        [
+          2095,
+          false,
+          "decl_doc"
+        ],
+        [
+          2099,
+          false,
+          "decl_doc"
+        ],
+        [
+          2181,
+          false,
+          "decl_doc"
+        ],
+        [
+          2270,
+          false,
+          "mod_doc"
+        ],
+        [
+          2270,
+          false,
+          "decl_doc"
+        ],
+        [
+          2345,
+          false,
+          "decl_doc"
+        ],
+        [
+          2490,
           false,
           "decl_doc"
         ]

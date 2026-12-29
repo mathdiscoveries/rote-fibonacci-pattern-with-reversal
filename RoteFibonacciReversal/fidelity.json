@@ -1,104 +1,129 @@
 {
   "schema_version": 2,
-  "sources_sha256": "5705e8a712376df80f5676f28c42a41bae2e68e94d1e29282253c74cb7084a5d",
+  "discipline": "pure-math",
+  "sources_sha256": "52f62d9ca8100b3b209ab9bd46af21f6954d66eb4ee5d6e745fb6d2211a59c2a",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 306,
+    "compared_theorems": 6,
+    "supporting": 300,
+    "note": "RoteFibonacciReversal/Verify.lean runs #print axioms on 306 declarations: 306 theorems and lemmas; the 6 statements compared in Challenge.lean have names of their own, and no query names one. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "footgun_signoffs": [
+    {
+      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
+      "kind": "division_operator",
+      "justification": "Real division ((u.length : ℝ) / (p : ℝ)) is guarded by 1 ≤ p (both explicitly in the set comprehension and inside IsPeriod u p), so the denominator (p : ℝ) is at least 1 and division by zero cannot occur."
+    },
+    {
+      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
+      "kind": "junk_value_api",
+      "justification": "sSup is taken in the complete lattice EReal rather than ℝ, so unbounded sets evaluate genuinely to ⊤ (+∞) rather than 0; the set is always nonempty for every w : ℕ → Bool (witnessed by u = [w 0] and p = 1, giving 1), so ⊥ (-∞) is never returned."
+    },
+    {
+      "declaration": "RoteFibonacciReversal.Challenge.roteFib",
+      "kind": "division_operator",
+      "justification": "Real division ((n + 2 : ℕ) : ℝ) / φ divides by the strictly positive constant φ = (1 + √5) / 2 > 3/2, so division by zero cannot occur."
+    },
+    {
+      "declaration": "RoteFibonacciReversal.Challenge.roteFib",
+      "kind": "modulo_operator",
+      "justification": "For every n : ℕ, ((n + 2 : ℕ) : ℝ) / φ > 1, so the floor ⌊((n + 2 : ℕ) : ℝ) / φ⌋ is a strictly positive integer; on positive integers Int.emod 2 matches mathematical mod 2, and ⌊(n + 2) / φ⌋ % 2 = 0 is equivalent to (1 + ⌊(n + 2) / φ⌋) mod 2 = 1."
+    },
+    {
+      "declaration": "RoteFibonacciReversal.Challenge.φ",
+      "kind": "division_operator",
+      "justification": "Real division (1 + Real.sqrt 5) / 2 divides by the nonzero real constant 2, so division by zero cannot occur."
+    },
+    {
+      "declaration": "RoteFibonacciReversal.Challenge.φ",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt 5 is evaluated at the strictly positive constant 5, so the negative-radicand default value 0 is never triggered."
+    }
+  ],
   "claims": [
     {
-      "claim_id": "claim-01-wGrf_hasSameFactors_roteFib",
-      "informal_statement": "Let $b_5 = f_5^\\omega(0)$ be the fixed point of $f_5 : 0 \\mapsto 01,\\ 1 \\mapsto 23,\\ 2 \\mapsto 4,\\ 3 \\mapsto 21,\\ 4 \\mapsto 0$ and $g_{\\mathrm{rf}} : 0 \\mapsto 01,\\ 1 \\mapsto 10,\\ 2 \\mapsto \\varepsilon,\\ 3 \\mapsto 11,\\ 4 \\mapsto 00$. Then $\\Fact(g_{\\mathrm{rf}}(b_5)) = \\Fact(r)$.",
-      "lean_theorem": "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib",
-      "lean_statement_sha256": "dbaaa243f42509b2d8afdd5e6f61af6e7fa09843ce58f22563be6145fb2becc7",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "claim-02-currie_rampersad_lemma4",
-      "informal_statement": "For every suitable pair $(l, m, p)$, every word $b \\in B$ ($|B| = 37$), and every phase $\\mathrm{ph} \\in \\{0, 1\\}$, the binary word $H((l, m, p), \\mathrm{ph}, b)$ contains a nonempty factor of the form $x x x^R$.",
-      "lean_theorem": "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4",
-      "lean_statement_sha256": "8957e3bc8fae9ed773e5cb2bd71af8e4463e05038290608f2526001845d44f77",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "witness_coverage": "required",
-      "nonvacuous_witness": "RoteFibSanity.currie_rampersad_lemma4_nonvacuous"
-    },
-    {
-      "claim_id": "claim-03-rote_fib_rigidity_two_sided",
-      "informal_statement": "Let $w \\in \\{0, 1\\}^{\\mathbb{Z}}$ be a recurrent two-sided infinite binary word avoiding nonempty factors of the form $x x x^R$. Then either $w$ is periodic, or $\\Fact(w) = \\Fact(r)$.",
-      "lean_theorem": "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided",
-      "lean_statement_sha256": "2deeb533c0e9c89eba1e547c51a530b0b42dd0ae986041c3e359a929e34c3fa2",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "witness_coverage": "required",
-      "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_two_sided_nonvacuous"
-    },
-    {
-      "claim_id": "claim-04-rote_fib_rigidity_one_sided",
+      "id": "thm:rigidity",
+      "is_main": true,
       "informal_statement": "Let $w \\in \\{0, 1\\}^{\\mathbb{N}}$ be a recurrent one-sided infinite binary word that contains no factor of the form $x x x^R$ with $x$ nonempty. Then either $w$ is strictly periodic, or $\\Fact(w) = \\Fact(r)$.",
       "lean_theorem": "RoteFibonacciReversal.Challenge.rote_fib_rigidity_one_sided",
       "lean_statement_sha256": "3cabfca004b9c0f08b76f85ddc7669afcca584559b97c7bde342cb2da4f18ab2",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_one_sided_nonvacuous"
+      "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_one_sided_nonvacuous",
+      "justification": "Exact match in quantifiers, hypotheses (RecurrentOne and AvoidsXXXROne over ℕ → Bool with x ≠ [] in ContainsXXXR), and disjunction between strict periodicity from index 0 (PeriodicOne) and factor-set equality (HasSameFactorsOne x roteFib). Under false = 0 and true = 1, roteFib n = decide (⌊((n + 2 : ℕ) : ℝ) / φ⌋ % 2 = 0) equals (1 + ⌊(n + 2) / φ⌋) mod 2 for every n : ℕ. Proved unconditionally with no external premises."
     },
     {
-      "claim_id": "claim-05-rote_fib_rigidity_grf_b5",
-      "informal_statement": "Every recurrent one-sided infinite binary word $w \\in \\{0, 1\\}^{\\mathbb{N}}$ avoiding nonempty factors of the form $x x x^R$ is either strictly periodic or satisfies $\\Fact(w) = \\Fact(g_{\\mathrm{rf}}(b_5))$.",
-      "lean_theorem": "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5",
-      "lean_statement_sha256": "b0fea6b5edd806b462aac621548c7d85e219ce9888e3345947afeac6ad43f881",
+      "id": "thm:rigidity-two",
+      "is_main": true,
+      "informal_statement": "Let $w \\in \\{0, 1\\}^{\\mathbb{Z}}$ be a recurrent two-sided infinite binary word avoiding nonempty factors of the form $x x x^R$. Then either $w$ is periodic, or $\\Fact(w) = \\Fact(r)$.",
+      "lean_theorem": "RoteFibonacciReversal.Challenge.rote_fib_rigidity_two_sided",
+      "lean_statement_sha256": "2deeb533c0e9c89eba1e547c51a530b0b42dd0ae986041c3e359a929e34c3fa2",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_grf_b5_nonvacuous"
+      "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_two_sided_nonvacuous",
+      "justification": "Exact match over bi-infinite binary sequences x : ℤ → Bool. RecurrentTwo matches the source definition verbatim (every finite factor occurs at two distinct positions i < j in ℤ), AvoidsXXXRTwo enforces avoidance of nonempty x x x^R, PeriodicTwo requires a positive period p > 0 over all of ℤ, and the alternative asserts ∀ u : List Bool, IsFactorTwo x u ↔ IsFactorOne roteFib u. Proved unconditionally with no external premises."
     },
     {
-      "claim_id": "claim-06-arbitrary_avoider_critExpEReal_ge_two_add_phi",
+      "id": "cor:conj46",
+      "is_main": true,
       "informal_statement": "Every infinite binary word $w \\in \\{0, 1\\}^{\\mathbb{N}}$ avoiding nonempty factors of the form $x x x^R$ satisfies $\\ce(w) \\ge 2 + \\varphi = (5 + \\sqrt{5})/2$ in the extended reals.",
       "lean_theorem": "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi",
       "lean_statement_sha256": "13532320e6a426295c7420145e2ae304064fb7d3b983bedb49ea7e4a67c3820a",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "RoteFibSanity.arbitrary_avoider_critExpEReal_ge_two_add_phi_nonvacuous"
-    }
-  ],
-  "footgun_signoffs": [
-    {
-      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
-      "kind": "division_operator",
-      "status": "safe",
-      "justification": "Both operands are real. A positive natural period casts to a real denominator at least one, so the quotient is defined and retains the fractional part."
+      "nonvacuous_witness": "RoteFibSanity.arbitrary_avoider_critExpEReal_ge_two_add_phi_nonvacuous",
+      "justification": "Exact match for all w : ℕ → Bool satisfying AvoidsXXXROne w without any recurrence or aperiodicity assumption. critExpEReal w takes the supremum in EReal over all nonempty factors u of w and periods p ≥ 1 of |u| / p, and 2 + φ = (5 + √5) / 2 identically in ℝ. Proved unconditionally with no external premises."
     },
     {
-      "declaration": "RoteFibonacciReversal.Challenge.critExpEReal",
-      "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "sSup is taken in the complete lattice EReal. The length-one factor [w 0] with period one contributes 1 for every w, and an unbounded set of ratios has supremum +∞."
+      "id": "prop:grf-eq",
+      "is_main": true,
+      "informal_statement": "Let $b_5 = f_5^\\omega(0)$ be the fixed point of $f_5 : 0 \\mapsto 01,\\ 1 \\mapsto 23,\\ 2 \\mapsto 4,\\ 3 \\mapsto 21,\\ 4 \\mapsto 0$ and $g_{\\mathrm{rf}} : 0 \\mapsto 01,\\ 1 \\mapsto 10,\\ 2 \\mapsto \\varepsilon,\\ 3 \\mapsto 11,\\ 4 \\mapsto 00$. Then $\\Fact(g_{\\mathrm{rf}}(b_5)) = \\Fact(r)$.",
+      "lean_theorem": "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib",
+      "lean_statement_sha256": "dbaaa243f42509b2d8afdd5e6f61af6e7fa09843ce58f22563be6145fb2becc7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Exact match: f5 and gRf match the specified images letter-for-letter, b5 and wGrf match f_5^ω(0) and g_rf(b_5) everywhere (with the proof-free .getD indices in Challenge.lean proved strictly in-bounds for all n in Solution.lean via b5_eq and wGrf_eq), and HasSameFactorsOne wGrf roteFib states exact factor-set equality with roteFib. Hypothesis-free statement; proved unconditionally with no external premises."
     },
     {
-      "declaration": "RoteFibonacciReversal.Challenge.roteFib",
-      "kind": "division_operator",
-      "status": "safe",
-      "justification": "The numerator is cast to ℝ before division. The denominator φ = (1 + √5)/2 is strictly positive."
+      "id": "thm:bo-grf",
+      "is_main": true,
+      "informal_statement": "Every recurrent one-sided infinite binary word $w \\in \\{0, 1\\}^{\\mathbb{N}}$ avoiding nonempty factors of the form $x x x^R$ is either strictly periodic or satisfies $\\Fact(w) = \\Fact(g_{\\mathrm{rf}}(b_5))$.",
+      "lean_theorem": "RoteFibonacciReversal.Challenge.rote_fib_rigidity_grf_b5",
+      "lean_statement_sha256": "b0fea6b5edd806b462aac621548c7d85e219ce9888e3345947afeac6ad43f881",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoteFibSanity.rote_fib_rigidity_grf_b5_nonvacuous",
+      "justification": "Exact match for all x : ℕ → Bool with RecurrentOne x and AvoidsXXXROne x, yielding PeriodicOne x ∨ HasSameFactorsOne x wGrf, where wGrf matches g_rf(b_5) everywhere. Proved unconditionally with no external premises."
     },
     {
-      "declaration": "RoteFibonacciReversal.Challenge.roteFib",
-      "kind": "modulo_operator",
-      "status": "safe",
-      "justification": "The integer floor is reduced modulo the positive integer 2. Remainder zero gives true, exactly the bit (1 + floor) mod 2 when true represents one."
+      "id": "lem:cr4",
+      "is_main": true,
+      "informal_statement": "For every suitable pair $(l, m, p)$, every word $b \\in B$ ($|B| = 37$), and every phase $\\mathrm{ph} \\in \\{0, 1\\}$, the binary word $H((l, m, p), \\mathrm{ph}, b)$ contains a nonempty factor of the form $x x x^R$.",
+      "lean_theorem": "RoteFibonacciReversal.Challenge.currie_rampersad_lemma4",
+      "lean_statement_sha256": "8957e3bc8fae9ed773e5cb2bd71af8e4463e05038290608f2526001845d44f77",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoteFibSanity.currie_rampersad_lemma4_nonvacuous",
+      "justification": "Exact match quantified over every SuitablePair (nonempty binary words l, m, p with l ++ m = m.reverse ++ l.reverse and l ++ l.reverse = l ++ m ++ compWord m.reverse ++ p), every b ∈ B_set (37 distinct words formed from families F1–F9 via Phi), and every phase ph : Bool, establishing ContainsXXXR (H sp ph b) with nonempty x. Proved unconditionally in pure kernel via decide +kernel symbolic certificates with no external premises."
     },
     {
-      "declaration": "RoteFibonacciReversal.Challenge.φ",
-      "kind": "division_operator",
-      "status": "safe",
-      "justification": "Division by the nonzero real constant 2 gives the exact real half of 1 + √5."
-    },
-    {
-      "declaration": "RoteFibonacciReversal.Challenge.φ",
-      "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The radicand 5 is positive, so Real.sqrt returns the ordinary positive square root."
+      "id": "conj:per",
+      "is_main": false,
+      "informal_statement": "Every periodic infinite binary word avoiding $x x x^R$ has least period $2$ or $2 F_{3k+2}$ ($k \\ge 1$) and is a shift of $(01)^\\omega$ or of $(r[0 \\dots 2F_{3k+2} - 1])^\\omega$ (or its complement).",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "registered_open_problem",
+      "outside_lean_barrier": "Explicitly marked as an unsettled open conjecture (Du et al. Conjecture 47) in the informal claim ledger and excluded from the claimed statements in sources/target.md; no proof is claimed in the paper.",
+      "justification": "Open conjecture explicitly labeled Unsettled in the informal claim ledger and noted as not claimed by Statements 1, 2, and 5 in sources/target.md; appropriately left unformalized."
     }
   ]
 }

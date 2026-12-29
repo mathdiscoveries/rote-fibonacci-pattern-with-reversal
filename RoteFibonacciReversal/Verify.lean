@@ -10,8 +10,8 @@ public import RoteFibonacciReversal
 /-!
 # Complete Axiom Audit for `RoteFibonacciReversal`
 
-Prints `#print axioms` for 100% of all 306 public `theorem` and `lemma` declarations
-across `RoteFibonacciWord.lean`, `SuitablePairsAndLemma4.lean`, `Level0AndPhiParsing.lean`,
+Prints the axioms of each declaration explicitly listed below, 306 in all,
+from `RoteFibonacciWord.lean`, `SuitablePairsAndLemma4.lean`, `Level0AndPhiParsing.lean`,
 and `MainRigidity.lean`.
 -/
 

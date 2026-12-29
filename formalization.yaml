@@ -8,7 +8,7 @@ project:
     periodic or has exactly the finite factors of the Rote-Fibonacci word r. A second, direct
     proof shows that the Badkobeh-Ochem projection g_rf(b_5) has the factor language of r, first
     shown in our b_5 paper. For every Currie-Rampersad suitable pair and either phase,
-    each forbidden block word maps to a word containing y y y^R for nonempty y. Every infinite
+    each forbidden block word maps to a word containing y y y^R for nonempty y. Every one-sided
     binary avoider has critical exponent at least 2 + phi (golden ratio phi), the lower bound
     conjectured by Du, Mousavi, Schaeffer, and Shallit. In this Lean 4.35 and Mathlib package,
     6 of 6 main results and 6 of 6 abstract claims are proved in Lean; Conjecture 7 on periodic
@@ -54,9 +54,9 @@ sources:
     id: "https://arxiv.org/abs/1406.0670v4"
     type: paper
     location: "preprint (2014), arXiv:1406.0670v4"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Full text of version 4, Sections 5-5.1: the Rote-Fibonacci word, Corollary 36, Theorem 43, and Conjecture 46 (the 2 + phi lower bound proved here)."
+    note: "In version 4, Sections 5-5.1, roteFib_run_description formalizes Theorem 35 Description 0, roteFib_eqDiff_eq_fibWord_succ formalizes Corollary 36, and roteFib_factor_complexity formalizes Theorem 43 for n >= 1. The paper also poses Conjecture 46, whose 2 + phi lower bound is proved here."
   - title: "Characterization of some binary words with few squares"
     authors:
       - "Golnaz Badkobeh"
@@ -66,16 +66,16 @@ sources:
     location: "Theoretical Computer Science 588 (2015), 73-80"
     relationship: background
     author_endorsement: not-contacted
-    note: "Full text, Sections 1-3 and 5: the five-letter morphism, the fixed point b_5, and the erasing binary projection g_rf whose factor language is determined here."
+    note: "Full text, Sections 1-3 and 5: the five-letter morphism, the fixed point b_5, and the erasing binary projection g_rf. Section 5 poses the factor equality without a proof: it says that the Rote-Fibonacci word 'seems to have the same set of factors' as g_rf(b_5) and that the paper's method cannot prove it. The first proof is Theorem 3 of our earlier paper on b_5; wGrf_hasSameFactors_roteFib is a second, direct proof."
   - title: "Badkobeh-Ochem's Word b5: Interval-Exchange Coding, Complexity 4n+1, Rote-Fibonacci, and Critical Exponent"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24681181"
     type: paper
     location: "preprint (2026), Zenodo version 4.1, doi:10.5281/zenodo.24681181"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: participated
-    note: "Our earlier paper on b_5. Its Theorem 3 already proves that g_rf(b_5) has the factor language of r; wGrf_hasSameFactors_roteFib is a second, direct proof of the same fact."
+    note: "Our earlier paper on b_5 proves Fact(g_rf(b_5)) = Fact(r) in Theorem 3. Here wGrf_hasSameFactors_roteFib gives a second, direct proof."
   - title: "More characterizations of morphic words"
     authors:
       - "Golnaz Badkobeh"
@@ -106,9 +106,9 @@ sources:
     id: "https://doi.org/10.1016/j.tcs.2016.10.005"
     type: paper
     location: "Theoretical Computer Science 657 (2017), 146-162"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Full text of the authors' journal manuscript, Sections 3-4.1: avoidance, critical exponent, and the lower-bound conjecture in its journal form."
+    note: "In the authors' journal manuscript, Sections 3-4.1, roteFib_run_description formalizes Theorem 1(a), roteFib_eqDiff_eq_fibWord_succ formalizes Corollary 2, and roteFib_factor_complexity formalizes Theorem 7 for n >= 1. The paper also poses the lower-bound conjecture in its journal form, Conjecture 10."
   - title: "Sequences with subword complexity 2n"
     authors:
       - "Günter Rote"
@@ -213,7 +213,14 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Solution.lean proves all 6 compared theorems in comparator.json by delegating to the RoteFibonacciReversal library, while RoteFibonacciReversal/Verify.lean imports the library and axiom-audits 306 explicitly listed library theorems and lemmas under leanprover/lean4:v4.35.0 with Mathlib. Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms [propext, Classical.choice, Quot.sound] only; Challenge.lean intentionally holds the 6 Palomar Comparator sorry placeholders (excluded from sorry_count). RoteFibonacciReversal/Verify.lean lists the axioms of 306 declarations; 68 theorems in RoteFibonacciReversal/Sanity.lean are tests outside that list."
+  scope: >-
+    Solution.lean proves all 6 compared theorems in comparator.json by delegating to the
+    RoteFibonacciReversal library, while RoteFibonacciReversal/Verify.lean imports the library
+    and axiom-audits 306 explicitly listed library theorems and lemmas under
+    leanprover/lean4:v4.35.0 with Mathlib. Solution.lean and the audited library contain zero
+    sorry, zero native_decide, and standard axioms [propext, Classical.choice, Quot.sound]
+    only; Challenge.lean intentionally holds the 6 Palomar Comparator sorry placeholders
+    (excluded from sorry_count).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -233,7 +240,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every avoider. Conjecture 7 on periodic avoiders (Conjecture 7 of the preprint) is not formalized; a Zenodo preprint by Z. He of 2026-12-10 (record 25027632, removed by Zenodo on 2026-12-18) claimed a proof, which is unrefereed and not machine-checked, and nothing here relies on it."
+  divergences: "Binary words are Bool-valued (false = 0, true = 1); one-sided words are functions on Nat and two-sided words are functions on Int. The critical exponent is stated as an extended-real supremum (critExpEReal), so the bound 2 + phi is meaningful for every one-sided binary avoider, including those with infinite critical exponent. Conjecture 7 on periodic avoiders (Conjecture 7 of the preprint) is not formalized; a Zenodo preprint by Z. He of 2026-12-10 (record 25027632, removed by Zenodo on 2026-12-18) claimed a proof, which is unrefereed and not machine-checked, and nothing here relies on it."
 
 review:
   status: agent-reviewed
@@ -258,7 +265,7 @@ alignment:
       lean: "RoteFibonacciReversal.Challenge.arbitrary_avoider_critExpEReal_ge_two_add_phi"
       module: "Solution"
       status: proved
-      note: "Every infinite binary word avoiding x x x^R has critical exponent at least 2 + phi, the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit."
+      note: "Every one-sided infinite binary word avoiding x x x^R has critical exponent at least 2 + phi, the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit."
     - source: "Proposition 4 (factor language of g_rf(b_5))"
       lean: "RoteFibonacciReversal.Challenge.wGrf_hasSameFactors_roteFib"
       module: "Solution"

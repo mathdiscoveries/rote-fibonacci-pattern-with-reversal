@@ -16,14 +16,24 @@ public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Tactic
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Set
 
 /-!
 # The Rote–Fibonacci Word `r`, Golden-Ratio Rotation, and the `g_rf(b_5)` identity (`g_rf(b_5) = 0 · comp(r)`)
 
 This module establishes the foundational combinatorics on words, Beatty/Sturmian identities,
-and the complete unconditional proof of **the `g_rf(b_5)` factor-set theorem** (settling Badkobeh & Ochem, *Theoret.
-Comput. Sci.* 588 (2015), Section 5):
+and a second, direct unconditional proof of **the `g_rf(b_5)` factor-set theorem** (the Section 5
+observation of Badkobeh & Ochem, *Theoret. Comput. Sci.* 588 (2015), first proved as Theorem 3 of
+Hughes 2026, our earlier paper on `b_5`):
 
 1. Golden ratio `φ = (1 + √5) / 2`, elementary irrationality (`rat_add_rat_mul_phi_eq_zero`,
    `irrational_phi`, `irrational_inv_two_phi`), and Fibonacci approximation identities.
@@ -493,7 +503,8 @@ theorem getElem_eq_of_prefix {α : Type*} {u v : List α} (h : u <+: v)
   rcases h with ⟨t, rfl⟩
   exact List.getElem_append_left hk
 
-/-- The unique infinite fixed point `f^∞(a₀)` of a prolongable morphism `f`. -/
+/-- The unique infinite fixed point `f^∞(a₀)` beginning with `a₀` of a morphism `f` prolongable
+on `a₀`, obtained by iterating `f` on `a₀`. -/
 def fixedPoint {α : Type*} (f : α → List α) (a₀ : α) (hp : Prolongable f a₀) (n : ℕ) : α :=
   (iterMorph f n [a₀])[n]'(lt_iterMorph_length hp n)
 
@@ -580,7 +591,8 @@ theorem fibMorph_prolongable : Prolongable fibMorph false := by
 /-- The infinite Fibonacci word `f = μ^∞(0)`. -/
 def fibWord : ℕ → Bool := fixedPoint fibMorph false fibMorph_prolongable
 
-/-- Mechanical Beatty word of slope `1/φ`: `1` iff `⌊(j+2)/φ⌋ = ⌊(j+1)/φ⌋`. -/
+/-- Complement of the lower mechanical word of slope `1/φ` and intercept `1/φ`: the bit is `1`
+iff `⌊(j+2)/φ⌋ = ⌊(j+1)/φ⌋`. -/
 noncomputable def mechFib (j : ℕ) : Bool :=
   decide (⌊((j + 2 : ℕ) : ℝ) / φ⌋ = ⌊((j + 1 : ℕ) : ℝ) / φ⌋)
 
@@ -773,7 +785,8 @@ theorem mechFib_prefix_applyMorph (k : ℕ) :
     rw [fibBeattyStep_succ, prefixOf_add, ih, prefixOf_succ,
         applyMorph_append, applyMorph_singleton, mechFib_at_fibBeattyStep]
 
-/-- Unconditional identity: the Fibonacci word equals the mechanical word of slope `1 / φ`. -/
+/-- The Fibonacci word equals the complement of the lower mechanical word of slope `1 / φ` and
+intercept `1 / φ`. -/
 theorem fibWord_eq_mechFib (j : ℕ) : fibWord j = mechFib j := by
   symm
   apply fixedPoint_unique fibMorph_prolongable mechFib
@@ -1243,7 +1256,8 @@ theorem delay_relation (a b : Fin 5) (h : valid2B5 a b = true) :
     uPos a ++ KF a b ++ uNeg b = uNeg a ++ applyMorph fibMorph (kappa a b) ++ uPos b := by
   revert a b h; decide
 
-/-- Block start position of `f_5(b_5[0..n-1])` in `b_5 = f_5(b_5)`. -/
+/-- Start position of the block `f_5(b_5[n])` in `b_5 = f_5(b_5)`, immediately after the image of
+the first `n` letters. -/
 def f5BlockStart (n : ℕ) : ℕ := (applyMorph f5 (prefixOf b5 n)).length
 
 theorem f5BlockStart_zero : f5BlockStart 0 = 0 := rfl
@@ -1907,7 +1921,9 @@ theorem rotCode_same_factors {t₁ t₂ : ℝ} (h1 : AvoidsCuts t₁) (h2 : Avoi
   intro w
   exact ⟨hsub h1 w, hsub h2 w⟩
 
-/-- **the `g_rf(b_5)` identity Factor-Set Theorem (Settles Badkobeh–Ochem 2015 Section 5):**
+/-- **the `g_rf(b_5)` identity Factor-Set Theorem (second, direct proof of the Badkobeh–Ochem 2015
+Section 5 observation, first proved as Theorem 3 of our earlier paper on `b_5`,
+doi:10.5281/zenodo.24681181):**
 `g_rf(b_5)` and the Rote–Fibonacci word `r` have the exact same set of finite factors. -/
 theorem wGrf_hasSameFactors_roteFib : HasSameFactorsOne wGrf roteFib := by
   have hw : wGrf = rotCode (1 / (2 * φ)) := funext wGrf_eq_rotCode
@@ -2666,9 +2682,8 @@ theorem fib_ge_pred (n : ℕ) (hn : 4 ≤ n) : n - 1 ≤ Nat.fib n := by
       have hf : Nat.fib (k + 6) = Nat.fib (k + 4) + Nat.fib (k + 5) := Nat.fib_add_two
       omega
 
-/-- Exact sharp period lemma for `roteFib` at `p = F_{6k+4}`:
-starting at index `F_{6k+5} - 1`, `roteFib` has period `F_{6k+4}` across length
-`F_{6k+4} + F_{6k+6} - 1`. -/
+/-- Starting at index `F_{6k+5} - 1`, the length-`F_{6k+4} + F_{6k+6} - 1` factor of `roteFib`
+has period `F_{6k+4}`. -/
 theorem roteFib_fib_power (k : ℕ) :
     let m := 6 * k + 4
     let u := sliceOne roteFib (Nat.fib (m + 1) - 1) (Nat.fib m + Nat.fib (m + 2) - 1)

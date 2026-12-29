@@ -6,7 +6,7 @@
     }
   ],
   "title": "Rote-Fibonacci x x x^R Rigidity (Du et al. Conj. 46)",
-  "description": "Lean 4.35 and Mathlib formalization of factor-language rigidity for binary words avoiding the pattern x x x^R. A recurrent one-sided or two-sided binary word avoiding x x x^R for every nonempty x is periodic or has exactly the finite factors of the Rote-Fibonacci word r. The Badkobeh-Ochem projection g_rf(b_5) has the factor language of r, a fact shown in our earlier paper on b_5 and given a second, direct proof here. For every Currie-Rampersad suitable pair and either phase, each forbidden block word maps to a word containing y y y^R for some nonempty y. Every infinite binary avoider has critical exponent at least 2 + phi, the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit. 6 of 6 main results are proved in Lean, and 6 of 6 abstract claims are proved in Lean; Conjecture 7 on periodic avoiders is not formalized (a Zenodo preprint by Z. He of 2026-12-10, record 25027632, removed by Zenodo on 2026-12-18, claimed a proof of Conjecture 7; it is unrefereed and not machine-checked, and nothing here relies on it). 6 compared theorems in Challenge.lean / Solution.lean / comparator.json, 306 explicitly listed library theorems and lemmas axiom-audited in RoteFibonacciReversal/Verify.lean (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms propext, Classical.choice, and Quot.sound only, while Challenge.lean holds the 6 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4.35 and Mathlib formalization of factor-language rigidity for binary words avoiding the pattern x x x^R. A recurrent one-sided or two-sided binary word avoiding x x x^R for every nonempty x is periodic or has exactly the finite factors of the Rote-Fibonacci word r. The Badkobeh-Ochem projection g_rf(b_5) has the factor language of r, a fact shown in our earlier paper on b_5 and given a second, direct proof here. For every Currie-Rampersad suitable pair and either phase, each forbidden block word maps to a word containing y y y^R for some nonempty y. Every one-sided infinite binary avoider has critical exponent at least 2 + phi, the lower bound conjectured by Du, Mousavi, Schaeffer, and Shallit. 6 of 6 main results are proved in Lean, and 6 of 6 abstract claims are proved in Lean; Conjecture 7 on periodic avoiders is not formalized (a Zenodo preprint by Z. He of 2026-12-10, record 25027632, removed by Zenodo on 2026-12-18, claimed a proof of Conjecture 7; it is unrefereed and not machine-checked, and nothing here relies on it). 6 compared theorems in Challenge.lean / Solution.lean / comparator.json, 306 explicitly listed library theorems and lemmas axiom-audited in RoteFibonacciReversal/Verify.lean (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms propext, Classical.choice, and Quot.sound only, while Challenge.lean holds the 6 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -61,17 +61,17 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "10.1016/j.tcs.2016.12.022",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.23638/DMTCS-22-1-20",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
       "identifier": "https://doi.org/10.46298/dmtcs.15939",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1016/j.tcs.2016.12.022",
       "relation": "references",
       "resource_type": "publication-article"
     }

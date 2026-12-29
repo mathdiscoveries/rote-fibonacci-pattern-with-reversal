@@ -256,7 +256,7 @@
 'RoteFibonacciReversal.blkStart_comp' depends on axioms: [propext, Quot.sound]
 'RoteFibonacciReversal.isMorphImage_comp' depends on axioms: [propext, Quot.sound]
 'RoteFibonacciReversal.isMorphImage_Phi_three_to_theta' depends on axioms: [propext, Quot.sound]
-'RoteFibonacciReversal.isHImage_nextPair_of_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoteFibonacciReversal.isHImage_nextPair_of_theta' depends on axioms: [propext, Quot.sound]
 'RoteFibonacciReversal.periodicTwo_of_isMorphImage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RoteFibonacciReversal.periodicTwo_of_isHImage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RoteFibonacciReversal.containsXXXR_self' depends on axioms: [propext]
